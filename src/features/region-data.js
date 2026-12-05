@@ -1,4 +1,9 @@
+import { prepareWaterTerrain } from "./region-water";
+
 export const regionBase = `${import.meta.env.BASE_URL}data/region/`;
+const matchingFrame = (manifest, plan) => plan.epsg === 32637 && manifest.crs === "EPSG:32637" &&
+  Array.isArray(plan.originUTM) && plan.originUTM.length === 2 &&
+  plan.originUTM.every((value, i) => value === manifest.originUTM[i]);
 
 export async function regionFetch(path, signal, binary = false) {
   const response = await fetch(regionBase + path, { signal });
@@ -21,9 +26,9 @@ export function heightAt(t, east, north) {
 export async function loadRegion(signal) {
   const [manifest, plan] = await Promise.all([
     regionFetch("base/manifest.json", signal),
-    regionFetch("coverage/plan.json", signal),
+    regionFetch("demand/plan.json", signal),
   ]);
-  if (manifest.version !== 1 || plan.version !== 1) throw new Error("Неизвестная версия данных");
+  if (manifest.version !== 1 || plan.version !== 1 || plan.kind !== "demand" || !matchingFrame(manifest, plan)) throw new Error("Версия или система координат данных не совпадает");
   const [buffer, overview, context, optionalHydro] = await Promise.all([
     regionFetch(`base/${manifest.terrain.url}`, signal, true),
     regionFetch(`base/${manifest.overview.url}`, signal),
@@ -35,14 +40,18 @@ export async function loadRegion(signal) {
   const view = new DataView(buffer);
   const values = new Int16Array(t.cols * t.rows);
   for (let i = 0; i < values.length; i++) values[i] = view.getInt16(i * 2, true);
-  let grid = null;
-  if (plan.grid?.url) {
-    const bytes = await regionFetch(`coverage/${plan.grid.url}`, signal, true);
-    if (bytes.byteLength !== plan.grid.cols * plan.grid.rows) throw new Error("Размер сетки покрытия не соответствует описанию");
-    grid = { ...plan.grid, values: new Uint8Array(bytes) };
-  }
   const hydro = optionalHydro?.version === 1 && optionalHydro.crs === manifest.crs &&
     Array.isArray(optionalHydro.polygons) && Array.isArray(optionalHydro.originUTM) &&
     optionalHydro.originUTM.every((v, i) => v === manifest.originUTM[i]) ? optionalHydro : null;
-  return { manifest, plan, overview, context, hydro, terrain: { ...t, values }, grid };
+  const water = prepareWaterTerrain({ ...t, values }, hydro);
+  return { manifest, plan, overview, context, hydro, waterLevels: water.levels, terrain: water.terrain, grid: null };
+}
+
+/** Separate optional experiment: never load its RF grid with the demand plan. */
+export async function loadRegionExperiment(base, signal) {
+  const plan = await regionFetch("coverage/plan.json", signal);
+  if (plan.version !== 1 || !plan.grid?.url || !matchingFrame(base.manifest, plan)) throw new Error("Версия или система координат опыта покрытия не совпадает");
+  const bytes = await regionFetch(`coverage/${plan.grid.url}`, signal, true);
+  if (bytes.byteLength !== plan.grid.cols * plan.grid.rows) throw new Error("Размер сетки покрытия не соответствует описанию");
+  return { ...base, plan, grid: { ...plan.grid, values: new Uint8Array(bytes) } };
 }

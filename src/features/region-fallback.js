@@ -5,7 +5,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
   canvas.setAttribute("aria-label", "План города: выберите антенну нажатием");
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
-  let scenario = "base", direction = "twoWay", visibility = { buildings: true, sites: true, coverage: true, context: true };
+  let scenario = "base", direction = "twoWay", onlyNew = false, visibility = { buildings: true, sites: true, coverage: true, context: true };
   let center = [(manifest.extent[0] + manifest.extent[2]) / 2, (manifest.extent[1] + manifest.extent[3]) / 2];
   let span = Math.max(manifest.extent[2] - manifest.extent[0], manifest.extent[3] - manifest.extent[1]) * 1.15;
   let drag = null, selected = null, dpr = 1;
@@ -75,10 +75,11 @@ export function createRegionFallback(host, data, onPick, onStatus) {
     }
   }
   function shownSites() {
-    const candidates = plan.sites.filter(site => scenario === "complete" || !site.added);
+    const candidates = plan.sites.filter(site => (scenario !== "base" || !site.added) && (!onlyNew || site.added));
     if (span <= 17000) return candidates;
     const cells = new Set();
     return candidates.filter(site => {
+      if (site.added && (onlyNew || plan.kind === "demand")) return true;
       const key = `${Math.floor(site.e / 2500)}:${Math.floor(site.n / 2500)}:${site.added ? 1 : 0}`;
       if (cells.has(key)) return site.id === selected;
       cells.add(key); return true;
@@ -128,7 +129,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
   onStatus(`2D-план: при приближении доступна выборка из ${overview.buildings.length} упрощённых зданий; объёмный рельеф недоступен.`);
   return {
     selectSite(id) {
-      const site = plan.sites.find(s => String(s.id) === String(id) && (scenario === "complete" || !s.added));
+      const site = plan.sites.find(s => String(s.id) === String(id) && (scenario !== "base" || !s.added) && (!onlyNew || s.added));
       selected = site?.id ?? null; onPick(selected);
       if (site) { center = [site.e, site.n]; span = Math.min(span, 4000); }
       draw();
@@ -139,7 +140,8 @@ export function createRegionFallback(host, data, onPick, onStatus) {
       draw();
     },
     zoom(factor) { span = Math.max(600, Math.min(100000, span * factor)); draw(); },
-    setScenario(value) { scenario = value; if (selected != null && !plan.sites.some(s => s.id === selected && (value === "complete" || !s.added))) { selected = null; onPick(null); } makeCoverage(); draw(); },
+    setScenario(value) { scenario = value; if (selected != null && !plan.sites.some(s => s.id === selected && (value !== "base" || !s.added))) { selected = null; onPick(null); } makeCoverage(); draw(); },
+    setOnlyNew(value) { onlyNew = value; if (selected != null && onlyNew && !plan.sites.some(s => s.id === selected && s.added)) { selected = null; onPick(null); } draw(); },
     setDirection(value) { direction = value; makeCoverage(); draw(); },
     setVisibility(value) { visibility = value; draw(); },
     dispose() { observer.disconnect(); host.removeEventListener("keydown", keys); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("wheel", wheel); canvas.remove(); },

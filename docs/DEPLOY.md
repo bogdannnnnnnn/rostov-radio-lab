@@ -11,8 +11,9 @@
 ```sh
 npm ci
 npm run check:data
-node --test tests/rf-engine.test.mjs
+node --test tests/rf-engine.test.mjs tests/region-siting.mjs
 npm run build
+node tests/region-water.mjs
 npm run test:browser
 ```
 

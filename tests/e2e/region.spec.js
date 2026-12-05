@@ -3,6 +3,7 @@ import { expect, test as base } from '@playwright/test';
 const ROOT = '/rostov-radio-lab/';
 const DATA = `${ROOT}data/region/`;
 const TILES = `${DATA}base/tiles/`;
+const REPAIRED_SITE_ID = 'region-0170';
 const pathOf = entry => new URL(entry.url()).pathname;
 const test = base.extend({
   disableWebGL: [false, { option: true }],
@@ -61,6 +62,67 @@ async function enterRegion(page, traffic, mobile = false) {
   await cta.click();
   await expect(page).toHaveURL(/\/rostov-radio-lab\/#\/region$/);
   return page.getByRole('region', { name: 'Интерактивная модель города' });
+}
+
+async function enterExperiment(page, traffic, mobile = false) {
+  const demandResponse = page.waitForResponse(r => pathOf(r) === `${DATA}demand/plan.json`);
+  const view = await enterRegion(page, traffic, mobile);
+  const demand = await (await demandResponse).json();
+  const panel = page.locator('.region-panel');
+  const canvas = view.locator('canvas');
+  await expect(canvas).toBeVisible({ timeout: 20_000 });
+  await expect(view.locator('.region-loading')).toHaveCount(0);
+  const scenarios = panel.locator('.region-stat strong');
+  const now = panel.getByRole('button', { name: 'Сейчас', exact: true });
+  const forecast = panel.getByRole('button', { name: 'Через 5 лет' });
+  const finder = panel.getByRole('combobox', { name: 'Найти точку' });
+  const additions = finder.locator('option[value^="demand-"]');
+  const number = value => value.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+  const checkFlow = async scenarios => {
+    for (const [dir, label] of [['DL', 'Вниз'], ['UL', 'Вверх']]) {
+      const { offeredMbps, servedMbps, unservedMbps } = scenarios[dir];
+      const row = panel.locator('.region-demand-table > div').filter({ has: page.getByText(label, { exact: true }) });
+      await expect(row.locator('span')).toHaveText([offeredMbps, servedMbps, unservedMbps].map(number));
+    }
+  };
+  await expect(now).toHaveAttribute('aria-pressed', 'true');
+  await expect(scenarios).toHaveText('525');
+  await expect(additions).toHaveCount(0);
+  await checkFlow(demand.scenarios.base);
+  await expect(panel.getByRole('checkbox', { name: 'Расчёт покрытия' })).toHaveCount(0);
+  await forecast.click();
+  await expect(forecast).toHaveAttribute('aria-pressed', 'true');
+  await expect(scenarios).toHaveText('563');
+  await expect(panel.getByText(/Новых площадок:\s*38/)).toBeVisible();
+  await checkFlow(demand.scenarios.forecast);
+  const onlyNew = panel.getByRole('checkbox', { name: 'Только новые площадки' });
+  await onlyNew.check();
+  await expect(finder.locator('option[value]:not([value=""])')).toHaveCount(38);
+  await expect(additions).toHaveCount(38);
+  const site = demand.sites.find(s => s.id === 'demand-0526');
+  expect(site?.added).toBe(true);
+  const wholeCity = await canvasPixels(page, canvas);
+  await finder.selectOption(site.id);
+  const inspector = panel.locator('.region-site');
+  await assertStationInspector(inspector, site);
+  const reading = label => inspector.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) }).locator('dd');
+  await expect(reading('Ячейка спроса')).toContainText(String(site.cellId));
+  await expect(reading('Слои сейчас / через 5 лет')).toHaveText(`— / ${site.layersForecast}`);
+  await expect(reading('Спрос в ячейке вниз')).toHaveText(`${site.cellDlMbps.map(number).join(' → ')} Мбит/с`);
+  await expect(reading('Спрос в ячейке вверх')).toHaveText(`${site.cellUlMbps.map(number).join(' → ')} Мбит/с`);
+  await expect.poll(async () => changedPixels(wholeCity, await canvasPixels(page, canvas)), {
+    message: 'Selecting a forecast site brings its real surroundings into view',
+  }).toBeGreaterThan(120);
+  if (mobile) await expectNoOverflow(page);
+  // Return the demand camera to overview before measuring the experiment's own tile loading.
+  await view.getByRole('button', { name: 'Весь город', exact: true }).click();
+  if (!mobile) await expect(view.getByRole('status')).toContainText(/общий вид/i);
+  expect([...traffic].filter(path => [`${DATA}coverage/plan.json`, `${DATA}coverage/grid.bin`].includes(path))).toEqual([]);
+  const experimentTraffic = new Set();
+  page.on('request', request => experimentTraffic.add(pathOf(request)));
+  await panel.getByRole('button', { name: /Опыт: сплошное покрытие B20/ }).click();
+  await expect(panel.getByRole('button', { name: 'Исходный', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  return { view, experimentTraffic };
 }
 
 async function canvasPixels(page, canvas, sampleSize = 84) {
@@ -207,16 +269,45 @@ function antennaPixelCandidates(off, on) {
     list.push({
       x: nearest % width,
       y: Math.floor(nearest / width),
-      score: component.length / (1 + Math.hypot(cx - width / 2, cy - height / 2) / width),
+      distanceFromCenter: Math.hypot(cx - width / 2, cy - height / 2),
     });
   }
   const candidates = [];
-  for (const point of list.sort((a, b) => b.score - a.score)) {
+  for (const point of list.sort((a, b) => a.distanceFromCenter - b.distanceFromCenter)) {
     if (candidates.some(p => Math.hypot(p.x - point.x, p.y - point.y) < 9)) continue;
     candidates.push(point);
     if (candidates.length === 8) break;
   }
   return candidates;
+}
+
+async function repairedStation(page, plan) {
+  expect(plan.siting.auditUrl).toBe('siting.json');
+  const response = await page.request.get(`${DATA}coverage/${plan.siting.auditUrl}`);
+  expect(response.ok()).toBe(true);
+  const audit = await response.json();
+  const repair = audit.moved.find(move => move.id === REPAIRED_SITE_ID);
+  const site = plan.sites.find(t => t.id === REPAIRED_SITE_ID);
+  expect(repair.reason).toContain('in-water-or-on-shore');
+  expect(site.added).toBe(false);
+  expect(site.shoreM).toBeGreaterThanOrEqual(plan.siting.minShoreM);
+  expect([site.lat, site.lon]).toEqual([repair.to.lat, repair.to.lon]);
+  expect([site.lat.toFixed(5), site.lon.toFixed(5)]).not.toEqual([repair.from.lat.toFixed(5), repair.from.lon.toFixed(5)]);
+  return site;
+}
+
+async function focusRepairedStation(finder, inspector, site) {
+  await finder.selectOption(site.id);
+  await expect(inspector.getByRole('heading')).toHaveText(site.id);
+  await finder.selectOption('');
+  await expect(inspector).toHaveCount(0);
+}
+
+async function assertStationInspector(inspector, site) {
+  await expect(inspector.getByRole('heading')).toHaveText(site.id);
+  await expect(inspector).toContainText(`${site.h} м`);
+  await expect(inspector).toContainText(site.lat.toFixed(5));
+  await expect(inspector).toContainText(site.lon.toFixed(5));
 }
 
 async function visibleCanvasPoints(canvas, frame, candidates) {
@@ -237,13 +328,14 @@ test.describe('region desktop · WebGL2', () => {
     const terrainResponse = page.waitForResponse(r => pathOf(r) === `${DATA}base/terrain.bin`);
     const planResponse = page.waitForResponse(r => pathOf(r) === `${DATA}coverage/plan.json`);
     const rasterResponse = page.waitForResponse(r => pathOf(r) === `${DATA}coverage/grid.bin`);
-    const view = await enterRegion(page, traffic);
+    const { view, experimentTraffic } = await enterExperiment(page, traffic);
     const canvas = view.locator('canvas');
     await expect(canvas).toBeVisible({ timeout: 20_000 });
     expect(await canvas.evaluate(el => el.getContext('webgl2') instanceof WebGL2RenderingContext)).toBe(true);
 
     const manifest = await (await manifestResponse).json();
     const plan = await (await planResponse).json();
+    const repaired = await repairedStation(page, plan);
     const terrain = await (await terrainResponse).body();
     expect(terrain.length).toBe(manifest.terrain.cols * manifest.terrain.rows * 2);
     const distinctHeights = new Set();
@@ -284,7 +376,7 @@ test.describe('region desktop · WebGL2', () => {
     };
     const fitHeading = await heading();
     expect(Number.isFinite(fitHeading)).toBe(true);
-    expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);
+    expect([...experimentTraffic].filter(path => path.startsWith(TILES))).toEqual([]);
     const { points: [{ x, y }, ...moves], visible } = await orbitPath(canvas);
     await page.mouse.move(x, y);
     await page.mouse.down({ button: 'left' });
@@ -332,6 +424,13 @@ test.describe('region desktop · WebGL2', () => {
     await expect(scenarios).toHaveText(String(plan.scenarios.complete.count));
     await expect(coverageStats).toContainText(missed(municipalSamples - counts.complete));
     await expect.poll(async () => changedPixels(baseline, await frame())).toBeGreaterThan(35);
+    const direction = panel.getByRole('combobox', { name: 'Показатель покрытия' });
+    await direction.selectOption('DL');
+    await expect(coverageStats).toContainText(missed(plan.scenarios.complete.DL.rasterUncovered));
+    await direction.selectOption('UL');
+    await expect(coverageStats).toContainText(missed(plan.scenarios.complete.UL.rasterUncovered));
+    await direction.selectOption('twoWay');
+    await expect(coverageStats).toContainText(missed(municipalSamples - counts.complete));
     const coverage = panel.getByRole('checkbox', { name: 'Расчёт покрытия' });
     const covered = await frame();
     await coverage.uncheck();
@@ -341,12 +440,16 @@ test.describe('region desktop · WebGL2', () => {
     const antennas = panel.getByRole('checkbox', { name: 'Антенны' });
     await structures.uncheck();
     await antennas.uncheck();
+    const withWaterContext = await frame();
     await panel.getByRole('checkbox', { name: 'Дороги и вода' }).uncheck();
+    await expect.poll(async () => changedPixels(withWaterContext, await frame()), {
+      message: 'Toggling roads and water changes the composited map',
+    }).toBeGreaterThan(8);
     await expect.poll(async () => variedReliefPatches(await frame()), {
       message: 'City-scale terrain retains area shading in multiple patches with map overlays off',
     }).toBeGreaterThanOrEqual(3);
     await structures.check();
-    expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);
+    expect([...experimentTraffic].filter(path => path.startsWith(TILES))).toEqual([]);
 
     const nearby = [];
     page.on('response', response => {
@@ -356,7 +459,7 @@ test.describe('region desktop · WebGL2', () => {
     await expect(lod).toContainText(/детальн(?:ый вид|ые контуры).*?\b[1-9]\d*\s+тайл.*?\b[1-9]\d*\s+здани/i);
     await expect.poll(() => nearby.length).toBeGreaterThan(0);
     // At arm's length the renderer requests a small tile subset, not the complete inventory.
-    const nTiles = [...traffic].filter(path => path.startsWith(TILES)).length;
+    const nTiles = [...experimentTraffic].filter(path => path.startsWith(TILES)).length;
     expect(nTiles).toBeLessThan(manifest.tiles.length / 2);
     const tileBodies = new Map();
     await expect.poll(async () => {
@@ -376,6 +479,9 @@ test.describe('region desktop · WebGL2', () => {
     await expect.poll(async () => variedReliefPatches(await frame()), {
       message: 'District terrain retains area shading in multiple patches with map overlays off',
     }).toBeGreaterThanOrEqual(3);
+    const finder = panel.getByRole('combobox', { name: 'Найти точку' });
+    const inspector = panel.locator('.region-site');
+    await focusRepairedStation(finder, inspector, repaired);
     await view.getByRole('button', { name: 'Приблизить' }).click();
     const without = await frame(1400);
     await antennas.check();
@@ -386,27 +492,22 @@ test.describe('region desktop · WebGL2', () => {
     }).toBeGreaterThan(15);
     const targets = await visibleCanvasPoints(canvas, withAntennas, antennaPixelCandidates(without, withAntennas));
     expect(targets.length, 'At least one visible antenna marker should be reachable').toBeGreaterThan(0);
-    const inspector = panel.locator('.region-site');
     for (const target of targets) {
       await page.mouse.click(target.x, target.y);
-      if (await inspector.isVisible()) break;
+      if (await finder.inputValue() === repaired.id) break;
     }
-    await expect(inspector.getByRole('heading')).toBeVisible();
-    const id = await inspector.getByRole('heading').textContent();
-    const picked = plan.sites.find(site => site.id === id);
-    expect(picked, `Rendered antenna ${id} is in the published site plan`).toBeDefined();
-    await expect(inspector).toContainText(`${picked.h} м`);
-    await expect(inspector).toContainText(picked.lat.toFixed(5));
-    await expect(inspector).toContainText(picked.lon.toFixed(5));
+    await assertStationInspector(inspector, repaired);
 
     const additionalSite = plan.sites.find(site => site.added);
-    const finder = panel.getByRole('combobox', { name: 'Найти точку' });
     await finder.selectOption(additionalSite.id);
     await expect(inspector.getByRole('heading')).toHaveText(additionalSite.id);
     await expect(inspector).toContainText('Дополнительная позиция');
     await panel.getByRole('button', { name: 'Исходный' }).click();
     await expect(scenarios).toHaveText(String(plan.scenarios.base.count));
     await expect(finder.locator(`option[value="${additionalSite.id}"]`)).toHaveCount(0);
+    await panel.getByRole('button', { name: /Вернуться к плану по спросу/ }).click();
+    await expect(panel.getByRole('button', { name: 'Сейчас', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(scenarios).toHaveText('525');
   });
 });
 
@@ -414,12 +515,14 @@ test.describe('region mobile · no WebGL', () => {
   test.use({ disableWebGL: true });
 
   test('375px local 2D plan remains interactive and does not request building tiles', async ({ page, traffic }) => {
-    const view = await enterRegion(page, traffic, true);
+    const planResponse = page.waitForResponse(r => pathOf(r) === `${DATA}coverage/plan.json`);
+    const { view } = await enterExperiment(page, traffic, true);
     await expect(page.getByText(/не поддерживает WebGL2/i)).toBeVisible();
     const canvas = view.locator('canvas');
     await expect(canvas).toBeVisible();
     expect(await canvas.evaluate(el => el.getContext('2d') instanceof CanvasRenderingContext2D)).toBe(true);
     expect(await page.evaluate(() => document.createElement('canvas').getContext('webgl2') === null)).toBe(true);
+    const repaired = await repairedStation(page, await (await planResponse).json());
     await expectNoOverflow(page);
 
     const frame = size => canvasPixels(page, canvas, size);
@@ -432,18 +535,22 @@ test.describe('region mobile · no WebGL', () => {
     await expect.poll(async () => changedPixels(filled, await frame())).toBeGreaterThan(150);
     const antennas = page.getByRole('checkbox', { name: 'Антенны' });
     await antennas.uncheck();
+    const finder = page.getByRole('combobox', { name: 'Найти точку' });
+    const inspector = page.locator('.region-site');
+    await focusRepairedStation(finder, inspector, repaired);
+    const withWaterContext = await frame();
+    await page.getByRole('checkbox', { name: 'Дороги и вода' }).uncheck();
+    await expect.poll(async () => changedPixels(withWaterContext, await frame())).toBeGreaterThan(8);
     const without = await frame(500);
     await antennas.check();
     const onscreen = await frame(500);
     const targets = await visibleCanvasPoints(canvas, onscreen, antennaPixelCandidates(without, onscreen));
     expect(targets.length, 'Fallback renders a tappable antenna').toBeGreaterThan(0);
-    const inspector = page.locator('.region-site');
     for (const target of targets) {
       await page.touchscreen.tap(target.x, target.y);
-      if (await inspector.isVisible()) break;
+      if (await finder.inputValue() === repaired.id) break;
     }
-    await expect(inspector.getByRole('heading')).toBeVisible();
-    await expect(inspector).toContainText('Высота антенны');
+    await assertStationInspector(inspector, repaired);
     expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);
     await expectNoOverflow(page);
   });

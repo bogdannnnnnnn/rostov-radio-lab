@@ -34,10 +34,12 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run check:data
-      - run: node --test tests/rf-engine.test.mjs
+      - run: node --test tests/rf-engine.test.mjs tests/region-siting.mjs
       - run: npm run build
       - name: Install Chromium and OS dependencies
         run: npx --no-install playwright install --with-deps chromium
+      - name: Verify that the Don stays level and its islands stay dry
+        run: node tests/region-water.mjs
       - run: npm run test:browser
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

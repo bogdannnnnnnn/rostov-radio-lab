@@ -29,9 +29,10 @@ MATLAB binaries in it.
   uses real closed ways and multipolygon relations from the same
   2026-11-18 Geofabrik OSM extract (© OpenStreetMap contributors, ODbL 1.0).
   Water is not estimated by buffering a centerline.
-  The region scene obtains baseline and additions from the single separate
-  `public/data/region/coverage/plan.json` source. Those are synthetic design sites, not
-  surveyed real operators or masts; they are not duplicated in this bundle.
+  The default scene reads the shared-site demand forecast from `region/demand/plan.json`.
+  The area-wide B20 experiment loads `region/coverage/plan.json` and its receiver
+  grid only when selected. Both use the same local coordinates and corrected
+  baseline. These are synthetic sites, not surveyed operator infrastructure.
 - `manifest.json` identifies byte-exact inputs with SHA-256; `receipt.json`
   lists output sizes and hashes (the receipt excludes its own hash).
 
@@ -102,6 +103,19 @@ The script assembles the OSM relations before clipping, simplifies by 6 m
 while preserving topology and writes decimetre coordinates. It checks the
 Don at several locations and verifies that an island and central Rostov
 remain dry. The static site needs only the resulting 119,265-byte JSON file.
+
+The display mask is **not** the only siting input. Every transmitter is
+checked against both it and the full, unsimplified OSM water polygons, including
+small ponds omitted from the overview. The required distance from either
+is 66 m (60 m plus a 6 m simplification allowance). Water receivers remain
+in the B20 experiment. See [both planning methods](REGION-COVERAGE.md).
+
+In the 3D view each mapped water polygon has a horizontal surface; holes
+remain islands. Its level is estimated from the elevation grid, not a tide
+gauge or a hydraulic model. The display terrain is adjusted around water to
+avoid drawing hills through the river. Only display relief is multiplied by
+six. The raw elevation files, building/mast heights above ground and
+terrain used for RF path calculations are unchanged.
 
 For a different study tree, pass `--study-root /path/to/study`. The script
 writes only this site's region bundle and an automatically removed staging

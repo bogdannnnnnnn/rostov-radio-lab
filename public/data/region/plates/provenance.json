@@ -21,10 +21,10 @@
       "public/data/region/base/manifest.json": "f092672c768be779b47c66d10603ef91bed781c3c93ba8a6c2319d97c115878e",
       "public/data/region/base/terrain.bin": "c4f9839a22dacea773943681a95655daecf8502acc1c6ef376789ab0f8db2ec6",
       "public/data/region/base/context.json": "7384323c824f6d5da3d28768b12e8ab943a82c092f244131333c85bacfede84c",
-      "public/data/region/coverage/plan.json": "26354a6c962b1af16e4562aae031d1aff430287953bceab833ef5fa06292f4a7",
-      "public/data/region/coverage/grid.bin": "ba9447e9a5d181d6ce85c9d2b0f17d23c88267fa2a315388db8c53545c08372d"
+      "public/data/region/coverage/plan.json": "a078847dab3ea5cd7c0fd9eb544890a1c9200fb88f32e8b827501f09ae5e8938",
+      "public/data/region/coverage/grid.bin": "0881545b3ac99d32080fb310a49450fc53ae3bafd4ec1fcc4ec925c679050546"
     },
-    "sha256": "318b5a796d06c87fe6c37f833fb9bf2a94ffe64cb188841fd3c95395f35b8ff5"
+    "sha256": "28f8118d58068b4f95f3d453f6f070bdb1885d7c10fad20b7b3302427186535a"
   },
   "street.webp": {
     "title": "Улицы, рельеф и площадки",
@@ -49,15 +49,15 @@
       "public/data/region/base/manifest.json": "f092672c768be779b47c66d10603ef91bed781c3c93ba8a6c2319d97c115878e",
       "public/data/region/base/terrain.bin": "c4f9839a22dacea773943681a95655daecf8502acc1c6ef376789ab0f8db2ec6",
       "public/data/region/base/context.json": "7384323c824f6d5da3d28768b12e8ab943a82c092f244131333c85bacfede84c",
-      "public/data/region/coverage/plan.json": "26354a6c962b1af16e4562aae031d1aff430287953bceab833ef5fa06292f4a7",
-      "public/data/region/coverage/grid.bin": "ba9447e9a5d181d6ce85c9d2b0f17d23c88267fa2a315388db8c53545c08372d",
+      "public/data/region/coverage/plan.json": "a078847dab3ea5cd7c0fd9eb544890a1c9200fb88f32e8b827501f09ae5e8938",
+      "public/data/region/coverage/grid.bin": "0881545b3ac99d32080fb310a49450fc53ae3bafd4ec1fcc4ec925c679050546",
       "public/data/region/base/tiles/5_3.json": "a7513edc71a427af59ad0cdffb96c3e796ac414372828bb15442575d9c5054a9",
       "public/data/region/base/tiles/5_4.json": "d48676048eb4c9758648570315e1abc3c00a11f9b50309b39b033959be69893d",
       "public/data/region/base/tiles/6_3.json": "3d5f980c748fd9c64c23986d082a4acaff756000b4d199d940c1eba9e7a30c34",
       "public/data/region/base/tiles/6_4.json": "645d32a074387dfe2a0de6e3c9daf86d5c5754057499bbfc7e33b67a4ee796ff",
       "public/data/region/base/tiles/7_4.json": "b4ee64c907295e8ff025ebf0810d7da6934d00f3dd903598f9a10aa024326020"
     },
-    "sha256": "98d8da9d647c96cccf283447ea61044bb83e002c31d49618f0db2bf64cf6e544"
+    "sha256": "0af9c2fb45b7704985929532fb6544ffa2906d213fa2c99fc934087662ccb4e1"
   },
   "orientationChecks": {
     "southWestM": 1,
@@ -96,8 +96,8 @@
       0.72,
       0.32
     ],
-    "baseTwoWayCells": 669272,
-    "completeTwoWayCells": 889481,
+    "baseTwoWayCells": 668859,
+    "completeTwoWayCells": 889342,
     "excluded255": 1141899,
     "municipalCells": 889481
   },
@@ -128,9 +128,13 @@
     "geo/rostov-na-donu_grid.geojson": "4553b0e7799e30324f1933d9da536e0bae47bfab1bcd4c777efa860d18792880",
     "geo/boundary.geojson": "ca6f8ca6ce168e8e6808b80ea88b045eb6da2fdccc643d6544fa29b3c657776f",
     "results/plan/refined_sites_year0.csv": "991aa435c51a50500772901b0c45d817ff72feb704a6e2d7691f453f9ab37d50",
+    "results/plan/archive_20261120_004941_797/refined_sites_year0.csv": "991aa435c51a50500772901b0c45d817ff72feb704a6e2d7691f453f9ab37d50",
     "results/layers/A/coverage.csv": "f299bf46c7a1d1aa2e731fa34e6b480ac52dcd2842585026ec31add26d860208",
     "results/layers/A/passport.csv": "4747656c798c5f608db661910a2e52aab2b07805f622a95b01f375c907836c87",
     "results/maps/terrain/N47E039.hgt": "b525e3e40f1f8d3d5a6291a31caa593759e642294f4581876d0969de64f8854c",
-    "rostov-radio-lab/public/data/radio/reference.geojson": "5688b303998b50efdf36b5ab2bc37d14c10d567abc4d60d1ea2513dae5eab9dc"
+    "rostov-radio-lab/public/data/radio/reference.geojson": "5688b303998b50efdf36b5ab2bc37d14c10d567abc4d60d1ea2513dae5eab9dc",
+    "rostov-radio-lab/public/data/region/hydro.json": "6d5b482b7578e386c0602fc502d19efacaacef644fc35d25aa2c1b334b5cbce3",
+    "rostov-radio-lab/public/data/region/coverage/legacy-additions.csv": "7f76f20e4110400959219c0d79da440a55745a9a29571e2650613643c60c84e2",
+    "geo/south-fed-district-261118.osm.pbf": "7ef0c59d0a6ec92ab9db9634ac3ab1ad12df9f7a3db208b703188a880ef06667"
   }
 }
