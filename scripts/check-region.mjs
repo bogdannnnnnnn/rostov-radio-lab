@@ -22,6 +22,29 @@ const contains=(ring,x,y)=>{
 };
 const inBounds=(xy,x,y)=>xy.coordinates.some(p=>contains(p[0],x,y)&&!p.slice(1).some(r=>contains(r,x,y)));
 
+function checkHydro(manifest){
+  const bytes=read(root,'region/hydro.json'),h=JSON.parse(bytes);
+  assert.equal(sha(bytes),'6d5b482b7578e386c0602fc502d19efacaacef644fc35d25aa2c1b334b5cbce3');
+  assert.equal(h.version,1);assert.equal(h.crs,manifest.crs);
+  assert.deepEqual(h.originUTM,manifest.originUTM);assert.deepEqual(h.extent,manifest.extent);
+  assert.equal(h.source.license,'ODbL-1.0');
+  let net=0,holes=0;const [w,s,e,n]=h.extent;
+  for(const [outer,...inner] of h.polygons){
+    for(const ring of [outer,...inner]){
+      assert(ring.length>=4);assert.deepEqual(ring[0],ring.at(-1));
+      assert(ring.every(([x,y])=>x>=w&&x<=e&&y>=s&&y<=n));
+    }
+    net+=area(outer)-inner.reduce((sum,r)=>sum+area(r),0);holes+=inner.length;
+  }
+  assert.deepEqual([h.polygons.length,holes],[213,26]);near(net,h.validation.publishedWaterM2,1);
+  // Independent coordinates: three points on the Don centerline, then the
+  // theatre square, stadium and a real island within the river's outer ring.
+  const wet=(x,y)=>inBounds({coordinates:h.polygons},x,y);
+  assert([[4720,-5751],[389,-8207],[15012,-2880]].every(([x,y])=>wet(x,y)));
+  assert([[8395,-3212],[7866,-5272],[11809,-5618]].every(([x,y])=>!wet(x,y)));
+  console.log(`✓ Берега OSM: ${h.polygons.length} водных полигонов, ${holes} внутренних колец; русло Дона, суша и остров проверены`);
+}
+
 export function checkBase(){
   const m=json(bdir,'manifest.json'), receipt=json(bdir,'receipt.json');
   assert.equal(m.version,1);assert.equal(m.crs,'EPSG:32637');assert.deepEqual(m.originUTM,[548000,5234000]);
@@ -62,6 +85,7 @@ export function checkBase(){
     const i=(s.xy[1]-t.south)/t.step*t.cols+(s.xy[0]-t.west)/t.step;
     assert(Number.isInteger(i));near(d.readInt16LE(2*i),s.hgtBilinearM,.50001);
   }
+  checkHydro(m);
   console.log(`✓ 3D-основа: уникальных контуров — ${ids.size}, внутренних колец — ${holes}, тайлов — ${m.tiles.length}; проверены площади, высоты и контрольные точки SRTM (${lo}…${hi} м)`);
   return m;
 }

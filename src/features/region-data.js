@@ -12,8 +12,10 @@ export function heightAt(t, east, north) {
   const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(t.cols - 1, x0 + 1), y1 = Math.min(t.rows - 1, y0 + 1);
   const value = (a, b) => { const h = t.values[b * t.cols + a]; return h === -32768 ? 0 : h; };
   const dx = x - x0, dy = y - y0;
-  return (value(x0, y0) * (1 - dx) + value(x1, y0) * dx) * (1 - dy) +
-    (value(x0, y1) * (1 - dx) + value(x1, y1) * dx) * dy;
+  // Match the exact diagonal and triangles in the rendered elevation mesh.
+  return dx + dy <= 1
+    ? value(x0, y0) * (1 - dx - dy) + value(x1, y0) * dx + value(x0, y1) * dy
+    : value(x1, y1) * (dx + dy - 1) + value(x0, y1) * (1 - dx) + value(x1, y0) * (1 - dy);
 }
 
 export async function loadRegion(signal) {
@@ -22,10 +24,11 @@ export async function loadRegion(signal) {
     regionFetch("coverage/plan.json", signal),
   ]);
   if (manifest.version !== 1 || plan.version !== 1) throw new Error("Неизвестная версия данных");
-  const [buffer, overview, context] = await Promise.all([
+  const [buffer, overview, context, optionalHydro] = await Promise.all([
     regionFetch(`base/${manifest.terrain.url}`, signal, true),
     regionFetch(`base/${manifest.overview.url}`, signal),
     regionFetch("base/context.json", signal),
+    regionFetch("hydro.json", signal).catch(() => null),
   ]);
   const t = manifest.terrain;
   if (buffer.byteLength !== t.cols * t.rows * 2) throw new Error("Размер файла рельефа не соответствует описанию");
@@ -38,5 +41,8 @@ export async function loadRegion(signal) {
     if (bytes.byteLength !== plan.grid.cols * plan.grid.rows) throw new Error("Размер сетки покрытия не соответствует описанию");
     grid = { ...plan.grid, values: new Uint8Array(bytes) };
   }
-  return { manifest, plan, overview, context, terrain: { ...t, values }, grid };
+  const hydro = optionalHydro?.version === 1 && optionalHydro.crs === manifest.crs &&
+    Array.isArray(optionalHydro.polygons) && Array.isArray(optionalHydro.originUTM) &&
+    optionalHydro.originUTM.every((v, i) => v === manifest.originUTM[i]) ? optionalHydro : null;
+  return { manifest, plan, overview, context, hydro, terrain: { ...t, values }, grid };
 }

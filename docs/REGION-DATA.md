@@ -25,6 +25,10 @@ MATLAB binaries in it.
   web bundle contains an independently reprojected elevation grid, not the
   source HGT.
 - Context: existing public `public/data/city/city.json` water/major-road lines.
+  For the banks of the Don and the other mapped waters, `region/hydro.json`
+  uses real closed ways and multipolygon relations from the same
+  2026-11-18 Geofabrik OSM extract (© OpenStreetMap contributors, ODbL 1.0).
+  Water is not estimated by buffering a centerline.
   The region scene obtains baseline and additions from the single separate
   `public/data/region/coverage/plan.json` source. Those are synthetic design sites, not
   surveyed real operators or masts; they are not duplicated in this bundle.
@@ -60,6 +64,11 @@ All coordinates below are local metres except quantized ring integers.
   at actual footprint bounds, not replacements for the detailed buildings.
 - `context.json`: `{lines:[['water'|'road',[[east,north],...],name],...]}`.
   This is the existing generalized cartographic context, not a full inventory.
+- `../hydro.json` (beside `base/`): `[outer,hole,...]` rings in local
+  easting/northing metres, **explicitly closed**. The 213 polygons retain
+  26 internal rings, including islands. They are clipped to the rectangular
+  map extent, not the municipality or radio-coverage mask. The file records
+  source URL, license, PBF checksum, filtering criteria and water/land checks.
 
 Height priority is numeric OSM `height`/`building:height` (metres, recognised
 foot notation, or explicit metre units), then valid `building:levels × 3 m`,
@@ -81,6 +90,18 @@ From the study root, with NumPy, Shapely 2 and pyproj installed:
 ```sh
 geo/.venv/bin/python rostov-radio-lab/scripts/region_tiles.py
 ```
+
+To regenerate the shorelines separately, use the same local PBF and the GIS
+environment with pyosmium, pyproj and Shapely:
+
+```sh
+geo/.venv/bin/python rostov-radio-lab/scripts/region_hydro.py
+```
+
+The script assembles the OSM relations before clipping, simplifies by 6 m
+while preserving topology and writes decimetre coordinates. It checks the
+Don at several locations and verifies that an island and central Rostov
+remain dry. The static site needs only the resulting 119,265-byte JSON file.
 
 For a different study tree, pass `--study-root /path/to/study`. The script
 writes only this site's region bundle and an automatically removed staging

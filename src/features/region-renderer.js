@@ -1,5 +1,8 @@
 import { heightAt, regionFetch } from "./region-data";
 
+// Only the terrain elevation is exaggerated; building and antenna AGL remain in metres.
+const RELIEF = 6;
+
 /** WebGL2 renderer loaded only when the region route is mounted. */
 export async function createRegionRenderer(host, data, onPick, onStatus) {
   const THREE = await import("three");
@@ -10,26 +13,32 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   const cx = (west + east) / 2, cn = (south + north) / 2;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setClearColor(0xe4ebe2);
+  renderer.setClearColor(0xe8ece4);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xe4ebe2, 45000, 115000);
+  scene.fog = new THREE.Fog(0xe8ece4, 80000, 150000);
   const camera = new THREE.PerspectiveCamera(42, 1, 1, 250000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.listenToKeyEvents(host);
   controls.enableDamping = true; controls.dampingFactor = .15;
   controls.maxPolarAngle = Math.PI * .48; controls.minDistance = 250; controls.maxDistance = 100000;
   controls.enablePan = true;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x82968a, 2));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-10000, 25000, 15000); scene.add(sun);
-  const groundMaterial = new THREE.MeshStandardMaterial({ color: 0xc9d9c6, roughness: 1, side: THREE.DoubleSide });
+  scene.add(new THREE.HemisphereLight(0xeaf0df, 0x66765e, 1.25));
+  const sun = new THREE.DirectionalLight(0xfff6df, 1.8); sun.position.set(-24000, 18000, 12000); scene.add(sun);
+  const groundMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide });
   const geom = new THREE.BufferGeometry(), vertices = new Float32Array(terrain.cols * terrain.rows * 3);
+  const terrainColors = new Float32Array(terrain.cols * terrain.rows * 3);
+  const low = new THREE.Color("#b5c3a5"), middle = new THREE.Color("#8fa88b"), high = new THREE.Color("#66836c");
   for (let row = 0; row < terrain.rows; row++) for (let col = 0; col < terrain.cols; col++) {
     const i = row * terrain.cols + col, elevation = terrain.values[i];
     vertices[i * 3] = terrain.west + col * terrain.step;
-    vertices[i * 3 + 1] = elevation === -32768 ? 0 : elevation;
+    vertices[i * 3 + 1] = (elevation === -32768 ? 0 : elevation) * RELIEF;
     vertices[i * 3 + 2] = -(terrain.south + row * terrain.step);
+    const height = elevation === -32768 ? 0 : elevation;
+    const tint = height < 45 ? low.clone().lerp(middle, THREE.MathUtils.clamp((height + 5) / 50, 0, 1))
+      : middle.clone().lerp(high, THREE.MathUtils.clamp((height - 45) / 80, 0, 1));
+    terrainColors.set([tint.r, tint.g, tint.b], i * 3);
   }
   const indices = [];
   for (let y = 0; y < terrain.rows - 1; y++) for (let x = 0; x < terrain.cols - 1; x++) {
@@ -37,6 +46,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     indices.push(i, i + 1, i + terrain.cols, i + 1, i + terrain.cols + 1, i + terrain.cols);
   }
   geom.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+  geom.setAttribute("color", new THREE.BufferAttribute(terrainColors, 3));
   geom.setIndex(indices); geom.computeVertexNormals();
   const terrainMesh = new THREE.Mesh(geom, groundMaterial); scene.add(terrainMesh);
   let coverageTexture = null, coverageMesh = null, coverageMaterial = null;
@@ -49,49 +59,92 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     }
     geom.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     coverageTexture = new THREE.DataTexture(new Uint8Array((grid.cols + 2) * (grid.rows + 2) * 4), grid.cols + 2, grid.rows + 2, THREE.RGBAFormat);
-    coverageTexture.magFilter = coverageTexture.minFilter = THREE.NearestFilter;
-    coverageTexture.generateMipmaps = false; coverageTexture.colorSpace = THREE.SRGBColorSpace;
-    coverageMaterial = new THREE.MeshBasicMaterial({ map: coverageTexture, transparent: true, depthWrite: false, side: THREE.DoubleSide });
-    coverageMesh = new THREE.Mesh(geom, coverageMaterial); coverageMesh.position.y = 1.5; scene.add(coverageMesh);
+    coverageTexture.magFilter = THREE.NearestFilter;
+    coverageTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    coverageTexture.generateMipmaps = true; coverageTexture.colorSpace = THREE.SRGBColorSpace;
+    coverageMaterial = new THREE.MeshStandardMaterial({ map: coverageTexture, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    coverageMesh = new THREE.Mesh(geom, coverageMaterial); coverageMesh.position.y = 1; scene.add(coverageMesh);
   }
 
-  const material = new THREE.MeshStandardMaterial({ color: 0xe9ece2, roughness: .88 });
+  // Genuine OSM water polygons, optionally supplied separately. A texture follows
+  // the existing terrain triangles; no width is inferred from river centre lines.
+  let hydroMesh = null, hydroTexture = null, hydroGeometry = null, hydroMaterial = null;
+  if (data.hydro) {
+    const width = 2048, height = Math.round(width * (north - south) / (east - west));
+    const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d"); ctx.fillStyle = "#6d9fac";
+    for (const polygon of data.hydro.polygons) {
+      ctx.beginPath();
+      for (const ring of polygon) ring.forEach(([e, n], i) => {
+        const x = (e - west) / (east - west) * width, y = (north - n) / (north - south) * height;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.fill("evenodd");
+    }
+    hydroTexture = new THREE.CanvasTexture(canvas); hydroTexture.colorSpace = THREE.SRGBColorSpace;
+    hydroTexture.minFilter = THREE.LinearMipmapLinearFilter; hydroTexture.magFilter = THREE.LinearFilter;
+    hydroGeometry = geom.clone();
+    const uv = new Float32Array(terrain.cols * terrain.rows * 2);
+    for (let row = 0; row < terrain.rows; row++) for (let col = 0; col < terrain.cols; col++) {
+      const i = row * terrain.cols + col;
+      uv[i * 2] = (terrain.west + col * terrain.step - west) / (east - west);
+      uv[i * 2 + 1] = (terrain.south + row * terrain.step - south) / (north - south);
+    }
+    hydroGeometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    hydroMaterial = new THREE.MeshBasicMaterial({ map: hydroTexture, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    hydroMesh = new THREE.Mesh(hydroGeometry, hydroMaterial); hydroMesh.position.y = 2; scene.add(hydroMesh);
+  }
+
+  const material = new THREE.MeshStandardMaterial({ color: 0xe4dfcd, roughness: .95 });
   const overviewGeom = new THREE.BoxGeometry(1, 1, 1);
   const instances = new THREE.InstancedMesh(overviewGeom, material, overview.buildings.length);
   const matrix = new THREE.Matrix4(), pos = new THREE.Vector3(), scale = new THREE.Vector3(), quaternion = new THREE.Quaternion();
   overview.buildings.forEach((b, i) => {
     const [, e, n, w, d, h] = b;
-    pos.set(e, heightAt(terrain, e, n) + h / 2, -n); scale.set(Math.max(w, .5), Math.max(h, .5), Math.max(d, .5));
+    pos.set(e, heightAt(terrain, e, n) * RELIEF + h / 2, -n); scale.set(Math.max(w, .5), Math.max(h, .5), Math.max(d, .5));
     matrix.compose(pos, quaternion, scale); instances.setMatrixAt(i, matrix);
   });
   instances.instanceMatrix.needsUpdate = true; scene.add(instances);
+  const landmarkBuildings = overview.buildings.filter(b => b[3] * b[4] >= 10000);
+  const landmarks = new THREE.InstancedMesh(overviewGeom, material, landmarkBuildings.length);
+  landmarkBuildings.forEach(([, e, n, w, d, h], i) => {
+    pos.set(e, heightAt(terrain, e, n) * RELIEF + h / 2, -n); scale.set(Math.max(w, .5), Math.max(h, .5), Math.max(d, .5));
+    matrix.compose(pos, quaternion, scale); landmarks.setMatrixAt(i, matrix);
+  });
+  landmarks.instanceMatrix.needsUpdate = true; scene.add(landmarks);
 
   const lines = new THREE.Group(); scene.add(lines);
-  const roadMat = new THREE.LineBasicMaterial({ color: 0xa2aea0, transparent: true, opacity: .7 });
-  const waterMat = new THREE.LineBasicMaterial({ color: 0x5c99a1, transparent: true, opacity: .9 });
-  const lineVertices = { road: [], water: [] };
-  for (const [type, points] of context.lines) {
+  const roadMat = new THREE.LineBasicMaterial({ color: 0x8c9383, transparent: true, opacity: .46, depthWrite: false });
+  const waterMat = new THREE.LineBasicMaterial({ color: 0x568696, transparent: true, opacity: .8, depthWrite: false });
+  const lineVertices = { road: [], water: [], majorWater: [] };
+  for (const [type, points, name] of context.lines) {
     if (!Array.isArray(points) || points.length < 2) continue;
-    const target = lineVertices[type === "water" ? "water" : "road"];
-    for (let i = 1; i < points.length; i++) for (const [e, n] of [points[i - 1], points[i]]) {
-      target.push(e, heightAt(terrain, e, n) + 2, -n);
+    const target = lineVertices[type === "water" ? (name === "Дон" ? "majorWater" : "water") : "road"];
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const count = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (terrain.step / 2)));
+      for (let k = 0; k < count; k++) for (const t of [k / count, (k + 1) / count]) {
+        const e = a[0] + (b[0] - a[0]) * t, n = a[1] + (b[1] - a[1]) * t;
+        target.push(e, heightAt(terrain, e, n) * RELIEF + 4, -n);
+      }
     }
   }
   for (const [kind, positions] of Object.entries(lineVertices)) {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    lines.add(new THREE.LineSegments(geometry, kind === "water" ? waterMat : roadMat));
+    const line = new THREE.LineSegments(geometry, kind === "road" ? roadMat : waterMat);
+    line.name = kind; lines.add(line);
   }
   const boundary = new THREE.Group(); scene.add(boundary);
   const boundaryMat = new THREE.LineBasicMaterial({ color: 0x336f5c });
   for (const polygon of manifest.boundary.coordinates) for (const ring of polygon) {
-    boundary.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring.map(([e, n]) => new THREE.Vector3(e, heightAt(terrain, e, n) + 5, -n))), boundaryMat));
+    boundary.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring.map(([e, n]) => new THREE.Vector3(e, heightAt(terrain, e, n) * RELIEF + 5, -n))), boundaryMat));
   }
 
   const sites = new THREE.Group(); scene.add(sites);
   const siteGeom = new THREE.ConeGeometry(28, 110, 5);
   const siteMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
-  const baseColor = new THREE.Color("#b64d30"), addedColor = new THREE.Color("#416f98");
+  const baseColor = new THREE.Color("#9b4a36"), addedColor = new THREE.Color("#406789");
   const markerMesh = new THREE.InstancedMesh(siteGeom, siteMaterial, plan.sites.length);
   sites.add(markerMesh);
   const mastGeom = new THREE.CylinderGeometry(2, 2, 1, 5);
@@ -100,12 +153,21 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   let visibleSites = [];
   const sectors = new THREE.Group(); scene.add(sectors);
   const sectorMat = new THREE.LineBasicMaterial({ color: 0xbf4f30 });
-  let scenario = "base", direction = "twoWay", selection = null, visibility = { buildings: true, sites: true, coverage: true, context: true };
+  let scenario = "base", direction = "twoWay", selection = null, farView = false, visibility = { buildings: true, sites: true, coverage: true, context: true };
   function updateSites() {
-    visibleSites = plan.sites.filter(s => scenario === "complete" || !s.added);
+    const candidates = plan.sites.filter(s => scenario === "complete" || !s.added);
+    if (selection && !candidates.some(s => s.id === selection.id)) { selection = null; onPick(null); }
+    if (farView) {
+      const cells = new Set();
+      visibleSites = candidates.filter(s => {
+        const key = `${Math.floor(s.e / 2500)}:${Math.floor(s.n / 2500)}:${s.added ? 1 : 0}`;
+        if (cells.has(key)) return s.id === selection?.id;
+        cells.add(key); return true;
+      });
+    } else visibleSites = candidates;
     markerMesh.count = mastMesh.count = visibleSites.length;
     visibleSites.forEach((s, i) => {
-      const base = heightAt(terrain, s.e, s.n);
+      const base = heightAt(terrain, s.e, s.n) * RELIEF;
       markerMesh.setColorAt(i, s.added ? addedColor : baseColor);
       mastMesh.setColorAt(i, s.added ? addedColor : baseColor);
       pos.set(s.e, base + s.h / 2, -s.n);
@@ -116,27 +178,24 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     markerMesh.instanceMatrix.needsUpdate = mastMesh.instanceMatrix.needsUpdate = true;
     markerMesh.instanceColor.needsUpdate = mastMesh.instanceColor.needsUpdate = true;
     markerMesh.computeBoundingSphere();
-    if (selection && !visibleSites.some(s => s.id === selection.id)) { selection = null; onPick(null); }
     updateSectors(); request();
   }
   function updateSectors() {
     while (sectors.children.length) { const obj = sectors.children[0]; sectors.remove(obj); obj.geometry.dispose(); }
     if (!selection || !visibility.sites) return;
-    const y = heightAt(terrain, selection.e, selection.n) + selection.h;
+    const surface = (e, n) => new THREE.Vector3(e, heightAt(terrain, e, n) * RELIEF + 8, -n);
     for (const bearing of selection.azimuths || []) {
       const a = bearing * Math.PI / 180, length = 400;
       const tip = [selection.e + Math.sin(a) * length, selection.n + Math.cos(a) * length];
-      sectors.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(selection.e, y, -selection.n),
-        new THREE.Vector3(tip[0], y, -tip[1]),
-      ]), sectorMat));
+      const shaft = Array.from({ length: 11 }, (_, i) =>
+        surface(selection.e + (tip[0] - selection.e) * i / 10, selection.n + (tip[1] - selection.n) * i / 10));
+      sectors.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(shaft), sectorMat));
       const arrow = [-.52, .52].map(offset => [
         tip[0] - Math.sin(a + offset) * 90,
         tip[1] - Math.cos(a + offset) * 90,
       ]);
       sectors.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(arrow[0][0], y, -arrow[0][1]), new THREE.Vector3(tip[0], y, -tip[1]),
-        new THREE.Vector3(arrow[1][0], y, -arrow[1][1]),
+        surface(...arrow[0]), surface(...tip), surface(...arrow[1]),
       ]), sectorMat));
     }
   }
@@ -145,11 +204,11 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   let disposed = false, frame = 0, tileTimer = 0, detail = false, desired = [];
   function reportLOD() {
     if (!detail) {
-      onStatus(visibility.buildings ? `Общий вид: ${overview.buildings.length} упрощённых зданий; детальные контуры — при приближении.` : "Слой зданий выключен.");
+      onStatus(visibility.buildings ? `Общий вид: ${farView ? landmarks.count : overview.buildings.length} крупных упрощённых зданий; контуры и все антенны — при приближении.` : "Слой зданий выключен.");
       return;
     }
     let buildings = 0; for (const mesh of cache.values()) buildings += mesh.userData.buildingCount;
-    onStatus(`Детальный вид: загружено ${cache.size} тайлов, ${buildings} зданий${pending.size ? " · загрузка…" : ""}. Рельеф SRTM, 80 м; высоты без увеличения.`);
+    onStatus(`Детальный вид: загружено ${cache.size} тайлов, ${buildings} зданий${pending.size ? " · загрузка…" : ""}. Рельеф SRTM ×6; высоты зданий и антенн не увеличены.`);
   }
   function updateCoverage() {
     const grid = data.grid;
@@ -160,7 +219,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
       const code = grid.values[row * grid.cols + col], i = ((row + 1) * (grid.cols + 2) + col + 1) * 4;
       if (code === 255) continue;
       const covered = (code & mask) !== 0;
-      pixels[i] = covered ? 115 : 231; pixels[i + 1] = covered ? 174 : 187; pixels[i + 2] = covered ? 134 : 128; pixels[i + 3] = 170;
+      pixels[i] = covered ? 83 : 188; pixels[i + 1] = covered ? 137 : 112; pixels[i + 2] = covered ? 114 : 83; pixels[i + 3] = 105;
     }
     coverageMesh.visible = visibility.coverage; coverageTexture.needsUpdate = true; request();
   }
@@ -205,8 +264,12 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
         for (const ring of rings.slice(1)) { const hole = new THREE.Path(); draw(hole, ring); shape.holes.push(hole); }
         const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(h, .5), bevelEnabled: false, curveSegments: 1 });
         g.rotateX(-Math.PI / 2);
-        const center = rings[0].reduce((a, p) => [a[0] + p[0] / rings[0].length, a[1] + p[1] / rings[0].length], [0, 0]);
-        g.translate(0, heightAt(terrain, ...center), 0);
+        const positions = g.getAttribute("position");
+        for (let i = 0; i < positions.count; i++) {
+          positions.setY(i, positions.getY(i) + heightAt(terrain, positions.getX(i), -positions.getZ(i)) * RELIEF);
+        }
+        positions.needsUpdate = true;
+        g.computeVertexNormals();
         // Normalize to non-indexed, position + normal only for reliable merging.
         if (g.index) { const n = g.toNonIndexed(); g.dispose(); all.push(n); } else all.push(g);
       }
@@ -237,8 +300,13 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   function updateTiles() {
     if (disposed) return;
     const distance = camera.position.distanceTo(controls.target);
+    const far = distance > 17000;
+    if (far !== farView) { farView = far; updateSites(); }
     detail = distance < 6500 && visibility.buildings;
-    instances.visible = visibility.buildings && !detail; tileGroup.visible = detail;
+    instances.visible = visibility.buildings && !detail && !farView;
+    landmarks.visible = visibility.buildings && !detail && farView;
+    tileGroup.visible = detail;
+    for (const line of lines.children) line.visible = !farView || (line.name === "majorWater" && !hydroMesh);
     if (!detail) { for (const c of pending.values()) c.abort(); reportLOD(); return; }
     const e = controls.target.x, n = -controls.target.z;
     const nearest = manifest.tiles.map(t => {
@@ -281,7 +349,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
       const site = [...plan.sites].sort((a, b) => Math.hypot(a.lat - preset.lat, a.lon - preset.lon) - Math.hypot(b.lat - preset.lat, b.lon - preset.lon))[0];
       if (site) { e = site.e; n = site.n; distance = 3200; }
     }
-    const h = heightAt(terrain, e, n); controls.target.set(e, h, -n);
+    const h = heightAt(terrain, e, n) * RELIEF; controls.target.set(e, h, -n);
     camera.position.set(e + distance * .55, h + distance * .68, -n + distance * .75);
     camera.lookAt(controls.target); controls.update(); updateTiles(); request();
   };
@@ -289,10 +357,10 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   return {
     fit,
     selectSite(id) {
-      selection = visibleSites.find(s => String(s.id) === String(id)) || null;
+      selection = plan.sites.find(s => String(s.id) === String(id) && (scenario === "complete" || !s.added)) || null;
       onPick(selection?.id ?? null);
       if (selection) {
-        const h = heightAt(terrain, selection.e, selection.n);
+        const h = heightAt(terrain, selection.e, selection.n) * RELIEF;
         const shift = new THREE.Vector3(selection.e, h, -selection.n).sub(controls.target);
         controls.target.add(shift); camera.position.add(shift);
         const offset = camera.position.clone().sub(controls.target);
@@ -304,13 +372,13 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     zoom(factor) { const v = camera.position.clone().sub(controls.target).multiplyScalar(factor); camera.position.copy(controls.target).add(v); controls.update(); updateTiles(); request(); },
     setScenario(value) { scenario = value; updateSites(); updateCoverage(); },
     setDirection(value) { direction = value; updateCoverage(); },
-    setVisibility(value) { visibility = value; sites.visible = value.sites; sectors.visible = value.sites; lines.visible = value.context; updateTiles(); updateCoverage(); request(); },
+    setVisibility(value) { visibility = value; sites.visible = value.sites; sectors.visible = value.sites; lines.visible = value.context; if (hydroMesh) hydroMesh.visible = value.context; updateTiles(); updateCoverage(); request(); },
     dispose() {
       disposed = true; cancelAnimationFrame(frame); clearTimeout(tileTimer); observer.disconnect();
       for (const c of pending.values()) c.abort();
       for (const mesh of cache.values()) disposeTile(mesh);
       renderer.domElement.removeEventListener("pointerdown", pointerDown); renderer.domElement.removeEventListener("pointerup", pointerUp);
-      controls.dispose(); geom.dispose(); groundMaterial.dispose(); coverageTexture?.dispose(); coverageMaterial?.dispose(); overviewGeom.dispose(); material.dispose();
+      controls.dispose(); geom.dispose(); groundMaterial.dispose(); coverageTexture?.dispose(); coverageMaterial?.dispose(); hydroGeometry?.dispose(); hydroTexture?.dispose(); hydroMaterial?.dispose(); overviewGeom.dispose(); material.dispose();
       siteGeom.dispose(); mastGeom.dispose(); siteMaterial.dispose(); sectorMat.dispose(); roadMat.dispose(); waterMat.dispose(); boundaryMat.dispose();
       lines.children.forEach(o => o.geometry.dispose()); boundary.children.forEach(o => o.geometry.dispose());
       sectors.children.forEach(o => o.geometry.dispose()); renderer.dispose(); renderer.domElement.remove();

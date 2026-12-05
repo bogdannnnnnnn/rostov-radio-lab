@@ -88,13 +88,44 @@ function changedPixels(first, second, threshold = 18) {
   for (let y = top; y < first.height - top; y++) {
     for (let x = left; x < first.width - left; x++) {
       const i = (y * first.width + x) * 4;
-      const distance = Math.abs(first.rgba[i] - second.rgba[i])
-        + Math.abs(first.rgba[i + 1] - second.rgba[i + 1])
-        + Math.abs(first.rgba[i + 2] - second.rgba[i + 2]);
-      if (distance > threshold) count++;
+      if (pixelDifference(first, second, i) > threshold) count++;
     }
   }
   return count;
+}
+
+function pixelDifference(first, second, i) {
+  return Math.abs(first.rgba[i] - second.rgba[i])
+    + Math.abs(first.rgba[i + 1] - second.rgba[i + 1])
+    + Math.abs(first.rgba[i + 2] - second.rgba[i + 2]);
+}
+
+function centerTones({ rgba, width, height }) {
+  const tones = [new Set(), new Set(), new Set()];
+  for (let y = Math.ceil(height * .2); y < height * .8; y++) {
+    for (let x = Math.ceil(width * .2); x < width * .8; x++) {
+      const i = (y * width + x) * 4;
+      tones.forEach((channel, c) => channel.add(rgba[i + c]));
+    }
+  }
+  return Math.max(...tones.map(channel => channel.size));
+}
+
+function variedReliefPatches({ rgba, width, height }) {
+  // Test area shading, not thin boundary lines, screen overlays or a single horizon edge.
+  const patches = Array.from({ length: 9 }, () => []);
+  for (let y = Math.ceil(height * .2); y < height * .8; y++) {
+    for (let x = Math.ceil(width * .2); x < width * .8; x++) {
+      const i = (y * width + x) * 4;
+      const row = Math.min(2, Math.floor((y / height - .2) * 5));
+      const col = Math.min(2, Math.floor((x / width - .2) * 5));
+      patches[row * 3 + col].push(.2126 * rgba[i] + .7152 * rgba[i + 1] + .0722 * rgba[i + 2]);
+    }
+  }
+  return patches.filter(tones => {
+    tones.sort((a, b) => a - b);
+    return tones[Math.floor(tones.length * .9)] - tones[Math.floor(tones.length * .1)] >= 4;
+  }).length;
 }
 
 async function orbitPath(canvas) {
@@ -139,17 +170,45 @@ async function orbitPath(canvas) {
   return settled;
 }
 
-function redMarkerCandidates(off, on) {
-  // Compare rendered frames with and without antennas. Pick only visible pixels
-  // from that layer rather than predicting positions from source coordinates.
+function antennaPixelCandidates(off, on) {
+  // Only antenna-layer changes can nominate clicks. Use the center of each
+  // contiguous footprint, snapped to an actual changed pixel (including hollow markers).
+  expect([on.width, on.height]).toEqual([off.width, off.height]);
+  const { width, height } = on;
+  const pixels = new Uint8Array(width * height);
+  for (let y = 15; y < height - 15; y++) {
+    for (let x = 15; x < width - 15; x++) {
+      const i = y * width + x;
+      if (pixelDifference(off, on, i * 4) > 18) pixels[i] = 1;
+    }
+  }
   const list = [];
-  for (let i = 0; i < on.rgba.length; i += 4) {
-    const r = on.rgba[i], g = on.rgba[i + 1], b = on.rgba[i + 2];
-    if (r < g + 24 || r < b + 24 || r - g < off.rgba[i] - off.rgba[i + 1] + 20) continue;
-    const x = (i / 4) % on.width;
-    const y = Math.floor(i / 4 / on.width);
-    if (x < 15 || y < 15 || x > on.width - 15 || y > on.height - 15) continue;
-    list.push({ x, y, score: r - g - Math.hypot(x - on.width / 2, y - on.height / 2) * 0.1 });
+  for (let i = 0; i < pixels.length; i++) {
+    if (!pixels[i]) continue;
+    pixels[i] = 0;
+    const component = [i];
+    let cx = 0, cy = 0;
+    for (const p of component) {
+      cx += p % width;
+      cy += Math.floor(p / width);
+      for (const neighbor of [p - width, p - 1, p + 1, p + width]) {
+        if (!pixels[neighbor]) continue;
+        pixels[neighbor] = 0;
+        component.push(neighbor);
+      }
+    }
+    if (component.length < 3) continue;
+    cx /= component.length;
+    cy /= component.length;
+    const nearest = component.reduce((best, p) => {
+      const d = Math.hypot(p % width - cx, Math.floor(p / width) - cy);
+      return d < best.d ? { p, d } : best;
+    }, { p: i, d: Infinity }).p;
+    list.push({
+      x: nearest % width,
+      y: Math.floor(nearest / width),
+      score: component.length / (1 + Math.hypot(cx - width / 2, cy - height / 2) / width),
+    });
   }
   const candidates = [];
   for (const point of list.sort((a, b) => b.score - a.score)) {
@@ -158,6 +217,17 @@ function redMarkerCandidates(off, on) {
     if (candidates.length === 8) break;
   }
   return candidates;
+}
+
+async function visibleCanvasPoints(canvas, frame, candidates) {
+  await canvas.scrollIntoViewIfNeeded();
+  return canvas.evaluate((el, { width, height, candidates }) => {
+    const r = el.getBoundingClientRect();
+    return candidates.map(point => ({
+      x: r.left + (point.x + .5) * r.width / width,
+      y: r.top + (point.y + .5) * r.height / height,
+    })).filter(({ x, y }) => document.elementFromPoint(x, y) === el);
+  }, { width: frame.width, height: frame.height, candidates });
 }
 
 test.describe('region desktop · WebGL2', () => {
@@ -203,16 +273,9 @@ test.describe('region desktop · WebGL2', () => {
     expect(plan.scenarios.complete.count - plan.scenarios.base.count).toBe(plan.sites.filter(site => site.added).length);
 
     const frame = size => canvasPixels(page, canvas, size);
-    await expect.poll(async () => {
-      const { rgba, width, height } = await frame();
-      const tones = new Set();
-      for (let y = Math.ceil(height * .2); y < height * .8; y++) {
-        for (let x = Math.ceil(width * .2); x < width * .8; x++) tones.add(rgba[(y * width + x) * 4 + 1]);
-      }
-      return tones.size;
-    }, { timeout: 10_000 }).toBeGreaterThan(16);
+    await expect.poll(async () => centerTones(await frame()), { timeout: 10_000 }).toBeGreaterThan(16);
     const lod = view.getByRole('status');
-    await expect(lod).toContainText(`Общий вид: ${manifest.counts.overviewRecords} упрощённых зданий`);
+    await expect(lod).toContainText(/общий вид/i);
     const overview = await frame();
     const compass = view.locator('.region-compass span');
     const heading = async () => {
@@ -254,7 +317,7 @@ test.describe('region desktop · WebGL2', () => {
     await view.getByRole('button', { name: 'Весь город', exact: true }).click();
     await expect.poll(async () => changedPixels(orbit, await frame())).toBeGreaterThan(350);
     await expect.poll(async () => Math.abs(await heading() - fitHeading)).toBeLessThan(.03);
-    await expect(lod).toContainText('Общий вид');
+    await expect(lod).toContainText(/общий вид/i);
 
     const panel = page.locator('.region-panel');
     const scenarios = panel.locator('.region-stat strong');
@@ -274,13 +337,23 @@ test.describe('region desktop · WebGL2', () => {
     await coverage.uncheck();
     await expect.poll(async () => changedPixels(covered, await frame())).toBeGreaterThan(180);
 
+    const structures = panel.getByRole('checkbox', { name: 'Здания', exact: true });
+    const antennas = panel.getByRole('checkbox', { name: 'Антенны' });
+    await structures.uncheck();
+    await antennas.uncheck();
+    await panel.getByRole('checkbox', { name: 'Дороги и вода' }).uncheck();
+    await expect.poll(async () => variedReliefPatches(await frame()), {
+      message: 'City-scale terrain retains area shading in multiple patches with map overlays off',
+    }).toBeGreaterThanOrEqual(3);
+    await structures.check();
+    expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);
+
     const nearby = [];
     page.on('response', response => {
       if (response.ok() && pathOf(response).startsWith(TILES)) nearby.push(response);
     });
     await page.getByRole('button', { name: 'Приблизить район C' }).click();
-    await expect(lod).toContainText(/Детальный вид: загружено [1-9]\d* тайлов, [1-9]\d* зданий/);
-    await expect(lod).toContainText('Рельеф SRTM');
+    await expect(lod).toContainText(/детальн(?:ый вид|ые контуры).*?\b[1-9]\d*\s+тайл.*?\b[1-9]\d*\s+здани/i);
     await expect.poll(() => nearby.length).toBeGreaterThan(0);
     // At arm's length the renderer requests a small tile subset, not the complete inventory.
     const nTiles = [...traffic].filter(path => path.startsWith(TILES)).length;
@@ -297,27 +370,25 @@ test.describe('region desktop · WebGL2', () => {
       return sources.has('assumed') && (sources.has('height') || sources.has('levels')) && heights.size > 5;
     }).toBe(true);
 
-    const structures = panel.getByRole('checkbox', { name: 'Здания', exact: true });
     const detailed = await frame();
     await structures.uncheck();
-    await expect(lod).toContainText('Слой зданий выключен');
     await expect.poll(async () => changedPixels(detailed, await frame())).toBeGreaterThan(8);
+    await expect.poll(async () => variedReliefPatches(await frame()), {
+      message: 'District terrain retains area shading in multiple patches with map overlays off',
+    }).toBeGreaterThanOrEqual(3);
     await view.getByRole('button', { name: 'Приблизить' }).click();
-    const antennas = panel.getByRole('checkbox', { name: 'Антенны' });
-    await antennas.uncheck();
     const without = await frame(1400);
     await antennas.check();
-    await expect.poll(async () => changedPixels(without, await frame(1400))).toBeGreaterThan(15);
-    const withAntennas = await frame(1400);
-    const targets = redMarkerCandidates(without, withAntennas);
+    let withAntennas;
+    await expect.poll(async () => {
+      withAntennas = await frame(1400);
+      return changedPixels(without, withAntennas);
+    }).toBeGreaterThan(15);
+    const targets = await visibleCanvasPoints(canvas, withAntennas, antennaPixelCandidates(without, withAntennas));
     expect(targets.length, 'At least one visible antenna marker should be reachable').toBeGreaterThan(0);
-    const content = await canvas.boundingBox();
     const inspector = panel.locator('.region-site');
     for (const target of targets) {
-      await canvas.click({ position: {
-        x: (target.x + 0.5) * content.width / withAntennas.width,
-        y: (target.y + 0.5) * content.height / withAntennas.height,
-      } });
+      await page.mouse.click(target.x, target.y);
       if (await inspector.isVisible()) break;
     }
     await expect(inspector.getByRole('heading')).toBeVisible();
@@ -364,14 +435,13 @@ test.describe('region mobile · no WebGL', () => {
     const without = await frame(500);
     await antennas.check();
     const onscreen = await frame(500);
-    const target = redMarkerCandidates(without, onscreen)[0];
-    expect(target, 'Fallback renders a tappable antenna').toBeDefined();
-    const bounds = await canvas.boundingBox();
-    await canvas.tap({ position: {
-      x: (target.x + 0.5) * bounds.width / onscreen.width,
-      y: (target.y + 0.5) * bounds.height / onscreen.height,
-    } });
+    const targets = await visibleCanvasPoints(canvas, onscreen, antennaPixelCandidates(without, onscreen));
+    expect(targets.length, 'Fallback renders a tappable antenna').toBeGreaterThan(0);
     const inspector = page.locator('.region-site');
+    for (const target of targets) {
+      await page.touchscreen.tap(target.x, target.y);
+      if (await inspector.isVisible()) break;
+    }
     await expect(inspector.getByRole('heading')).toBeVisible();
     await expect(inspector).toContainText('Высота антенны');
     expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);

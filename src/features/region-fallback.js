@@ -1,6 +1,6 @@
 /** Useful local 2D plan when WebGL2 is unavailable. */
 export function createRegionFallback(host, data, onPick, onStatus) {
-  const { manifest, plan, overview, context, grid } = data;
+  const { manifest, plan, overview, context, grid, hydro } = data;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-label", "План города: выберите антенну нажатием");
   host.appendChild(canvas);
@@ -19,8 +19,8 @@ export function createRegionFallback(host, data, onPick, onStatus) {
       const code = grid.values[y * grid.cols + x], i = ((grid.rows - y - 1) * grid.cols + x) * 4;
       if (code === 255) continue;
       const covered = (code & mask) !== 0;
-      image.data[i] = covered ? 115 : 231; image.data[i + 1] = covered ? 174 : 187;
-      image.data[i + 2] = covered ? 134 : 128; image.data[i + 3] = 180;
+      image.data[i] = covered ? 83 : 188; image.data[i + 1] = covered ? 137 : 112;
+      image.data[i + 2] = covered ? 114 : 83; image.data[i + 3] = 105;
     }
     c.putImageData(image, 0, 0);
   }
@@ -41,14 +41,23 @@ export function createRegionFallback(host, data, onPick, onStatus) {
     if (visibility.coverage && grid) {
       const [x, y] = transform(grid.west, grid.south + grid.rows * grid.step);
       const [x2, y2] = transform(grid.west + grid.cols * grid.step, grid.south);
-      ctx.imageSmoothingEnabled = false; ctx.drawImage(coverage, x, y, x2 - x, y2 - y);
+      ctx.imageSmoothingEnabled = span > 13000; ctx.drawImage(coverage, x, y, x2 - x, y2 - y);
     }
     const path = (points) => { ctx.beginPath(); points.forEach(([e, n], i) => { const p = transform(e, n); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); };
     ctx.strokeStyle = "#3e7963"; ctx.lineWidth = 1.4;
     for (const poly of manifest.boundary.coordinates) for (const ring of poly) { path(ring); ctx.stroke(); }
-    if (visibility.context) for (const [type, points] of context.lines) {
+    if (visibility.context && hydro) {
+      ctx.fillStyle = "#6d9fac";
+      for (const polygon of hydro.polygons) {
+        ctx.beginPath();
+        for (const ring of polygon) { ring.forEach(([e, n], i) => { const p = transform(e, n); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.closePath(); }
+        ctx.fill("evenodd");
+      }
+    }
+    if (visibility.context) for (const [type, points, name] of context.lines) {
       if (!points.length) continue;
-      path(points); ctx.strokeStyle = type === "water" ? "#6d9fac" : "#b2beb1"; ctx.lineWidth = .7; ctx.stroke();
+      if (span > 17000 && !(type === "water" && name === "Дон" && !hydro)) continue;
+      path(points); ctx.strokeStyle = type === "water" ? "#568696" : "#a8b2a1"; ctx.lineWidth = type === "water" ? 1 : .6; ctx.stroke();
     }
     if (visibility.buildings && span < 13000) {
       ctx.fillStyle = "#8ea99a"; const scale = Math.min(w, h) / span;
@@ -58,13 +67,22 @@ export function createRegionFallback(host, data, onPick, onStatus) {
         ctx.fillRect(x - bw * scale / 2, y - bd * scale / 2, Math.max(1, bw * scale), Math.max(1, bd * scale));
       }
     }
-    if (visibility.sites) for (const site of plan.sites) {
-      if (scenario === "base" && site.added) continue;
+    if (visibility.sites) for (const site of shownSites()) {
       const [x, y] = transform(site.e, site.n);
       if (x < 0 || y < 0 || x > w || y > h) continue;
       ctx.beginPath(); ctx.arc(x, y, site.id === selected ? 5 : 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = site.id === selected ? "#7f2d20" : site.added ? "#416f98" : "#bf5034"; ctx.fill();
+      ctx.fillStyle = site.id === selected ? "#7f2d20" : site.added ? "#406789" : "#9b4a36"; ctx.fill();
     }
+  }
+  function shownSites() {
+    const candidates = plan.sites.filter(site => scenario === "complete" || !site.added);
+    if (span <= 17000) return candidates;
+    const cells = new Set();
+    return candidates.filter(site => {
+      const key = `${Math.floor(site.e / 2500)}:${Math.floor(site.n / 2500)}:${site.added ? 1 : 0}`;
+      if (cells.has(key)) return site.id === selected;
+      cells.add(key); return true;
+    });
   }
   function resize() {
     const box = host.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
@@ -85,8 +103,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
     if (!drag.moved && visibility.sites) {
       const rect = canvas.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
       let nearest = null, distance = 14;
-      for (const site of plan.sites) {
-        if (scenario === "base" && site.added) continue;
+      for (const site of shownSites()) {
         const p = transform(site.e, site.n), d = Math.hypot(p[0] - x, p[1] - y);
         if (d < distance) { distance = d; nearest = site; }
       }
@@ -108,7 +125,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
   canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", up);
   canvas.addEventListener("wheel", wheel, { passive: false });
   makeCoverage(); resize();
-  onStatus(`2D-план: ${overview.buildings.length} упрощённых зданий; детальные 3D-контуры и рельеф недоступны.`);
+  onStatus(`2D-план: при приближении доступна выборка из ${overview.buildings.length} упрощённых зданий; объёмный рельеф недоступен.`);
   return {
     selectSite(id) {
       const site = plan.sites.find(s => String(s.id) === String(id) && (scenario === "complete" || !s.added));
