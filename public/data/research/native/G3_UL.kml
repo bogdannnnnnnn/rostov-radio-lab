@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<GroundOverlay><name>G3_UL.png</name><color>88ffffff</color><Icon>
+<href>G3_UL.png</href>
+<viewBoundScale>0.75</viewBoundScale></Icon><LatLonBox>
+<north> 47.3315</north>
+<south> 47.25951</south>
+<east> 39.7592</east>
+<west> 39.65305</west>
+</LatLonBox></GroundOverlay></kml>

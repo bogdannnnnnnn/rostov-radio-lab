@@ -1,0 +1,16 @@
+node_modules/
+dist/
+site-out/
+test-results/
+playwright-report/
+artifacts/
+.cache/
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+!public/data/research/native/*.log
+# Local browser checkpoints, not input data or public figures.
+tests/*-mobile.png

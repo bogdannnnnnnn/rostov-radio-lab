@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "crs": "EPSG:32637",
+  "originUTM": [
+    548000,
+    5234000
+  ],
+  "plan.webp": {
+    "title": "Связь в масштабе города",
+    "caption": "Исходный и дополненный планы в одной области; DL и UL с одной площадкой.",
+    "method": "Исходные биты 4 и 32 grid.bin, 255 исключены; шаг и доли по центрам ячеек из plan.json. Рельеф SRTM, граница и водотоки OSM.",
+    "extentLocalM": [
+      -17358,
+      -11605,
+      16429,
+      12407
+    ],
+    "rasterStepM": 20,
+    "scaleBarM": 5000,
+    "sourceSHA": {
+      "public/data/region/base/manifest.json": "f092672c768be779b47c66d10603ef91bed781c3c93ba8a6c2319d97c115878e",
+      "public/data/region/base/terrain.bin": "c4f9839a22dacea773943681a95655daecf8502acc1c6ef376789ab0f8db2ec6",
+      "public/data/region/base/context.json": "7384323c824f6d5da3d28768b12e8ab943a82c092f244131333c85bacfede84c",
+      "public/data/region/coverage/plan.json": "26354a6c962b1af16e4562aae031d1aff430287953bceab833ef5fa06292f4a7",
+      "public/data/region/coverage/grid.bin": "ba9447e9a5d181d6ce85c9d2b0f17d23c88267fa2a315388db8c53545c08372d"
+    },
+    "sha256": "318b5a796d06c87fe6c37f833fb9bf2a94ffe64cb188841fd3c95395f35b8ff5"
+  },
+  "street.webp": {
+    "title": "Улицы, рельеф и площадки",
+    "caption": "Косая авторская проекция реальных контуров, рельефа и исходных и добавленных площадок.",
+    "method": "Ортографическая косая проекция EPSG:32637; полигональные контуры и отверстия OSM, высоты из base tiles, основание SRTM, вертикальное преувеличение ×3; не снимок сайта.",
+    "extentLocalM": [
+      5991.603,
+      3743.319,
+      6991.603,
+      4743.319
+    ],
+    "heightExaggeration": 3,
+    "terrainStepM": 80,
+    "scaleBarM": 200,
+    "buildingParts": 948,
+    "sites": 8,
+    "selectedSiteIds": [
+      "region-0938",
+      "region-0484"
+    ],
+    "sourceSHA": {
+      "public/data/region/base/manifest.json": "f092672c768be779b47c66d10603ef91bed781c3c93ba8a6c2319d97c115878e",
+      "public/data/region/base/terrain.bin": "c4f9839a22dacea773943681a95655daecf8502acc1c6ef376789ab0f8db2ec6",
+      "public/data/region/base/context.json": "7384323c824f6d5da3d28768b12e8ab943a82c092f244131333c85bacfede84c",
+      "public/data/region/coverage/plan.json": "26354a6c962b1af16e4562aae031d1aff430287953bceab833ef5fa06292f4a7",
+      "public/data/region/coverage/grid.bin": "ba9447e9a5d181d6ce85c9d2b0f17d23c88267fa2a315388db8c53545c08372d",
+      "public/data/region/base/tiles/5_3.json": "a7513edc71a427af59ad0cdffb96c3e796ac414372828bb15442575d9c5054a9",
+      "public/data/region/base/tiles/5_4.json": "d48676048eb4c9758648570315e1abc3c00a11f9b50309b39b033959be69893d",
+      "public/data/region/base/tiles/6_3.json": "3d5f980c748fd9c64c23986d082a4acaff756000b4d199d940c1eba9e7a30c34",
+      "public/data/region/base/tiles/6_4.json": "645d32a074387dfe2a0de6e3c9daf86d5c5754057499bbfc7e33b67a4ee796ff",
+      "public/data/region/base/tiles/7_4.json": "b4ee64c907295e8ff025ebf0810d7da6934d00f3dd903598f9a10aa024326020"
+    },
+    "sha256": "98d8da9d647c96cccf283447ea61044bb83e002c31d49618f0db2bf64cf6e544"
+  },
+  "orientationChecks": {
+    "southWestM": 1,
+    "northWestM": 104,
+    "southEastM": 1,
+    "terrainRows": "юг → север",
+    "gridRows": "юг → север",
+    "gridSamples": [
+      {
+        "rowFromSouth": 1,
+        "colFromWest": 822,
+        "eastM": -910.0,
+        "northM": -11590.0,
+        "byte": 57
+      },
+      {
+        "rowFromSouth": 306,
+        "colFromWest": 1050,
+        "eastM": 3650.0,
+        "northM": -5490.0,
+        "byte": 63
+      },
+      {
+        "rowFromSouth": 1200,
+        "colFromWest": 1261,
+        "eastM": 7870.0,
+        "northM": 12390.0,
+        "byte": 63
+      }
+    ],
+    "streetNorthScreenVector": [
+      -0.72,
+      0.32
+    ],
+    "streetEastScreenVector": [
+      0.72,
+      0.32
+    ],
+    "baseTwoWayCells": 669272,
+    "completeTwoWayCells": 889481,
+    "excluded255": 1141899,
+    "municipalCells": 889481
+  },
+  "sourceAttribution": "© OpenStreetMap contributors, ODbL; SRTM N47E039; учебная модель LTE B20.",
+  "underlyingSourceSHA": {
+    "boundary": {
+      "path": "geo/boundary.geojson",
+      "sha256": "ca6f8ca6ce168e8e6808b80ea88b045eb6da2fdccc643d6544fa29b3c657776f",
+      "bytes": 33496
+    },
+    "buildings": {
+      "path": "geo/buildings_relation_corrected.geojson",
+      "sha256": "cd7860999700b2db801432f1b31363e4d4dca5721c28618c8cc72887fa4c26f7",
+      "bytes": 53732183
+    },
+    "terrain": {
+      "path": "results/maps/terrain/N47E039.hgt",
+      "sha256": "b525e3e40f1f8d3d5a6291a31caa593759e642294f4581876d0969de64f8854c",
+      "bytes": 25934402
+    },
+    "cityLayers": {
+      "path": "rostov-radio-lab/public/data/city/city.json",
+      "sha256": "0709f32bbdd78021cbb6e97d8c1fcf9749de27e1d9e720bb0ea20779af22dfcc",
+      "bytes": 1923243
+    }
+  },
+  "coverageSourceSHA": {
+    "geo/rostov-na-donu_grid.geojson": "4553b0e7799e30324f1933d9da536e0bae47bfab1bcd4c777efa860d18792880",
+    "geo/boundary.geojson": "ca6f8ca6ce168e8e6808b80ea88b045eb6da2fdccc643d6544fa29b3c657776f",
+    "results/plan/refined_sites_year0.csv": "991aa435c51a50500772901b0c45d817ff72feb704a6e2d7691f453f9ab37d50",
+    "results/layers/A/coverage.csv": "f299bf46c7a1d1aa2e731fa34e6b480ac52dcd2842585026ec31add26d860208",
+    "results/layers/A/passport.csv": "4747656c798c5f608db661910a2e52aab2b07805f622a95b01f375c907836c87",
+    "results/maps/terrain/N47E039.hgt": "b525e3e40f1f8d3d5a6291a31caa593759e642294f4581876d0969de64f8854c",
+    "rostov-radio-lab/public/data/radio/reference.geojson": "5688b303998b50efdf36b5ab2bc37d14c10d567abc4d60d1ea2513dae5eab9dc"
+  }
+}

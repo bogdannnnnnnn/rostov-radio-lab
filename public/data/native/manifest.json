@@ -1,0 +1,608 @@
+{
+  "kind": "scalar propagationData from native MATLAB R2024a coverage/sinr; independent public rendering",
+  "not_ui_screenshot": true,
+  "basemap": {
+    "kind": "authored neutral local coordinate graticule",
+    "attribution": "No third-party tile imagery or cartographic pixels"
+  },
+  "terrain": {
+    "source": "AWS Skadi N47E039.hgt; existing local DTED2 conversion",
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N47/N47E039.hgt.gz",
+    "registration": "lab3_public_srtm",
+    "dted_sha256": "bc475d14c6fa21dd4355a1390887034e845c617df28d6823292466a65eba3f44"
+  },
+  "framing": "One shared panel extent per role, containing all observed sample coordinates and the entire union of the 19 nominal 1000 m horizontal site discs, with 350 m external padding.",
+  "roles": {
+    "A": {
+      "center_WGS84": [
+        47.24554834022498,
+        39.63285707146702
+      ],
+      "extent_m_Emin_Emax_Nmin_Nmax": [
+        -4189.427412719396,
+        4189.427412715637,
+        -3848.994138082479,
+        3848.9941380880155
+      ],
+      "union_bbox_m_Emin_Emax_Nmin_Nmax": [
+        -3537.0959097114905,
+        3537.095909708269,
+        -3197.1895096453813,
+        3197.189509650918
+      ],
+      "tx_count": 57,
+      "site_coordinates_WGS84": [
+        [
+          47.2258107413241,
+          39.616070775308
+        ],
+        [
+          47.2258107413241,
+          39.632857071467
+        ],
+        [
+          47.2258107413241,
+          39.649643367626
+        ],
+        [
+          47.2356795407745,
+          39.6076776272285
+        ],
+        [
+          47.2356795407745,
+          39.6244639233875
+        ],
+        [
+          47.2356795407745,
+          39.6412502195465
+        ],
+        [
+          47.2356795407745,
+          39.6580365157055
+        ],
+        [
+          47.245548340225,
+          39.599284479149
+        ],
+        [
+          47.245548340225,
+          39.616070775308
+        ],
+        [
+          47.245548340225,
+          39.632857071467
+        ],
+        [
+          47.245548340225,
+          39.649643367626
+        ],
+        [
+          47.245548340225,
+          39.666429663785
+        ],
+        [
+          47.2554171396754,
+          39.6076776272285
+        ],
+        [
+          47.2554171396754,
+          39.6244639233875
+        ],
+        [
+          47.2554171396754,
+          39.6412502195465
+        ],
+        [
+          47.2554171396754,
+          39.6580365157055
+        ],
+        [
+          47.2652859391259,
+          39.616070775308
+        ],
+        [
+          47.2652859391259,
+          39.632857071467
+        ],
+        [
+          47.2652859391259,
+          39.649643367626
+        ]
+      ],
+      "tx_csv_sha256": "2ab1b1e48f0833a8ec637fc80d3120fac04f69b7dfe508182c96ddb313dd0ef6",
+      "calibration_sha256": "8388eb1fc5bebc4d031e63582705bccc7b14801c4ef64a13011eadf77728fb1e",
+      "figures": {
+        "coverage-ci": {
+          "file": "A/coverage-ci.webp",
+          "csv": "A/coverage-ci.csv",
+          "webp_sha256": "9b6ea2fd6d8bb56c7503dfcad49a305fc32153484ac990b5419e98931d41f3b2",
+          "csv_sha256": "81bea9a06ca61e8727edd66d4b1c4f151219915e1275be68032771648a3f70bd",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 969,
+          "model": "close-in",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 806000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -77.5842012390536,
+          "max": -26.573502291285,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -97.45757490560675,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-ci": {
+          "file": "A/sinr-ci.webp",
+          "csv": "A/sinr-ci.csv",
+          "webp_sha256": "d433b14230815e85ab20edc7cffd9f0c69082287e783dc9cbf6d5c117e197fb3",
+          "csv_sha256": "4cdea7bf2ced73dc45ac79073ac52106541d12138ab9554a85a3f67ec4e412ef",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 969,
+          "model": "close-in",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 806000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -3.24663281394116,
+          "max": 19.847393640534,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -97.45757490560675,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "coverage-lr": {
+          "file": "A/coverage-lr.webp",
+          "csv": "A/coverage-lr.csv",
+          "webp_sha256": "9248b39bcfe12865d9c7b6c6d904a54040ab390f8ffa458fc5c287f2ff6c5828",
+          "csv_sha256": "24ec8a99c843a9d93c9acd5394ae50aed181a90fc73ea5fe27d9e2a6071b572a",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 4090,
+          "model": "longley-rice",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 806000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -70.169997664267,
+          "max": -18.1362773081626,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -97.45757490560675,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-lr": {
+          "file": "A/sinr-lr.webp",
+          "csv": "A/sinr-lr.csv",
+          "webp_sha256": "590ee7591b0bbe815efc8859bd13a6e944a365efcb6adce2174f2ec8fdcfdff2",
+          "csv_sha256": "5ab44daf8b4626a86891542a37063d21240ca16aa26165611d33b0c0566251c6",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 3740,
+          "model": "longley-rice",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 806000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -7.2366266547496,
+          "max": 18.1221408375825,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -97.45757490560675,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        }
+      }
+    },
+    "B": {
+      "center_WGS84": [
+        47.29011220490758,
+        39.70612761871588
+      ],
+      "extent_m_Emin_Emax_Nmin_Nmax": [
+        -2652.3092597378113,
+        2652.309259740494,
+        -2517.4582121248213,
+        2517.458212129567
+      ],
+      "union_bbox_m_Emin_Emax_Nmin_Nmax": [
+        -1999.917881667462,
+        1999.9178816701447,
+        -1865.9542872162692,
+        1865.954287221015
+      ],
+      "tx_count": 57,
+      "site_coordinates_WGS84": [
+        [
+          47.2823332407752,
+          39.6995062468919
+        ],
+        [
+          47.2823332407752,
+          39.7061276187159
+        ],
+        [
+          47.2823332407752,
+          39.7127489905398
+        ],
+        [
+          47.2862227228414,
+          39.69619556098
+        ],
+        [
+          47.2862227228414,
+          39.7028169328039
+        ],
+        [
+          47.2862227228414,
+          39.7094383046279
+        ],
+        [
+          47.2862227228414,
+          39.7160596764518
+        ],
+        [
+          47.2901122049076,
+          39.692884875068
+        ],
+        [
+          47.2901122049076,
+          39.6995062468919
+        ],
+        [
+          47.2901122049076,
+          39.7061276187159
+        ],
+        [
+          47.2901122049076,
+          39.7127489905398
+        ],
+        [
+          47.2901122049076,
+          39.7193703623638
+        ],
+        [
+          47.2940016869738,
+          39.69619556098
+        ],
+        [
+          47.2940016869738,
+          39.7028169328039
+        ],
+        [
+          47.2940016869738,
+          39.7094383046279
+        ],
+        [
+          47.2940016869738,
+          39.7160596764518
+        ],
+        [
+          47.29789116904,
+          39.6995062468919
+        ],
+        [
+          47.29789116904,
+          39.7061276187159
+        ],
+        [
+          47.29789116904,
+          39.7127489905398
+        ]
+      ],
+      "tx_csv_sha256": "69879d3938861e7e92af9f0068f820f706b9728b76afc95076b76df9a4177c3a",
+      "calibration_sha256": "1824b201673f36b9936bb192c973e347ebd1a6abcec9c8381af108a967577bf5",
+      "figures": {
+        "coverage-ci": {
+          "file": "B/coverage-ci.webp",
+          "csv": "B/coverage-ci.csv",
+          "webp_sha256": "19d42248352f988c85f9e440b49e2cdef7ef045d55fcc2b9314111c003a06acd",
+          "csv_sha256": "94476e1185e7b1c872cf88d600d6172f2f2bdc946ba42d1740f26df50e89d9c7",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 368,
+          "model": "close-in",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 1842500000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -80.1087121711784,
+          "max": -32.346117135867,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -94.44727494896694,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-ci": {
+          "file": "B/sinr-ci.webp",
+          "csv": "B/sinr-ci.csv",
+          "webp_sha256": "8f26a35be74a29cb8b465884fddca26927b511fd3eb415a3306935caf29372be",
+          "csv_sha256": "c38d084891447088f5eef96748d2446c81f930fc6080e899c44c43085890d1ed",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 368,
+          "model": "close-in",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 1842500000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -8.7810787060156,
+          "max": 13.8494469707914,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -94.44727494896694,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "coverage-lr": {
+          "file": "B/coverage-lr.webp",
+          "csv": "B/coverage-lr.csv",
+          "webp_sha256": "ecf057b3d57738856a4fdc9e012d0b93e373415a9ab472fecfb217e6b2aecefa",
+          "csv_sha256": "f31c8132a4314ce086c3795d2cf20ca6085b4a5a0d3c8220d8b8e9e7cf8daed9",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 1566,
+          "model": "longley-rice",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 1842500000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -79.0890081078611,
+          "max": -16.0501494243328,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -94.44727494896694,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-lr": {
+          "file": "B/sinr-lr.webp",
+          "csv": "B/sinr-lr.csv",
+          "webp_sha256": "628c3fc0a98599a3a6b39a95fb5f9a0426241f11c2c601c3a5a244f82e8a3c91",
+          "csv_sha256": "74c0e21adf484b9ea0243d55cec03bde02983b34e14aebe767a1daae769224d4",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 1362,
+          "model": "longley-rice",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 1842500000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -10.8309748620618,
+          "max": 19.9702586882689,
+          "receiver_gain_dB": -1,
+          "receiver_noise_dBm": -94.44727494896694,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        }
+      }
+    },
+    "C": {
+      "center_WGS84": [
+        47.23612621489503,
+        39.70541008689385
+      ],
+      "extent_m_Emin_Emax_Nmin_Nmax": [
+        -2051.661983445991,
+        2051.661983445991,
+        -1995.0599730857246,
+        1995.0599730896795
+      ],
+      "union_bbox_m_Emin_Emax_Nmin_Nmax": [
+        -1400.0767787360655,
+        1400.0767787360655,
+        -1346.4766538457664,
+        1346.4766538497213
+      ],
+      "tx_count": 57,
+      "site_coordinates_WGS84": [
+        [
+          47.2330137763948,
+          39.7027635125054
+        ],
+        [
+          47.2330137763948,
+          39.7054100868938
+        ],
+        [
+          47.2330137763948,
+          39.7080566612823
+        ],
+        [
+          47.2345699956449,
+          39.7014402253111
+        ],
+        [
+          47.2345699956449,
+          39.7040867996996
+        ],
+        [
+          47.2345699956449,
+          39.7067333740881
+        ],
+        [
+          47.2345699956449,
+          39.7093799484766
+        ],
+        [
+          47.236126214895,
+          39.7001169381169
+        ],
+        [
+          47.236126214895,
+          39.7027635125054
+        ],
+        [
+          47.236126214895,
+          39.7054100868938
+        ],
+        [
+          47.236126214895,
+          39.7080566612823
+        ],
+        [
+          47.236126214895,
+          39.7107032356708
+        ],
+        [
+          47.2376824341452,
+          39.7014402253111
+        ],
+        [
+          47.2376824341452,
+          39.7040867996996
+        ],
+        [
+          47.2376824341452,
+          39.7067333740881
+        ],
+        [
+          47.2376824341452,
+          39.7093799484766
+        ],
+        [
+          47.2392386533953,
+          39.7027635125054
+        ],
+        [
+          47.2392386533953,
+          39.7054100868938
+        ],
+        [
+          47.2392386533953,
+          39.7080566612823
+        ]
+      ],
+      "tx_csv_sha256": "13ba0999d520a754249ad5e9f0cb7ea333c58bf87b0b5960834e031d1d15e904",
+      "calibration_sha256": "0466996504db700027e6cc6730dfca082022d32dd3c936f07f2899409d0f7847",
+      "figures": {
+        "coverage-ci": {
+          "file": "C/coverage-ci.webp",
+          "csv": "C/coverage-ci.csv",
+          "webp_sha256": "2288a95ee266f61f56c72aeb30c6fda79e11e13287fe4a5a0fb0c3a0adb93492",
+          "csv_sha256": "56e110fc7aacc5c17a1c790e01698a218898ab27176e37b1cbe2e80e819c8266",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 208,
+          "model": "close-in",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 3500000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -70.546949980136,
+          "max": -23.5881733291813,
+          "receiver_gain_dB": 2.010299956639812,
+          "receiver_noise_dBm": -87.07534852191957,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-ci": {
+          "file": "C/sinr-ci.webp",
+          "csv": "C/sinr-ci.csv",
+          "webp_sha256": "a8623f949d3a6d2cdee33dde40353317ba4079236efd6f98522ec8117deefe59",
+          "csv_sha256": "664f61292d0138cfe9e794040a7cd5f39aee1755738b65b0aeec449a5949433a",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 208,
+          "model": "close-in",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 3500000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -11.2428432084841,
+          "max": 6.82938548438032,
+          "receiver_gain_dB": 2.010299956639812,
+          "receiver_noise_dBm": -87.07534852191957,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "coverage-lr": {
+          "file": "C/coverage-lr.webp",
+          "csv": "C/coverage-lr.csv",
+          "webp_sha256": "46871d33d2634896f3cfd6c08d61e9c3c8244be676ac98cdc41c3f28992ae3fc",
+          "csv_sha256": "81ac05be362e9d106ce12489edc5224a7f4289d6fd466f7d4dbd49cb3f540588",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "coverage",
+          "count": 866,
+          "model": "longley-rice",
+          "units": "dBm",
+          "field": "Power",
+          "frequency_Hz": 3500000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -96.0108243783922,
+          "max": -8.37453648117556,
+          "receiver_gain_dB": 2.010299956639812,
+          "receiver_noise_dBm": -87.07534852191957,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        },
+        "sinr-lr": {
+          "file": "C/sinr-lr.webp",
+          "csv": "C/sinr-lr.csv",
+          "webp_sha256": "6a110a21f6ae9a7c0090c503b1148111c1d057b1367554ccf8f60de1bba34b6d",
+          "csv_sha256": "2d33ec44397fe46235166f3b37b395349d33961b178bb24b8b9d96f6fe5cf488",
+          "size_px": [
+            1650,
+            1290
+          ],
+          "matlab_function": "sinr",
+          "count": 672,
+          "model": "longley-rice",
+          "units": "dB",
+          "field": "SINR",
+          "frequency_Hz": 3500000000.0,
+          "resolution_argument_m": 200,
+          "max_range_per_site_m": 1000,
+          "min": -9.43112225523025,
+          "max": 13.799686068458,
+          "receiver_gain_dB": 2.010299956639812,
+          "receiver_noise_dBm": -87.07534852191957,
+          "receiver_height_m": 1.5,
+          "engine": "24.1.0.2537033 (R2024a)"
+        }
+      }
+    }
+  }
+}

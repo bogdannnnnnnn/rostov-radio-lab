@@ -1,0 +1,1270 @@
+{
+  "schemaVersion": 1,
+  "title": "Размещение БС на высоких крышах: B3, район B",
+  "status": "complete-native",
+  "band": "LTE B3 FDD",
+  "frequency": {
+    "dlMHz": 1842.5,
+    "ulMHz": 1747.5
+  },
+  "source": {
+    "engine": "Radio Mobile",
+    "version": "11.6.8",
+    "provenance": "provenance.json"
+  },
+  "limitations": [
+    "Рассчитан эффект переноса трёх координат при равной высоте AGL: это не эксперимент по увеличению высоты антенн.",
+    "OSM содержит 14 этажей, но не измеренные высоты. Оценка 42 м (3 м/этаж) плюс условное крепление 2 м; доступ, несущая способность и наличие прав не проверялись.",
+    "Это бинарные пороги принятой мощности, не абсолютный SINR и не прогноз трафика. Нет моделирования новых межсотовых помех и совместной нагрузки.",
+    "Только SRTM и одинаковые секторные огибающие, без фасадов и локальной застройки. Высота DEM меняется при переносе; это часть исследуемого эффекта.",
+    "Участок выбран заранее по границам B; результат относится только к этой конфигурации, не ко всем кровлям Ростова.",
+    "Общая область сравнения исключает 200 м вокруг каждой из шести позиций. Радиальные оценки начинаются с 200 м и цензурируются границей участка.",
+    "Бинарный результат близок к порогу с дискретностью нативного растра; новые карты не интерполируют и не восстанавливают значения дБм."
+  ],
+  "bounds": [
+    39.692883787506666,
+    47.281129093157666,
+    39.7193714499251,
+    47.29909531665749
+  ],
+  "scenarios": [
+    {
+      "id": "baseline",
+      "label": "Геометрическая схема",
+      "description": "Три фиксированные вершины треугольника, 44 м AGL."
+    },
+    {
+      "id": "roofs",
+      "label": "Кандидатные крыши",
+      "description": "Три отдельные крыши OSM с 14 этажами, те же 44 м AGL."
+    }
+  ],
+  "sites": [
+    {
+      "id": "G1",
+      "pairId": 1,
+      "scenario": "baseline",
+      "lon": 39.69923308014227,
+      "lat": 47.28687464712614,
+      "heightAglM": 44,
+      "movementM": 0,
+      "geometricOffsetM": [
+        -520,
+        -360
+      ],
+      "demGroundM": 30.8,
+      "antennaAmslM": 74.8
+    },
+    {
+      "id": "R1",
+      "pairId": 1,
+      "scenario": "roofs",
+      "lon": 39.69386791684352,
+      "lat": 47.28958393519455,
+      "heightAglM": 44,
+      "movementM": 504.47975235385536,
+      "levels": 14,
+      "osmHeightTag": null,
+      "roofEstimatedM": 42,
+      "mastAssumedM": 2,
+      "sourceFeatureIndex": 3251,
+      "osmRelationId": null,
+      "footprint": [
+        [
+          [
+            39.6939462,
+            47.28954679999999
+          ],
+          [
+            39.6939323,
+            47.2894785
+          ],
+          [
+            39.693844,
+            47.2894868
+          ],
+          [
+            39.6938331,
+            47.2894332
+          ],
+          [
+            39.6937153,
+            47.2894442
+          ],
+          [
+            39.6937312,
+            47.289522
+          ],
+          [
+            39.693689,
+            47.2895259
+          ],
+          [
+            39.6936992,
+            47.2895763
+          ],
+          [
+            39.6937945,
+            47.2895673
+          ],
+          [
+            39.6938245,
+            47.2897147
+          ],
+          [
+            39.6938766,
+            47.2897098
+          ],
+          [
+            39.6938837,
+            47.2897448
+          ],
+          [
+            39.6939846,
+            47.2897354
+          ],
+          [
+            39.6939692,
+            47.2896601
+          ],
+          [
+            39.6940242,
+            47.28965489999999
+          ],
+          [
+            39.6940011,
+            47.2895416
+          ],
+          [
+            39.6939462,
+            47.28954679999999
+          ]
+        ]
+      ],
+      "osmType": "way",
+      "osmId": 85194305,
+      "osmVersion": "4",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/85194305",
+      "demGroundM": 36.8,
+      "antennaAmslM": 80.8
+    },
+    {
+      "id": "G2",
+      "pairId": 2,
+      "scenario": "baseline",
+      "lon": 39.713022157289494,
+      "lat": 47.28687464712614,
+      "heightAglM": 44,
+      "movementM": 0,
+      "geometricOffsetM": [
+        520,
+        -360
+      ],
+      "demGroundM": 49.3,
+      "antennaAmslM": 93.3
+    },
+    {
+      "id": "R2",
+      "pairId": 2,
+      "scenario": "roofs",
+      "lon": 39.71725429699936,
+      "lat": 47.28645138331727,
+      "heightAglM": 44,
+      "movementM": 322.647650125645,
+      "levels": 14,
+      "osmHeightTag": null,
+      "roofEstimatedM": 42,
+      "mastAssumedM": 2,
+      "sourceFeatureIndex": 3522,
+      "osmRelationId": null,
+      "footprint": [
+        [
+          [
+            39.7171492,
+            47.2863495
+          ],
+          [
+            39.7171054,
+            47.2863448
+          ],
+          [
+            39.7170924,
+            47.2863997
+          ],
+          [
+            39.7171897,
+            47.2864102
+          ],
+          [
+            39.7171601,
+            47.2865362
+          ],
+          [
+            39.7172088,
+            47.2865415
+          ],
+          [
+            39.7171944,
+            47.2866029
+          ],
+          [
+            39.7173103,
+            47.2866155
+          ],
+          [
+            39.7173248,
+            47.2865541
+          ],
+          [
+            39.7173681,
+            47.2865588
+          ],
+          [
+            39.7173967,
+            47.2864371
+          ],
+          [
+            39.7173507,
+            47.2864321
+          ],
+          [
+            39.717364,
+            47.2863757
+          ],
+          [
+            39.7172656,
+            47.286365
+          ],
+          [
+            39.7172803,
+            47.2863027
+          ],
+          [
+            39.7171633,
+            47.28629
+          ],
+          [
+            39.7171492,
+            47.2863495
+          ]
+        ]
+      ],
+      "osmType": "way",
+      "osmId": 86533644,
+      "osmVersion": "5",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/86533644",
+      "demGroundM": 43.0,
+      "antennaAmslM": 87.0
+    },
+    {
+      "id": "G3",
+      "pairId": 3,
+      "scenario": "baseline",
+      "lon": 39.70612761871588,
+      "lat": 47.29550813454331,
+      "heightAglM": 44,
+      "movementM": 0,
+      "geometricOffsetM": [
+        0,
+        600
+      ],
+      "demGroundM": 71.0,
+      "antennaAmslM": 115.0
+    },
+    {
+      "id": "R3",
+      "pairId": 3,
+      "scenario": "roofs",
+      "lon": 39.70588640873465,
+      "lat": 47.295332685504924,
+      "heightAglM": 44,
+      "movementM": 26.675295346537148,
+      "levels": 14,
+      "osmHeightTag": null,
+      "roofEstimatedM": 42,
+      "mastAssumedM": 2,
+      "sourceFeatureIndex": 4872,
+      "osmRelationId": null,
+      "footprint": [
+        [
+          [
+            39.7057315,
+            47.2954325
+          ],
+          [
+            39.7058148,
+            47.2954408
+          ],
+          [
+            39.7058286,
+            47.2953772
+          ],
+          [
+            39.7060158,
+            47.2953959
+          ],
+          [
+            39.706022,
+            47.2953673
+          ],
+          [
+            39.7061059,
+            47.2953757
+          ],
+          [
+            39.7061234,
+            47.2952947
+          ],
+          [
+            39.7060335,
+            47.2952857
+          ],
+          [
+            39.7060402,
+            47.2952545
+          ],
+          [
+            39.7058681,
+            47.2952374
+          ],
+          [
+            39.7058613,
+            47.2952686
+          ],
+          [
+            39.7057691,
+            47.2952594
+          ],
+          [
+            39.7057556,
+            47.2953214
+          ],
+          [
+            39.7056701,
+            47.2953129
+          ],
+          [
+            39.705653,
+            47.29539170000001
+          ],
+          [
+            39.7057385,
+            47.29540020000001
+          ],
+          [
+            39.7057315,
+            47.2954325
+          ]
+        ]
+      ],
+      "osmType": "way",
+      "osmId": 98241656,
+      "osmVersion": "5",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/98241656",
+      "demGroundM": 67.8,
+      "antennaAmslM": 111.8
+    }
+  ],
+  "results": [
+    {
+      "scenario": "baseline",
+      "link": "DL",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 10,
+        "2": 132,
+        "3": 1991
+      },
+      "observedDirections": 216,
+      "censoredDirections": 183,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 0,
+      "worstDirections": [
+        {
+          "site": "G3",
+          "scenario": "baseline",
+          "link": "DL",
+          "bearingDeg": 130,
+          "firstOutageRadiusLowerM": 680,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1300
+        },
+        {
+          "site": "G1",
+          "scenario": "baseline",
+          "link": "DL",
+          "bearingDeg": 90,
+          "firstOutageRadiusLowerM": 720,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1500
+        },
+        {
+          "site": "G3",
+          "scenario": "baseline",
+          "link": "DL",
+          "bearingDeg": 140,
+          "firstOutageRadiusLowerM": 720,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1540
+        }
+      ]
+    },
+    {
+      "scenario": "roofs",
+      "link": "DL",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 21,
+        "2": 324,
+        "3": 1788
+      },
+      "observedDirections": 174,
+      "censoredDirections": 139,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 42,
+      "worstDirections": [
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "DL",
+          "bearingDeg": 125,
+          "firstOutageRadiusLowerM": 620,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1240
+        },
+        {
+          "site": "R1",
+          "scenario": "roofs",
+          "link": "DL",
+          "bearingDeg": 155,
+          "firstOutageRadiusLowerM": 740,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1020
+        },
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "DL",
+          "bearingDeg": 140,
+          "firstOutageRadiusLowerM": 740,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1580
+        }
+      ]
+    },
+    {
+      "scenario": "baseline",
+      "link": "UL",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 72,
+        "2": 398,
+        "3": 1663
+      },
+      "observedDirections": 216,
+      "censoredDirections": 149,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 0,
+      "worstDirections": [
+        {
+          "site": "G2",
+          "scenario": "baseline",
+          "link": "UL",
+          "bearingDeg": 0,
+          "firstOutageRadiusLowerM": 480,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1340
+        },
+        {
+          "site": "G2",
+          "scenario": "baseline",
+          "link": "UL",
+          "bearingDeg": 160,
+          "firstOutageRadiusLowerM": 540,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 660
+        },
+        {
+          "site": "G3",
+          "scenario": "baseline",
+          "link": "UL",
+          "bearingDeg": 155,
+          "firstOutageRadiusLowerM": 560,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        }
+      ]
+    },
+    {
+      "scenario": "roofs",
+      "link": "UL",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 101,
+        "2": 673,
+        "3": 1359
+      },
+      "observedDirections": 174,
+      "censoredDirections": 110,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 42,
+      "worstDirections": [
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "UL",
+          "bearingDeg": 145,
+          "firstOutageRadiusLowerM": 520,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        },
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "UL",
+          "bearingDeg": 200,
+          "firstOutageRadiusLowerM": 580,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        },
+        {
+          "site": "R1",
+          "scenario": "roofs",
+          "link": "UL",
+          "bearingDeg": 90,
+          "firstOutageRadiusLowerM": 600,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        }
+      ]
+    },
+    {
+      "scenario": "baseline",
+      "link": "twoWay",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 72,
+        "2": 398,
+        "3": 1663
+      },
+      "observedDirections": 216,
+      "censoredDirections": 149,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 0,
+      "worstDirections": [
+        {
+          "site": "G2",
+          "scenario": "baseline",
+          "link": "twoWay",
+          "bearingDeg": 0,
+          "firstOutageRadiusLowerM": 480,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1340
+        },
+        {
+          "site": "G2",
+          "scenario": "baseline",
+          "link": "twoWay",
+          "bearingDeg": 160,
+          "firstOutageRadiusLowerM": 540,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 660
+        },
+        {
+          "site": "G3",
+          "scenario": "baseline",
+          "link": "twoWay",
+          "bearingDeg": 155,
+          "firstOutageRadiusLowerM": 560,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        }
+      ]
+    },
+    {
+      "scenario": "roofs",
+      "link": "twoWay",
+      "coveredKm2": 3.4051247158259104,
+      "coveredPct": 100.0,
+      "coveredCells": 2133,
+      "effectiveCellCount": 2133,
+      "connectedKm2": 3.4051247158259104,
+      "connectedPct": 100.0,
+      "connectedCells": 2133,
+      "passingSiteCountHistogram": {
+        "0": 0,
+        "1": 101,
+        "2": 673,
+        "3": 1359
+      },
+      "observedDirections": 174,
+      "censoredDirections": 110,
+      "initialOutageDirections": 0,
+      "outsideAtStartDirections": 42,
+      "worstDirections": [
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "twoWay",
+          "bearingDeg": 145,
+          "firstOutageRadiusLowerM": 520,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        },
+        {
+          "site": "R3",
+          "scenario": "roofs",
+          "link": "twoWay",
+          "bearingDeg": 200,
+          "firstOutageRadiusLowerM": 580,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        },
+        {
+          "site": "R1",
+          "scenario": "roofs",
+          "link": "twoWay",
+          "bearingDeg": 90,
+          "firstOutageRadiusLowerM": 600,
+          "status": "observed_outage",
+          "lastInDistrictSampleM": 1600
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "link": "DL",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.073436148755504,
+      "redundancyLossKm2": 0.40388830899920414,
+      "averagePassingSiteDelta": -0.10032737963010901
+    },
+    {
+      "link": "UL",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.18039133311374012,
+      "redundancyLossKm2": 0.6880391280983813,
+      "averagePassingSiteDelta": -0.15611600097438827
+    },
+    {
+      "link": "twoWay",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.18039133311374012,
+      "redundancyLossKm2": 0.6880391280983813,
+      "averagePassingSiteDelta": -0.15611600097438827
+    }
+  ],
+  "maps": [
+    {
+      "id": "DL-baseline",
+      "label": "DL: сетка",
+      "scenario": "baseline",
+      "link": "DL",
+      "path": "DL_baseline.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "DL-roofs",
+      "label": "DL: крыши",
+      "scenario": "roofs",
+      "link": "DL",
+      "path": "DL_roofs.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "DL-change",
+      "label": "DL: появление / потеря",
+      "link": "DL",
+      "scenario": "comparison",
+      "path": "DL_change.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "change",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Ни один сценарий",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрытие потеряно при переносе",
+          "color": "#b34b13"
+        },
+        {
+          "value": 2,
+          "label": "Покрытие появилось при переносе",
+          "color": "#176aab"
+        },
+        {
+          "value": 3,
+          "label": "Покрытие в обоих",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "DL-redundancy",
+      "label": "DL: изменение числа доступных БС",
+      "scenario": "comparison",
+      "link": "DL",
+      "path": "DL_redundancy.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "redundancy",
+      "legend": [
+        {
+          "value": 0,
+          "label": "-3 БС",
+          "color": "#781d0b"
+        },
+        {
+          "value": 1,
+          "label": "-2 БС",
+          "color": "#a53c15"
+        },
+        {
+          "value": 2,
+          "label": "-1 БС",
+          "color": "#cb7954"
+        },
+        {
+          "value": 3,
+          "label": "+0 БС",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 4,
+          "label": "+1 БС",
+          "color": "#74a5c5"
+        },
+        {
+          "value": 5,
+          "label": "+2 БС",
+          "color": "#3279a9"
+        },
+        {
+          "value": 6,
+          "label": "+3 БС",
+          "color": "#124367"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "UL-baseline",
+      "label": "UL: сетка",
+      "scenario": "baseline",
+      "link": "UL",
+      "path": "UL_baseline.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "UL-roofs",
+      "label": "UL: крыши",
+      "scenario": "roofs",
+      "link": "UL",
+      "path": "UL_roofs.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "UL-change",
+      "label": "UL: появление / потеря",
+      "link": "UL",
+      "scenario": "comparison",
+      "path": "UL_change.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "change",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Ни один сценарий",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрытие потеряно при переносе",
+          "color": "#b34b13"
+        },
+        {
+          "value": 2,
+          "label": "Покрытие появилось при переносе",
+          "color": "#176aab"
+        },
+        {
+          "value": 3,
+          "label": "Покрытие в обоих",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "UL-redundancy",
+      "label": "UL: изменение числа доступных БС",
+      "scenario": "comparison",
+      "link": "UL",
+      "path": "UL_redundancy.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "redundancy",
+      "legend": [
+        {
+          "value": 0,
+          "label": "-3 БС",
+          "color": "#781d0b"
+        },
+        {
+          "value": 1,
+          "label": "-2 БС",
+          "color": "#a53c15"
+        },
+        {
+          "value": 2,
+          "label": "-1 БС",
+          "color": "#cb7954"
+        },
+        {
+          "value": 3,
+          "label": "+0 БС",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 4,
+          "label": "+1 БС",
+          "color": "#74a5c5"
+        },
+        {
+          "value": 5,
+          "label": "+2 БС",
+          "color": "#3279a9"
+        },
+        {
+          "value": 6,
+          "label": "+3 БС",
+          "color": "#124367"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "twoWay-baseline",
+      "label": "twoWay: сетка",
+      "scenario": "baseline",
+      "link": "twoWay",
+      "path": "twoWay_baseline.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "twoWay-roofs",
+      "label": "twoWay: крыши",
+      "scenario": "roofs",
+      "link": "twoWay",
+      "path": "twoWay_roofs.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "coverage",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Не покрыто",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрыто",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "twoWay-change",
+      "label": "twoWay: появление / потеря",
+      "link": "twoWay",
+      "scenario": "comparison",
+      "path": "twoWay_change.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "change",
+      "legend": [
+        {
+          "value": 0,
+          "label": "Ни один сценарий",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 1,
+          "label": "Покрытие потеряно при переносе",
+          "color": "#b34b13"
+        },
+        {
+          "value": 2,
+          "label": "Покрытие появилось при переносе",
+          "color": "#176aab"
+        },
+        {
+          "value": 3,
+          "label": "Покрытие в обоих",
+          "color": "#498d65"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    },
+    {
+      "id": "twoWay-redundancy",
+      "label": "twoWay: изменение числа доступных БС",
+      "scenario": "comparison",
+      "link": "twoWay",
+      "path": "twoWay_redundancy.png",
+      "bounds": [
+        39.692883787506666,
+        47.281129093157666,
+        39.7193714499251,
+        47.29909531665749
+      ],
+      "kind": "redundancy",
+      "legend": [
+        {
+          "value": 0,
+          "label": "-3 БС",
+          "color": "#781d0b"
+        },
+        {
+          "value": 1,
+          "label": "-2 БС",
+          "color": "#a53c15"
+        },
+        {
+          "value": 2,
+          "label": "-1 БС",
+          "color": "#cb7954"
+        },
+        {
+          "value": 3,
+          "label": "+0 БС",
+          "color": "#ebedf0"
+        },
+        {
+          "value": 4,
+          "label": "+1 БС",
+          "color": "#74a5c5"
+        },
+        {
+          "value": 5,
+          "label": "+2 БС",
+          "color": "#3279a9"
+        },
+        {
+          "value": 6,
+          "label": "+3 БС",
+          "color": "#124367"
+        },
+        {
+          "value": 255,
+          "label": "Исключённая ближняя зона",
+          "color": "#c0c3c6"
+        }
+      ]
+    }
+  ],
+  "grid": {
+    "path": "grid.json",
+    "width": 50,
+    "height": 50,
+    "bounds": [
+      39.692883787506666,
+      47.281129093157666,
+      39.7193714499251,
+      47.29909531665749
+    ],
+    "boundsOrder": [
+      "west",
+      "south",
+      "east",
+      "north"
+    ],
+    "order": "row-major north to south, west to east",
+    "origin": "northwest",
+    "spacingDeg": {
+      "longitude": 0.0005297532483686495,
+      "latitude": 0.00035932446999652255
+    },
+    "nominalSpacingM": {
+      "eastWest": 39.955058082850435,
+      "northSouth": 39.955058082858265
+    },
+    "encoding": "0=neither,1=baseline,2=roofs,3=both,255=excluded",
+    "bitOrder": {
+      "bit0": "baseline",
+      "bit1": "roofs",
+      "255": "excluded, not a bitmask"
+    },
+    "valueMeaning": {
+      "0": "neither",
+      "1": "baseline only (loss on relocation)",
+      "2": "roofs only (gain on relocation)",
+      "3": "both",
+      "255": "excluded common nearfield"
+    },
+    "effectiveCellCount": 2133,
+    "cellCount": 2500
+  },
+  "assets": {
+    "methods": "methods.json",
+    "provenance": "provenance.json",
+    "radials": "radials.csv",
+    "measurements": "measurement.json",
+    "jobs": "jobs.json",
+    "osm": "osm_sites.json"
+  }
+}

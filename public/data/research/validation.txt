@@ -1,0 +1,1 @@
+PASS: 12 completed native jobs / 6 actual zero exits; equal pair inputs except output name and centre; verified OSM ways; native SHA, GEO dimensions, KML, sector audit, 12 derived maps and pixel palettes; same safe cell set, DL/UL/paired bit semantics, two-way subset and area accounting. No binaries/private paths in published artifacts.

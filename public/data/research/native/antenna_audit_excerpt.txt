@@ -1,0 +1,15 @@
+Wine +file diagnostics, owned RoofStudy isolated bottle only; host path omitted.
+2103825.420:0200:0204:trace:file:init_cached_dir_data mask L"roof_sector.ant" found 1 files
+2103825.420:0200:0204:trace:file:CreateFileW L"C:\\RoofLab\\antenna\\roof_sector.ant" GENERIC_READ FILE_SHARE_READ FILE_SHARE_WRITE  creation 3 attributes 0x80
+2103825.420:0200:0204:trace:file:get_nt_and_unix_names L"\\??\\C:\\RoofLab\\antenna\\roof_sector.ant" -> ret 0 nt L"\\??\\C:\\RoofLab\\antenna\\roof_sector.ant" unix <isolated path omitted>
+
+Independent repeat native log:
+BEGIN	516	12-05-2026	04:02:24
+SRTM path	C:\RoofLab\srtm
+ELEVATION	File= 0	SRTM= 30.8	Used= 30.8
+Landcover test 	Water
+COMPUTE_COV	516	12-05-2026	04:02:24
+SAVE_PIC	516	12-05-2026	04:02:35
+END	516	12-05-2026	04:02:35
+
+Exit: 0. Repeat PNG byte-identical to native/G1_DL.png; SHA256 1f476026866a985ba81564cdd9b7c341fd438a2e53f5960a40d50d488bb06777

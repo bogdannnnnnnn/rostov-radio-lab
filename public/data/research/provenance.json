@@ -1,0 +1,56 @@
+{
+  "solver": "Radio Mobile 11.6.8",
+  "copyright": "Roger Coudé VE2DBE; official freeware",
+  "officialDownloadPage": "https://www.ve2dbe.com/download/download.html",
+  "software": [
+    {
+      "url": "https://www.ve2dbe.com/download/rmw1168eng.zip",
+      "sha256": "c68d5cf13facb9774db75528cdb5e4b422fefb474f4a87516da5d784c6220493"
+    },
+    {
+      "url": "https://www.ve2dbe.com/download/rmwcore.zip",
+      "sha256": "f8df0d79310828d167aa8aca330818b16d74a59e4e973b255b0c73ab7cc0ccd7"
+    },
+    {
+      "url": "https://catalog.s.download.windowsupdate.com/msdownload/update/software/dflt/2008/04/windowsxp-kb936929-sp3-x86-enu_c81472f7eeea2eca421e116cd4c03e2300ebfde4.exe",
+      "sha256": "62e524a552db9f6fd22d469010ea4d7e28ee06fa615a1c34362129f808916654"
+    }
+  ],
+  "solverBinarySha256": "1171fb25c765f621c17753ce610b1f95aaa0edbf3970c3ce82a052a0b492ee6a",
+  "runtime": "MSVBVM60.DLL extracted app-locally from official Microsoft XP SP3 package; no system install.",
+  "runtimeHashReference": "Winetricks helper_winxpsp3 published official package SHA-256; recipe read only.",
+  "publication": "Only solver outputs, inputs, logs and code. No proprietary executable, OS package or DLL.",
+  "platform": "macOS / dedicated CrossOver bottle RoofStudy; no user bottle changes.",
+  "batchSpec": "http://www.g3tvu.co.uk/RM_Batch_Files.htm",
+  "batchAntennaSpec": "https://radiomobile.pe1mew.nl/?The_program___File_formats___Batchfile.txt",
+  "osmAttribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "terrain": {
+    "source": "NASA/JPL SRTM 1 arc-second, N47E039; AWS Terrain Tiles Skadi mirror",
+    "download": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N47/N47E039.hgt.gz",
+    "uncompressedSha256": "b525e3e40f1f8d3d5a6291a31caa593759e642294f4581876d0969de64f8854c"
+  },
+  "rejectedAttempts": [
+    {
+      "reason": "Prior temporary executable/runtime files had expired; bootstrap assertion exited 1.",
+      "usedInResults": false
+    },
+    {
+      "reason": "Copy of prior expired bottle was not registered; isolated Wine exited 1.",
+      "usedInResults": false
+    },
+    {
+      "reason": "Initial absolute antenna path was prepended by Radio Mobile with its own subfolder; batch exit 0 did not prove antenna applied. All preliminary masks rejected and every source job recomputed with bare antenna filename.",
+      "usedInResults": false
+    }
+  ],
+  "antennaAudit": {
+    "nativeRepeatByteIdentical": true,
+    "verifiedSuccessfulFileOpen": true,
+    "solverExitCode": 0,
+    "excerpt": "native/antenna_audit_excerpt.txt",
+    "repeatedMaskSha256": "1f476026866a985ba81564cdd9b7c341fd438a2e53f5960a40d50d488bb06777"
+  },
+  "nativeJobCount": 12,
+  "nativeSourceChecksums": "manifest.sha256.json",
+  "commands": "native/command_G1.txt etc.; placeholders refer to local executable and approved isolated bottle path."
+}

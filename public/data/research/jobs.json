@@ -1,0 +1,110 @@
+[
+  {
+    "site": "G1",
+    "link": "DL",
+    "batch": "native/job_G1.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G1_DL.log",
+    "nativeMask": "native/G1_DL.png",
+    "maskSha256": "1f476026866a985ba81564cdd9b7c341fd438a2e53f5960a40d50d488bb06777"
+  },
+  {
+    "site": "G1",
+    "link": "UL",
+    "batch": "native/job_G1.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G1_UL.log",
+    "nativeMask": "native/G1_UL.png",
+    "maskSha256": "8b749aa6ddeb9fbbf2b223c9c6587fbe0e09994a895dde3ce730acfd4faf0245"
+  },
+  {
+    "site": "R1",
+    "link": "DL",
+    "batch": "native/job_R1.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R1_DL.log",
+    "nativeMask": "native/R1_DL.png",
+    "maskSha256": "6eda5a8a9018fd58016e09ab65ec735f6c82ea2343727ce1c6ec593d6fae7b36"
+  },
+  {
+    "site": "R1",
+    "link": "UL",
+    "batch": "native/job_R1.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R1_UL.log",
+    "nativeMask": "native/R1_UL.png",
+    "maskSha256": "f891ccd9b5834e1e7badca2b73242ad25384520f692f22f0f2fc1c99d8086e85"
+  },
+  {
+    "site": "G2",
+    "link": "DL",
+    "batch": "native/job_G2.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G2_DL.log",
+    "nativeMask": "native/G2_DL.png",
+    "maskSha256": "5864bd87717c01cd99cba69ad7dca250515b99aa1deeee15e0b037a025e875e1"
+  },
+  {
+    "site": "G2",
+    "link": "UL",
+    "batch": "native/job_G2.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G2_UL.log",
+    "nativeMask": "native/G2_UL.png",
+    "maskSha256": "8682822a6fd63e0dd5513a694ef6142616e5da6110199236a996163fced6e40a"
+  },
+  {
+    "site": "R2",
+    "link": "DL",
+    "batch": "native/job_R2.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R2_DL.log",
+    "nativeMask": "native/R2_DL.png",
+    "maskSha256": "40e51974102a42df2aa03aa3ead81de8bc9bf626eb8fe660ccc52540011def55"
+  },
+  {
+    "site": "R2",
+    "link": "UL",
+    "batch": "native/job_R2.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R2_UL.log",
+    "nativeMask": "native/R2_UL.png",
+    "maskSha256": "9fda9fffcdcb506217cb7a45d04cd899a5badc8cdc7b8be78206d32cf1bba780"
+  },
+  {
+    "site": "G3",
+    "link": "DL",
+    "batch": "native/job_G3.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G3_DL.log",
+    "nativeMask": "native/G3_DL.png",
+    "maskSha256": "70a84846a45aa36b52f2bcd981f4fb86036b70e7e4e2ab69359d3f080fbed7e3"
+  },
+  {
+    "site": "G3",
+    "link": "UL",
+    "batch": "native/job_G3.txt",
+    "exitCode": 0,
+    "nativeLog": "native/G3_UL.log",
+    "nativeMask": "native/G3_UL.png",
+    "maskSha256": "908767389aa8b26d27e2072721a479391c1c223a7bdcb1a1990a858786f913d2"
+  },
+  {
+    "site": "R3",
+    "link": "DL",
+    "batch": "native/job_R3.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R3_DL.log",
+    "nativeMask": "native/R3_DL.png",
+    "maskSha256": "08714ddefc935a7a442badfed2f520e1d58c7196dbca673f8d527305b922e118"
+  },
+  {
+    "site": "R3",
+    "link": "UL",
+    "batch": "native/job_R3.txt",
+    "exitCode": 0,
+    "nativeLog": "native/R3_UL.log",
+    "nativeMask": "native/R3_UL.png",
+    "maskSha256": "087910358e947a8253b9ca3ea07cf39d9c36dc9dfed73834d1d7eac3e4c6fef9"
+  }
+]

@@ -1,0 +1,42 @@
+export const regionBase = `${import.meta.env.BASE_URL}data/region/`;
+
+export async function regionFetch(path, signal, binary = false) {
+  const response = await fetch(regionBase + path, { signal });
+  if (!response.ok) throw new Error(`Не удалось загрузить ${path}`);
+  return binary ? response.arrayBuffer() : response.json();
+}
+
+export function heightAt(t, east, north) {
+  const x = Math.max(0, Math.min(t.cols - 1, (east - t.west) / t.step));
+  const y = Math.max(0, Math.min(t.rows - 1, (north - t.south) / t.step));
+  const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(t.cols - 1, x0 + 1), y1 = Math.min(t.rows - 1, y0 + 1);
+  const value = (a, b) => { const h = t.values[b * t.cols + a]; return h === -32768 ? 0 : h; };
+  const dx = x - x0, dy = y - y0;
+  return (value(x0, y0) * (1 - dx) + value(x1, y0) * dx) * (1 - dy) +
+    (value(x0, y1) * (1 - dx) + value(x1, y1) * dx) * dy;
+}
+
+export async function loadRegion(signal) {
+  const [manifest, plan] = await Promise.all([
+    regionFetch("base/manifest.json", signal),
+    regionFetch("coverage/plan.json", signal),
+  ]);
+  if (manifest.version !== 1 || plan.version !== 1) throw new Error("Неизвестная версия данных");
+  const [buffer, overview, context] = await Promise.all([
+    regionFetch(`base/${manifest.terrain.url}`, signal, true),
+    regionFetch(`base/${manifest.overview.url}`, signal),
+    regionFetch("base/context.json", signal),
+  ]);
+  const t = manifest.terrain;
+  if (buffer.byteLength !== t.cols * t.rows * 2) throw new Error("Размер файла рельефа не соответствует описанию");
+  const view = new DataView(buffer);
+  const values = new Int16Array(t.cols * t.rows);
+  for (let i = 0; i < values.length; i++) values[i] = view.getInt16(i * 2, true);
+  let grid = null;
+  if (plan.grid?.url) {
+    const bytes = await regionFetch(`coverage/${plan.grid.url}`, signal, true);
+    if (bytes.byteLength !== plan.grid.cols * plan.grid.rows) throw new Error("Размер сетки покрытия не соответствует описанию");
+    grid = { ...plan.grid, values: new Uint8Array(bytes) };
+  }
+  return { manifest, plan, overview, context, terrain: { ...t, values }, grid };
+}

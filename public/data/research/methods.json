@@ -1,0 +1,28 @@
+{
+  "scanArea": "Fixed district B WGS84 bounds; intersection-subset of all twelve native extents.",
+  "coordinates": "Cell centres sampled in each native GroundOverlay using floor; no dBm reconstruction.",
+  "thresholds": {
+    "DL": {
+      "frequencyMHz": 1842.5,
+      "thresholdTotalDbm": -67.09958944770449,
+      "systemGainDb": 132.151089230904,
+      "marginDb": 27.3092991826962,
+      "occupiedBandwidthHz": 18000000.0
+    },
+    "UL": {
+      "frequencyMHz": 1747.5,
+      "thresholdTotalDbm": -78.00167152210841,
+      "systemGainDb": 117.042871348667,
+      "marginDb": 27.1644232573856,
+      "occupiedBandwidthHz": 3420000.0
+    }
+  },
+  "twoWay": "At least one same site passes DL AND UL; never combine different serving sites.",
+  "safeRadiusM": 200,
+  "connected": "4-neighbour flood from covered common-domain cells 200–300m of a passing site.",
+  "radial": "Each own-site mask every 5°, every 20m from 200m until district edge. No sample at 0m.",
+  "worstDirections": "Initial outages first, then smallest observed lower bound; exclude right-censored.",
+  "model": "Native Radio Mobile batch polar0..360, LOS2, 50% situation, no land cover, 4km/40m.",
+  "sourceMasks": "Opaque pure green=covered, fully transparent white=not covered.",
+  "area": "Spherical per-row cell area integrated over common mask; percentage denominator=common valid area."
+}

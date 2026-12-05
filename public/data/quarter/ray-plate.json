@@ -1,0 +1,42 @@
+{
+  "title": "Учебная объёмная визуализация расчёта MATLAB SBR",
+  "generator": "rostov-radio-lab/scripts/quarter_plate.py",
+  "image": "ray-plate.webp",
+  "imageSha256": "082715f1c4560af7459817739951329bb270aa930d17afe68ceedbf3132caa2d",
+  "dimensions": [
+    1800,
+    1100
+  ],
+  "receiver": {
+    "index": 0,
+    "latitude": 47.2332445,
+    "longitude": 39.7008445,
+    "pathCount": 12
+  },
+  "receiverCanonicalJsonSha256": "9e8a97b9484b9224c766ddfffdef38f4e54c8b0fa685688541968699c1ae1405",
+  "highlightedPathIndex": 11,
+  "highlightedInteractionTypes": [
+    "Reflection",
+    "Diffraction",
+    "Reflection"
+  ],
+  "sourceHashesSha256": {
+    "quarter.json": "8cfd75aab6115e696c306e8efb344636f63df97e4518188815e62df2ca941cee",
+    "rays.json": "25826248ad8442cc77d06d9cadab095893a6ae64c1fcbdcf6f88a16b1f71a42f",
+    "raytracing_block.csv": "0fd7375106e73fc8804c40a8d597f2a8a510a3ec24a5d2dd7b465307f7bed94c",
+    "rostov_block.osm": "453fb582896ca793b0862e5422525d4287f4a0a8ce92b59e1d322d56baf6cc7a"
+  },
+  "matlabSource": "results/maps/C/rays_sample.mat",
+  "matlabSourceSha256": "afbcf8a9e0824ca109c3f5563a8cbbab42fe486aaa0d62adf1aa4bc691426ce7",
+  "generatorSha256": "0e2c8da3a4bda1d194013cbc466d81f38217c167e431576e47c00a6cf9964d9c",
+  "rayScope": "all-81-replayed-counts-and-frozen-sample-verified",
+  "origin": [
+    47.23608545,
+    39.70569565
+  ],
+  "projection": "Oblique, local east/north metres; vertical coordinate ×2. Native geographic ray height unchanged.",
+  "heightReference": "Native comm.Ray geographic third coordinate in metres, relative to reference ellipsoid; unchanged. Terrain=none yields nominal ground zero here.",
+  "osmAttribution": "© OpenStreetMap contributors",
+  "osmLicense": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "imagery": "None. Original drawing generated from OSM polygons and exported MATLAB ray vertices."
+}

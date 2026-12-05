@@ -1,0 +1,2758 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="geo/districts/rebuild_block.py; © OpenStreetMap contributors ODbL"><bounds minlat="47.2332445" maxlat="47.2389264" minlon="39.7008445" maxlon="39.7105468" /><node id="720540037" version="2" timestamp="2010-06-03T13:12:13Z" lat="47.237782" lon="39.7087548" />
+  <node id="720540042" version="2" timestamp="2010-06-03T13:12:12Z" lat="47.2377955" lon="39.7093808" />
+  <node id="720540049" version="2" timestamp="2010-06-03T13:12:12Z" lat="47.2376901" lon="39.7093857" />
+  <node id="720540056" version="2" timestamp="2010-06-03T13:12:12Z" lat="47.2376766" lon="39.7087598" />
+  <node id="825849680" version="2" timestamp="2012-01-23T18:52:42Z" lat="47.2371976" lon="39.7058994" />
+  <node id="825849683" version="2" timestamp="2012-01-23T18:52:42Z" lat="47.2373973" lon="39.705043" />
+  <node id="825849697" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2372721" lon="39.70502" />
+  <node id="825849700" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2373228" lon="39.7059223" />
+  <node id="844643350" version="2" timestamp="2012-08-15T17:01:36Z" lat="47.2370065" lon="39.7042802" />
+  <node id="844643356" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2374213" lon="39.7048313" />
+  <node id="844643359" version="3" timestamp="2012-08-15T17:01:36Z" lat="47.2368764" lon="39.7044795" />
+  <node id="844643360" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2371025" lon="39.7068907" />
+  <node id="844643362" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2374958" lon="39.703952" />
+  <node id="844643363" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2372998" lon="39.7068025" />
+  <node id="844643365" version="2" timestamp="2012-08-15T17:01:36Z" lat="47.2369084" lon="39.7035431" />
+  <node id="844643366" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2373706" lon="39.703929" />
+  <node id="844643369" version="4" timestamp="2012-08-15T17:53:26Z" lat="47.2368302" lon="39.7051924" />
+  <node id="844643371" version="3" timestamp="2012-08-15T17:01:36Z" lat="47.2369427" lon="39.705016" />
+  <node id="844643374" version="3" timestamp="2012-08-15T17:01:36Z" lat="47.2369865" lon="39.7044998" />
+  <node id="844643376" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2372961" lon="39.7048084" />
+  <node id="844643378" version="2" timestamp="2012-08-15T17:01:36Z" lat="47.2368875" lon="39.7037747" />
+  <node id="844643379" version="2" timestamp="2012-08-15T17:01:37Z" lat="47.2368655" lon="39.70402" />
+  <node id="844643381" version="4" timestamp="2012-08-15T17:53:26Z" lat="47.2368693" lon="39.7061066" />
+  <node id="844643384" version="2" timestamp="2012-08-15T17:01:37Z" lat="47.2368254" lon="39.7040121" />
+  <node id="844643385" version="3" timestamp="2014-12-23T12:38:18Z" lat="47.2371672" lon="39.7061199" />
+  <node id="844643386" version="2" timestamp="2012-01-23T18:52:43Z" lat="47.2372476" lon="39.706793" />
+  <node id="844643388" version="2" timestamp="2012-08-15T17:01:37Z" lat="47.23707" lon="39.7035747" />
+  <node id="844643390" version="4" timestamp="2012-08-15T17:53:26Z" lat="47.2367543" lon="39.7060854" />
+  <node id="844643391" version="2" timestamp="2012-08-15T17:01:37Z" lat="47.2368474" lon="39.7037669" />
+  <node id="844643395" version="2" timestamp="2012-01-23T18:52:44Z" lat="47.2372895" lon="39.7069247" />
+  <node id="844643401" version="2" timestamp="2012-08-15T17:01:37Z" lat="47.2368449" lon="39.7042486" />
+  <node id="844643403" version="4" timestamp="2012-08-15T17:53:26Z" lat="47.2369452" lon="39.7052136" />
+  <node id="844643404" version="2" timestamp="2012-01-23T18:52:44Z" lat="47.237302" lon="39.7061445" />
+  <node id="844643405" version="3" timestamp="2012-08-15T17:01:37Z" lat="47.2368326" lon="39.7049957" />
+  <node id="959095870" version="2" timestamp="2016-03-20T13:01:16Z" lat="47.2344066" lon="39.7084623" />
+  <node id="959095961" version="4" timestamp="2018-06-06T23:40:36Z" lat="47.2332445" lon="39.7092594" />
+  <node id="959095969" version="2" timestamp="2016-03-20T13:01:17Z" lat="47.2345508" lon="39.7083989" />
+  <node id="959095989" version="3" timestamp="2025-06-22T08:25:24Z" lat="47.2364864" lon="39.7082358" />
+  <node id="959095995" version="3" timestamp="2025-06-22T08:25:24Z" lat="47.2363419" lon="39.7096531" />
+  <node id="959096018" version="4" timestamp="2018-06-06T23:40:36Z" lat="47.2335291" lon="39.710389" />
+  <node id="959096029" version="2" timestamp="2016-03-20T13:01:17Z" lat="47.2346508" lon="39.7088929" />
+  <node id="959096059" version="4" timestamp="2018-06-06T23:40:36Z" lat="47.2334107" lon="39.7091863" />
+  <node id="959096063" version="3" timestamp="2025-06-22T08:25:24Z" lat="47.2364607" lon="39.7096792" />
+  <node id="959096092" version="2" timestamp="2016-03-20T13:01:17Z" lat="47.2345065" lon="39.7089563" />
+  <node id="959096107" version="4" timestamp="2018-06-06T23:40:36Z" lat="47.2336444" lon="39.7103383" />
+  <node id="959096114" version="3" timestamp="2025-06-22T08:25:24Z" lat="47.2366051" lon="39.7082622" />
+  <node id="983691330" version="1" timestamp="2010-11-09T21:01:51Z" lat="47.2378817" lon="39.7082624" />
+  <node id="983691459" version="1" timestamp="2010-11-09T21:01:56Z" lat="47.2386904" lon="39.7082074" />
+  <node id="983691494" version="1" timestamp="2010-11-09T21:01:58Z" lat="47.2378877" lon="39.7084547" />
+  <node id="983691510" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2384667" lon="39.7094526" />
+  <node id="983691528" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2385817" lon="39.7087825" />
+  <node id="983691537" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.238446" lon="39.7087918" />
+  <node id="983691585" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2386024" lon="39.7094433" />
+  <node id="983691589" version="1" timestamp="2010-11-09T21:02:07Z" lat="47.2386964" lon="39.7083997" />
+  <node id="1065127217" version="4" timestamp="2014-04-02T16:48:43Z" lat="47.2349621" lon="39.701266" />
+  <node id="1065127219" version="1" timestamp="2010-12-26T07:45:02Z" lat="47.2346325" lon="39.7023267" />
+  <node id="1065127220" version="1" timestamp="2010-12-26T07:45:02Z" lat="47.2346499" lon="39.7041165" />
+  <node id="1065127224" version="2" timestamp="2018-05-23T19:42:08Z" lat="47.2340508" lon="39.7016378" />
+  <node id="1065127225" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345077" lon="39.7014323" />
+  <node id="1065127230" version="1" timestamp="2010-12-26T07:45:03Z" lat="47.2358872" lon="39.7033444" />
+  <node id="1065127237" version="4" timestamp="2014-04-02T16:48:43Z" lat="47.235052" lon="39.7014655" />
+  <node id="1065127241" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2342651" lon="39.7019103" />
+  <node id="1065127244" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2378068" lon="39.702518" />
+  <node id="1065127248" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2369336" lon="39.7019921" />
+  <node id="1065127253" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2376544" lon="39.70175" />
+  <node id="1065127270" version="4" timestamp="2014-04-02T16:48:43Z" lat="47.2354318" lon="39.701386" />
+  <node id="1065127281" version="4" timestamp="2014-04-02T16:48:43Z" lat="47.2350116" lon="39.7014882" />
+  <node id="1065127282" version="1" timestamp="2010-12-26T07:45:05Z" lat="47.2353443" lon="39.7027023" />
+  <node id="1065127283" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2371054" lon="39.7027856" />
+  <node id="1065127288" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2342023" lon="39.7018306" />
+  <node id="1065127291" version="1" timestamp="2010-12-26T07:45:05Z" lat="47.2359483" lon="39.7030406" />
+  <node id="1065127294" version="1" timestamp="2010-12-26T07:45:05Z" lat="47.2356158" lon="39.7020041" />
+  <node id="1065127300" version="1" timestamp="2010-12-26T07:45:06Z" lat="47.2346892" lon="39.7039035" />
+  <node id="1065127304" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346181" lon="39.7016435" />
+  <node id="1065127307" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346675" lon="39.7013607" />
+  <node id="1065127311" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2368748" lon="39.7017154" />
+  <node id="1065127314" version="1" timestamp="2010-12-26T07:45:06Z" lat="47.2341743" lon="39.7021568" />
+  <node id="1065127330" version="1" timestamp="2010-12-26T07:45:07Z" lat="47.2342933" lon="39.7021034" />
+  <node id="1065127342" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2369724" lon="39.7019742" />
+  <node id="1065127348" version="1" timestamp="2010-12-26T07:45:08Z" lat="47.2357174" lon="39.7019577" />
+  <node id="1065127357" version="4" timestamp="2014-04-02T16:48:43Z" lat="47.2350021" lon="39.7012478" />
+  <node id="1065127360" version="1" timestamp="2010-12-26T07:45:08Z" lat="47.2345773" lon="39.7040499" />
+  <node id="1065127366" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341098" lon="39.7016116" />
+  <node id="1065127367" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345669" lon="39.701406" />
+  <node id="1065127375" version="1" timestamp="2010-12-26T07:45:09Z" lat="47.2357754" lon="39.7024106" />
+  <node id="1065127385" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346223" lon="39.7016639" />
+  <node id="1065127403" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2353966" lon="39.7012189" />
+  <node id="1065127405" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341468" lon="39.7015945" />
+  <node id="1065127410" version="1" timestamp="2010-12-26T07:45:10Z" lat="47.235396" lon="39.7035822" />
+  <node id="1065127419" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2349487" lon="39.7015169" />
+  <node id="1065127421" version="1" timestamp="2010-12-26T07:45:11Z" lat="47.2352379" lon="39.7020916" />
+  <node id="1065127426" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.234161" lon="39.701849" />
+  <node id="1065127430" version="1" timestamp="2010-12-26T07:45:11Z" lat="47.2356743" lon="39.7024597" />
+  <node id="1065127432" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2350474" lon="39.7014439" />
+  <node id="1065127437" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2347206" lon="39.7016197" />
+  <node id="1065127439" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345726" lon="39.7014338" />
+  <node id="1065127443" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2377888" lon="39.702697" />
+  <node id="1065127446" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2369858" lon="39.7025324" />
+  <node id="1065127451" version="1" timestamp="2010-12-26T07:45:12Z" lat="47.2360256" lon="39.7034164" />
+  <node id="1065127454" version="1" timestamp="2010-12-26T07:45:12Z" lat="47.2358136" lon="39.7023925" />
+  <node id="1065127457" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2375948" lon="39.7022637" />
+  <node id="1065127471" version="1" timestamp="2010-12-26T07:45:13Z" lat="47.2345457" lon="39.7033225" />
+  <node id="1065127482" version="1" timestamp="2010-12-26T07:45:13Z" lat="47.2353792" lon="39.7028973" />
+  <node id="1065127493" version="1" timestamp="2010-12-26T07:45:13Z" lat="47.2351677" lon="39.7036877" />
+  <node id="1065127495" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341652" lon="39.7018695" />
+  <node id="1065127503" version="1" timestamp="2010-12-26T07:45:14Z" lat="47.2357126" lon="39.7024416" />
+  <node id="1065127510" version="1" timestamp="2010-12-26T07:45:14Z" lat="47.2352071" lon="39.7038738" />
+  <node id="1065127512" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345758" lon="39.7016846" />
+  <node id="1065127513" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2370465" lon="39.7025083" />
+  <node id="1065127529" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2351101" lon="39.7014389" />
+  <node id="1065127537" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2342103" lon="39.7015663" />
+  <node id="1065127546" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2349938" lon="39.7012085" />
+  <node id="1065127547" version="1" timestamp="2010-12-26T07:45:15Z" lat="47.2352728" lon="39.7022866" />
+  <node id="1065127548" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345041" lon="39.7036742" />
+  <node id="1065127554" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.234249" lon="39.7018317" />
+  <node id="1065127558" version="1" timestamp="2010-12-26T07:45:16Z" lat="47.2358777" lon="39.7033824" />
+  <node id="1065127563" version="1" timestamp="2010-12-26T07:45:16Z" lat="47.2355788" lon="39.7020216" />
+  <node id="1065127567" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2350063" lon="39.7014627" />
+  <node id="1065127573" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346634" lon="39.7016451" />
+  <node id="1065127575" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346097" lon="39.7014173" />
+  <node id="1065127577" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2374419" lon="39.7026211" />
+  <node id="1065127580" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.2368367" lon="39.7020412" />
+  <node id="1065127584" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2374815" lon="39.7022351" />
+  <node id="1065127610" version="3" timestamp="2013-03-07T18:55:56Z" lat="47.2348938" lon="39.7012562" />
+  <node id="1065127611" version="1" timestamp="2010-12-26T07:45:18Z" lat="47.2347738" lon="39.7031324" />
+  <node id="1065127612" version="2" timestamp="2012-08-15T17:53:18Z" lat="47.236948" lon="39.7025498" />
+  <node id="1065127614" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2342458" lon="39.7017395" />
+  <node id="1065127617" version="1" timestamp="2010-12-26T07:45:18Z" lat="47.2358384" lon="39.7030926" />
+  <node id="1065127625" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2350557" lon="39.7011803" />
+  <node id="1065127626" version="1" timestamp="2010-12-26T07:45:19Z" lat="47.2346675" lon="39.7025217" />
+  <node id="1065127628" version="2" timestamp="2012-08-15T17:53:19Z" lat="47.2370823" lon="39.7024918" />
+  <node id="1065127631" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341039" lon="39.7018968" />
+  <node id="1065127633" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345435" lon="39.701607" />
+  <node id="1065127639" version="1" timestamp="2010-12-26T07:45:19Z" lat="47.2354313" lon="39.7037701" />
+  <node id="1065127643" version="1" timestamp="2010-12-26T07:45:19Z" lat="47.2359092" lon="39.7028306" />
+  <node id="1065127653" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2374599" lon="39.7024421" />
+  <node id="1065127655" version="2" timestamp="2012-08-15T17:53:19Z" lat="47.2368775" lon="39.7020224" />
+  <node id="1065127674" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341155" lon="39.7016393" />
+  <node id="1065127676" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2351282" lon="39.7015246" />
+  <node id="1065127686" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.235414" lon="39.7013016" />
+  <node id="1065127688" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346164" lon="39.7036263" />
+  <node id="1065127693" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2342064" lon="39.7018506" />
+  <node id="1065127709" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345923" lon="39.7017648" />
+  <node id="1065127717" version="2" timestamp="2012-08-15T17:53:19Z" lat="47.236777" lon="39.7017604" />
+  <node id="1065127720" version="1" timestamp="2010-12-26T07:45:22Z" lat="47.235989" lon="39.7035303" />
+  <node id="1065127723" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.237541" lon="39.7017215" />
+  <node id="1065127734" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.235093" lon="39.7013575" />
+  <node id="1065127744" version="4" timestamp="2014-04-02T16:48:44Z" lat="47.2349542" lon="39.7012286" />
+  <node id="1065127746" version="1" timestamp="2010-12-26T07:45:23Z" lat="47.2347389" lon="39.7029374" />
+  <node id="1065127748" version="2" timestamp="2012-08-15T17:53:19Z" lat="47.2370076" lon="39.7028307" />
+  <node id="1065127752" version="1" timestamp="2010-12-26T07:45:24Z" lat="47.2356219" lon="39.7015196" />
+  <node id="1065127757" version="1" timestamp="2010-12-26T07:45:24Z" lat="47.2356804" lon="39.7019751" />
+  <node id="1065127763" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346663" lon="39.7038795" />
+  <node id="1065127768" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346594" lon="39.7016251" />
+  <node id="1065127770" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2346039" lon="39.701389" />
+  <node id="1065127777" version="1" timestamp="2010-12-26T07:45:24Z" lat="47.2344267" lon="39.7033759" />
+  <node id="1065127780" version="1" timestamp="2010-12-26T07:45:25Z" lat="47.2358079" lon="39.7028785" />
+  <node id="1065127795" version="1" timestamp="2010-12-26T07:45:25Z" lat="47.2355205" lon="39.7015675" />
+  <node id="1065127813" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2341526" lon="39.7016228" />
+  <node id="1065410133" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2386155" lon="39.706633" />
+  <node id="1065410137" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2387229" lon="39.7066202" />
+  <node id="1065410141" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2386716" lon="39.7056818" />
+  <node id="1065410144" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2385642" lon="39.7056945" />
+  <node id="1065411318" version="3" timestamp="2013-04-29T12:28:42Z" lat="47.2377184" lon="39.7081094" />
+  <node id="1065411320" version="3" timestamp="2013-04-29T12:28:42Z" lat="47.2378131" lon="39.7069614" />
+  <node id="1065411322" version="3" timestamp="2013-04-29T12:28:42Z" lat="47.237682" lon="39.70694" />
+  <node id="1065411326" version="3" timestamp="2013-04-29T12:28:42Z" lat="47.2375873" lon="39.708088" />
+  <node id="1065411849" version="3" timestamp="2012-01-14T14:41:45Z" lat="47.2378012" lon="39.7066656" />
+  <node id="1065411851" version="3" timestamp="2012-01-14T14:41:45Z" lat="47.2378805" lon="39.705726" />
+  <node id="1065411853" version="3" timestamp="2012-01-14T14:41:45Z" lat="47.2377807" lon="39.7057077" />
+  <node id="1065411857" version="3" timestamp="2012-01-14T14:41:45Z" lat="47.2377014" lon="39.7066473" />
+  <node id="1065412650" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2386547" lon="39.7074189" />
+  <node id="1065412657" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2386303" lon="39.7068534" />
+  <node id="1065412661" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2385223" lon="39.7068634" />
+  <node id="1065412666" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2385468" lon="39.7074291" />
+  <node id="1065413539" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2385543" lon="39.7076039" />
+  <node id="1065413542" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2381144" lon="39.7074695" />
+  <node id="1065413544" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.2381219" lon="39.7076443" />
+  <node id="1065417380" version="6" timestamp="2017-01-25T08:45:31Z" lat="47.2359588" lon="39.7047734" />
+  <node id="1065417383" version="5" timestamp="2017-01-25T08:45:31Z" lat="47.2360554" lon="39.7052457" />
+  <node id="1065417387" version="5" timestamp="2017-01-25T08:45:31Z" lat="47.2357396" lon="39.7053859" />
+  <node id="1065417391" version="5" timestamp="2017-01-25T08:45:31Z" lat="47.2356429" lon="39.7049137" />
+  <node id="1071524767" version="3" timestamp="2019-05-10T20:42:30Z" lat="47.238581" lon="39.7055162" />
+  <node id="1071524775" version="4" timestamp="2019-05-10T20:42:30Z" lat="47.2381308" lon="39.7056129" />
+  <node id="1071524777" version="4" timestamp="2019-05-10T20:42:30Z" lat="47.2381463" lon="39.7054342" />
+  <node id="1071525340" version="5" timestamp="2019-05-10T20:42:30Z" lat="47.2387235" lon="39.7028723" />
+  <node id="1071525342" version="4" timestamp="2019-05-10T20:42:30Z" lat="47.238747" lon="39.7030542" />
+  <node id="1071525344" version="4" timestamp="2019-05-10T20:42:30Z" lat="47.2381948" lon="39.7032051" />
+  <node id="1071525347" version="4" timestamp="2019-05-10T20:42:30Z" lat="47.2381712" lon="39.7030232" />
+  <node id="1077330822" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2382571" lon="39.7025032" />
+  <node id="1077330824" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2355405" lon="39.7044177" />
+  <node id="1077330833" version="1" timestamp="2011-01-01T19:40:56Z" lat="47.2348654" lon="39.7049434" />
+  <node id="1077330869" version="1" timestamp="2011-01-01T19:40:57Z" lat="47.2352993" lon="39.7044332" />
+  <node id="1077330871" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2381302" lon="39.7025011" />
+  <node id="1077330876" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2365533" lon="39.7080063" />
+  <node id="1077330910" version="2" timestamp="2014-09-19T23:22:18Z" lat="47.236863" lon="39.7028116" />
+  <node id="1077330917" version="2" timestamp="2014-09-19T23:22:18Z" lat="47.2366921" lon="39.7020283" />
+  <node id="1077330923" version="1" timestamp="2011-01-01T19:40:58Z" lat="47.2348677" lon="39.7049142" />
+  <node id="1077330951" version="1" timestamp="2011-01-01T19:40:59Z" lat="47.2348856" lon="39.7052773" />
+  <node id="1077330954" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2354711" lon="39.7044489" />
+  <node id="1077330966" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2366607" lon="39.7072179" />
+  <node id="1077330971" version="2" timestamp="2012-08-15T17:53:19Z" lat="47.2368135" lon="39.7014435" />
+  <node id="1077330975" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2361885" lon="39.703947" />
+  <node id="1077331021" version="2" timestamp="2014-12-23T08:49:43Z" lat="47.2354478" lon="39.7078084" />
+  <node id="1077331028" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2387345" lon="39.7017951" />
+  <node id="1077331031" version="1" timestamp="2011-01-01T19:41:00Z" lat="47.2347515" lon="39.7048104" />
+  <node id="1077331068" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2381554" lon="39.7025352" />
+  <node id="1077331070" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2356723" lon="39.7089545" />
+  <node id="1077331074" version="2" timestamp="2014-09-19T23:22:18Z" lat="47.2360114" lon="39.7019009" />
+  <node id="1077331111" version="1" timestamp="2011-01-01T19:41:00Z" lat="47.2335936" lon="39.7021746" />
+  <node id="1077331119" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2363967" lon="39.7041601" />
+  <node id="1077331137" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380097" lon="39.7022048" />
+  <node id="1077331141" version="1" timestamp="2011-01-01T19:41:01Z" lat="47.2348318" lon="39.7051274" />
+  <node id="1077331159" version="2" timestamp="2014-09-19T23:22:18Z" lat="47.236146" lon="39.7022799" />
+  <node id="1077331182" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2367367" lon="39.707311" />
+  <node id="1077331186" version="2" timestamp="2011-03-17T09:45:41Z" lat="47.2366603" lon="39.7041237" />
+  <node id="1077331192" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2362834" lon="39.702903" />
+  <node id="1077331195" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2386905" lon="39.7017603" />
+  <node id="1077331198" version="1" timestamp="2011-01-01T19:41:02Z" lat="47.234788" lon="39.704791" />
+  <node id="1077331207" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380444" lon="39.7022157" />
+  <node id="1077331227" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.238247" lon="39.7024238" />
+  <node id="1077331234" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2361524" lon="39.7021051" />
+  <node id="1077331236" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2387465" lon="39.7023398" />
+  <node id="1077331253" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380312" lon="39.7023667" />
+  <node id="1077331254" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2358249" lon="39.7042904" />
+  <node id="1077331267" version="1" timestamp="2011-01-01T19:41:04Z" lat="47.235123" lon="39.7061703" />
+  <node id="1077331271" version="2" timestamp="2021-10-12T11:11:54Z" lat="47.2352202" lon="39.7047352" />
+  <node id="1077331272" version="1" timestamp="2011-01-01T19:41:04Z" lat="47.2348265" lon="39.705209" />
+  <node id="1077331277" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2363182" lon="39.7033277" />
+  <node id="1077331300" version="1" timestamp="2011-01-01T19:41:04Z" lat="47.2350755" lon="39.7046415" />
+  <node id="1077331303" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2355105" lon="39.7046396" />
+  <node id="1077331322" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2367811" lon="39.7072407" />
+  <node id="1077331325" version="2" timestamp="2012-08-15T17:53:20Z" lat="47.2366863" lon="39.7008445" />
+  <node id="1077331331" version="1" timestamp="2011-01-01T19:41:05Z" lat="47.2336635" lon="39.7019365" />
+  <node id="1077331348" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2359535" lon="39.7089273" />
+  <node id="1077331365" version="1" timestamp="2011-01-01T19:41:06Z" lat="47.2336204" lon="39.7025481" />
+  <node id="1077331368" version="2" timestamp="2011-03-17T09:45:41Z" lat="47.2363848" lon="39.7056247" />
+  <node id="1077331380" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2358594" lon="39.7098588" />
+  <node id="1077331387" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2361003" lon="39.7018599" />
+  <node id="1077331390" version="1" timestamp="2011-01-01T19:41:06Z" lat="47.2353496" lon="39.7046774" />
+  <node id="1077331393" version="1" timestamp="2011-01-01T19:41:06Z" lat="47.2348959" lon="39.7048858" />
+  <node id="1077331415" version="3" timestamp="2014-09-16T18:06:14Z" lat="47.2339412" lon="39.7065542" />
+  <node id="1077331419" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2361788" lon="39.704257" />
+  <node id="1077331432" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380935" lon="39.702231" />
+  <node id="1077331436" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2359815" lon="39.7041214" />
+  <node id="1077331439" version="1" timestamp="2011-01-01T19:41:07Z" lat="47.2346387" lon="39.7043719" />
+  <node id="1077331454" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2387666" lon="39.701861" />
+  <node id="1077331463" version="1" timestamp="2011-01-01T19:41:07Z" lat="47.2349258" lon="39.7049159" />
+  <node id="1077331467" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2362442" lon="39.7039222" />
+  <node id="1077331474" version="1" timestamp="2011-01-01T19:41:07Z" lat="47.2350907" lon="39.7047153" />
+  <node id="1077331498" version="2" timestamp="2011-03-17T09:45:41Z" lat="47.2365265" lon="39.7040968" />
+  <node id="1077331500" version="2" timestamp="2014-12-23T08:49:43Z" lat="47.2356281" lon="39.7086522" />
+  <node id="1077331509" version="1" timestamp="2011-01-01T19:41:08Z" lat="47.2336003" lon="39.7024508" />
+  <node id="1077331511" version="3" timestamp="2014-09-16T18:06:14Z" lat="47.2341124" lon="39.7073241" />
+  <node id="1077331522" version="1" timestamp="2011-01-01T19:41:08Z" lat="47.2349285" lon="39.7052618" />
+  <node id="1077331526" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2387336" lon="39.7022903" />
+  <node id="1077331550" version="1" timestamp="2011-01-01T19:41:09Z" lat="47.2335541" lon="39.7019854" />
+  <node id="1077331564" version="1" timestamp="2011-01-01T19:41:09Z" lat="47.235306" lon="39.706087" />
+  <node id="1077331592" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380562" lon="39.7024007" />
+  <node id="1077331604" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2364072" lon="39.7032872" />
+  <node id="1077331611" version="1" timestamp="2011-01-01T19:41:10Z" lat="47.2349081" lon="39.7048895" />
+  <node id="1077331626" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2362607" lon="39.7040024" />
+  <node id="1077331632" version="1" timestamp="2011-01-01T19:41:10Z" lat="47.2348744" lon="39.7052288" />
+  <node id="1077331639" version="2" timestamp="2012-08-15T17:53:20Z" lat="47.2365917" lon="39.7008881" />
+  <node id="1077331670" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2358485" lon="39.7083995" />
+  <node id="1077331674" version="1" timestamp="2011-01-01T19:41:11Z" lat="47.2347325" lon="39.7047953" />
+  <node id="1077331691" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2357692" lon="39.7043153" />
+  <node id="1077331694" version="2" timestamp="2014-12-23T08:49:43Z" lat="47.2353327" lon="39.7078618" />
+  <node id="1077331717" version="1" timestamp="2011-01-01T19:41:12Z" lat="47.2351571" lon="39.7047637" />
+  <node id="1077331719" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2381432" lon="39.7024804" />
+  <node id="1077331728" version="1" timestamp="2011-01-01T19:41:13Z" lat="47.233539" lon="39.7024782" />
+  <node id="1077331735" version="3" timestamp="2014-09-16T18:06:14Z" lat="47.2338253" lon="39.7066101" />
+  <node id="1077331755" version="1" timestamp="2011-01-01T19:41:13Z" lat="47.2348191" lon="39.7044825" />
+  <node id="1077331758" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2361939" lon="39.704333" />
+  <node id="1077331760" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2368632" lon="39.7062994" />
+  <node id="1077331763" version="1" timestamp="2011-01-01T19:41:13Z" lat="47.2335701" lon="39.7020631" />
+  <node id="1077331780" version="1" timestamp="2011-01-01T19:41:14Z" lat="47.2337026" lon="39.7021259" />
+  <node id="1077331785" version="2" timestamp="2014-12-23T08:49:43Z" lat="47.235513" lon="39.7087056" />
+  <node id="1077331805" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2384326" lon="39.7018484" />
+  <node id="1077331806" version="3" timestamp="2012-08-15T17:01:35Z" lat="47.2347719" lon="39.704801" />
+  <node id="1077331811" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2387557" lon="39.7024125" />
+  <node id="1077331812" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2357523" lon="39.7042333" />
+  <node id="1077331813" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2357458" lon="39.7099098" />
+  <node id="1077331829" version="1" timestamp="2011-01-01T19:41:15Z" lat="47.2351884" lon="39.7043175" />
+  <node id="1077331839" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2355959" lon="39.704393" />
+  <node id="1077331841" version="1" timestamp="2011-01-01T19:41:15Z" lat="47.2350483" lon="39.7048601" />
+  <node id="1077331851" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2361377" lon="39.704057" />
+  <node id="1077331859" version="1" timestamp="2011-01-01T19:41:15Z" lat="47.2348236" lon="39.7051616" />
+  <node id="1077331860" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2381638" lon="39.7017444" />
+  <node id="1077331865" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2363096" lon="39.7030282" />
+  <node id="1077331874" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2366589" lon="39.7018717" />
+  <node id="1077331877" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2388242" lon="39.7023185" />
+  <node id="1077331888" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2362049" lon="39.7040271" />
+  <node id="1077331901" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2367429" lon="39.7062766" />
+  <node id="1077331909" version="2" timestamp="2012-08-15T17:53:22Z" lat="47.236719" lon="39.701487" />
+  <node id="1077331928" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2359625" lon="39.7083503" />
+  <node id="1077331958" version="1" timestamp="2011-01-01T19:41:17Z" lat="47.2333817" lon="39.7021473" />
+  <node id="1077331960" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2360563" lon="39.7041865" />
+  <node id="1077331966" version="1" timestamp="2011-01-01T19:41:17Z" lat="47.2348393" lon="39.7052277" />
+  <node id="1077331971" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2366196" lon="39.7072876" />
+  <node id="1077331992" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2363559" lon="39.7030417" />
+  <node id="1077331994" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2363556" lon="39.7039601" />
+  <node id="1077332003" version="1" timestamp="2011-01-01T19:41:18Z" lat="47.2348707" lon="39.704733" />
+  <node id="1077332005" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2361552" lon="39.7041421" />
+  <node id="1077332020" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380801" lon="39.7017181" />
+  <node id="1077332026" version="1" timestamp="2011-01-01T19:41:18Z" lat="47.2352327" lon="39.70411" />
+  <node id="1077332031" version="1" timestamp="2011-01-01T19:41:18Z" lat="47.2334775" lon="39.702612" />
+  <node id="1077332033" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2360377" lon="39.7040962" />
+  <node id="1077332043" version="2" timestamp="2011-03-17T09:45:41Z" lat="47.2365185" lon="39.7056517" />
+  <node id="1077332046" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2360002" lon="39.7042119" />
+  <node id="1077332054" version="1" timestamp="2011-01-01T19:41:19Z" lat="47.2334797" lon="39.7021903" />
+  <node id="1077332056" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2358079" lon="39.7042084" />
+  <node id="1077332058" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2382627" lon="39.7025478" />
+  <node id="1077332069" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2355586" lon="39.7090055" />
+  <node id="1077332072" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2360701" lon="39.7021775" />
+  <node id="1077332077" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2380692" lon="39.70238" />
+  <node id="1077332079" version="1" timestamp="2011-01-01T19:41:19Z" lat="47.2348736" lon="39.7048993" />
+  <node id="1077332081" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2386826" lon="39.7018859" />
+  <node id="1077332093" version="1" timestamp="2011-01-01T19:41:20Z" lat="47.2335869" lon="39.7021423" />
+  <node id="1077332094" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2355797" lon="39.7043145" />
+  <node id="1077332100" version="3" timestamp="2014-09-16T18:06:15Z" lat="47.2339964" lon="39.70738" />
+  <node id="1077332110" version="1" timestamp="2011-01-01T19:41:20Z" lat="47.2352196" lon="39.7044689" />
+  <node id="1077332117" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2362602" lon="39.7030506" />
+  <node id="1077332129" version="1" timestamp="2011-01-01T19:41:21Z" lat="47.2348817" lon="39.7048873" />
+  <node id="1077332132" version="1" timestamp="2011-01-01T19:41:21Z" lat="47.2351424" lon="39.7046922" />
+  <node id="1077332137" version="1" timestamp="2011-01-01T19:41:21Z" lat="47.234855" lon="39.7052332" />
+  <node id="1077332145" version="4" timestamp="2025-06-27T08:01:40Z" lat="47.2366705" lon="39.7080298" />
+  <node id="1077332147" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2368302" lon="39.7026548" />
+  <node id="1077332151" version="3" timestamp="2019-12-12T20:11:24Z" lat="47.2384413" lon="39.7017229" />
+  <node id="1077332163" version="2" timestamp="2024-01-02T17:20:04Z" lat="47.2355242" lon="39.7043393" />
+  <node id="1077332165" version="3" timestamp="2014-12-23T08:49:43Z" lat="47.2360675" lon="39.7088781" />
+  <node id="1077332168" version="2" timestamp="2014-09-19T23:22:19Z" lat="47.2361194" lon="39.7021548" />
+  <node id="1077332172" version="1" timestamp="2011-01-01T19:41:22Z" lat="47.2348864" lon="39.7050434" />
+  <node id="1123210441" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345594" lon="39.7039548" />
+  <node id="1123210445" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2345589" lon="39.7036508" />
+  <node id="1232499813" version="1" timestamp="2011-04-04T16:04:12Z" lat="47.2387769" lon="39.7076054" />
+  <node id="1232499815" version="3" timestamp="2014-12-23T12:38:18Z" lat="47.2374512" lon="39.7029768" />
+  <node id="1232499822" version="1" timestamp="2011-04-04T16:04:12Z" lat="47.238922" lon="39.7075928" />
+  <node id="1232499829" version="1" timestamp="2011-04-04T16:04:12Z" lat="47.238887" lon="39.7075104" />
+  <node id="1232499841" version="1" timestamp="2011-04-04T16:04:12Z" lat="47.238816" lon="39.707604" />
+  <node id="1232499850" version="1" timestamp="2011-04-04T16:04:13Z" lat="47.2388322" lon="39.7078612" />
+  <node id="1232499862" version="1" timestamp="2011-04-04T16:04:13Z" lat="47.2387454" lon="39.7078662" />
+  <node id="1232499933" version="1" timestamp="2011-04-04T16:04:14Z" lat="47.2387118" lon="39.7078674" />
+  <node id="1232499945" version="1" timestamp="2011-04-04T16:04:15Z" lat="47.2388883" lon="39.707594" />
+  <node id="1232499974" version="1" timestamp="2011-04-04T16:04:15Z" lat="47.2389264" lon="39.7078578" />
+  <node id="1232499981" version="3" timestamp="2014-12-23T12:38:18Z" lat="47.2375764" lon="39.7029998" />
+  <node id="1232499986" version="1" timestamp="2011-04-04T16:04:16Z" lat="47.2387103" lon="39.7077758" />
+  <node id="1232499996" version="1" timestamp="2011-04-04T16:04:16Z" lat="47.2387797" lon="39.7077733" />
+  <node id="1232500020" version="1" timestamp="2011-04-04T16:04:16Z" lat="47.2388338" lon="39.7079546" />
+  <node id="1232500030" version="1" timestamp="2011-04-04T16:04:17Z" lat="47.238747" lon="39.7079577" />
+  <node id="1232500032" version="1" timestamp="2011-04-04T16:04:17Z" lat="47.2388145" lon="39.707513" />
+  <node id="1232533126" version="2" timestamp="2013-08-10T16:34:37Z" lat="47.2384334" lon="39.7013146" />
+  <node id="1232533347" version="2" timestamp="2013-08-10T16:34:37Z" lat="47.2384167" lon="39.7014584" />
+  <node id="1232533639" version="2" timestamp="2013-08-10T16:34:37Z" lat="47.2387279" lon="39.7015371" />
+  <node id="1232533833" version="2" timestamp="2013-08-10T16:34:38Z" lat="47.2387446" lon="39.7013933" />
+  <node id="1462118002" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2347878" lon="39.708205" />
+  <node id="1462118003" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2348119" lon="39.7083229" />
+  <node id="1462118005" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2350154" lon="39.7081813" />
+  <node id="1462118007" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2350966" lon="39.7085773" />
+  <node id="1462118008" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2350911" lon="39.7080703" />
+  <node id="1462118009" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2351867" lon="39.7085373" />
+  <node id="1589629940" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2356869" lon="39.7060162" />
+  <node id="1589629941" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2357318" lon="39.7062179" />
+  <node id="1589629943" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2357811" lon="39.7061941" />
+  <node id="1589629945" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2357959" lon="39.7062607" />
+  <node id="1589629946" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2359389" lon="39.7061255" />
+  <node id="1589629948" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2359522" lon="39.7061854" />
+  <node id="1589629950" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2359998" lon="39.7060961" />
+  <node id="1589629951" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.2360189" lon="39.7061822" />
+  <node id="1589629953" version="1" timestamp="2012-01-14T14:41:37Z" lat="47.236068" lon="39.7058324" />
+  <node id="1589629960" version="1" timestamp="2012-01-14T14:41:38Z" lat="47.2361335" lon="39.7061269" />
+  <node id="1602525943" version="4" timestamp="2023-09-22T13:19:56Z" lat="47.2384884" lon="39.703446" />
+  <node id="1602525970" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2370263" lon="39.708218" />
+  <node id="1602525992" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2370662" lon="39.7077812" />
+  <node id="1602525999" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2371526" lon="39.7082431" />
+  <node id="1602526001" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2371925" lon="39.7078062" />
+  <node id="1602526026" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2373188" lon="39.7089182" />
+  <node id="1602526029" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2373192" lon="39.70878" />
+  <node id="1602526034" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2373483" lon="39.7087802" />
+  <node id="1602526039" version="2" timestamp="2013-04-29T12:28:44Z" lat="47.2373487" lon="39.708638" />
+  <node id="1602526040" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2373884" lon="39.709033" />
+  <node id="1602526041" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2373887" lon="39.7089187" />
+  <node id="1602526044" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374236" lon="39.7086897" />
+  <node id="1602526045" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374237" lon="39.7086385" />
+  <node id="1602526047" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374612" lon="39.7090335" />
+  <node id="1602526048" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374614" lon="39.7089287" />
+  <node id="1602526056" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374668" lon="39.7088135" />
+  <node id="1602526058" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374672" lon="39.7086899" />
+  <node id="1602526068" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374894" lon="39.7089289" />
+  <node id="1602526070" version="2" timestamp="2013-04-29T12:28:45Z" lat="47.2374898" lon="39.7088136" />
+  <node id="1602526103" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.237803" lon="39.7034356" />
+  <node id="1602526109" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2378122" lon="39.7037999" />
+  <node id="1602526116" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2378178" lon="39.7039491" />
+  <node id="1602526119" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2378244" lon="39.7044079" />
+  <node id="1602526121" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.2378415" lon="39.7029962" />
+  <node id="1602526123" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.237861" lon="39.703151" />
+  <node id="1602526124" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2378952" lon="39.7036038" />
+  <node id="1602526125" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2379001" lon="39.703795" />
+  <node id="1602526132" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.237919" lon="39.7034292" />
+  <node id="1602526136" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2379211" lon="39.7039458" />
+  <node id="1602526137" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2379234" lon="39.7036023" />
+  <node id="1602526138" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2379257" lon="39.7042678" />
+  <node id="1602526142" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.2380292" lon="39.7031051" />
+  <node id="1602526143" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2380335" lon="39.7032731" />
+  <node id="1602526145" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.2380467" lon="39.7032441" />
+  <node id="1602526146" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2380479" lon="39.7042639" />
+  <node id="1602526152" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.238142" lon="39.7032697" />
+  <node id="1602526153" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2381439" lon="39.7034006" />
+  <node id="1602526155" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.2381485" lon="39.7029123" />
+  <node id="1602526160" version="3" timestamp="2023-09-22T13:19:56Z" lat="47.2381855" lon="39.7032062" />
+  <node id="1602526161" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382007" lon="39.7033069" />
+  <node id="1602526162" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382021" lon="39.7033988" />
+  <node id="1602526164" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382156" lon="39.7038895" />
+  <node id="1602526165" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382166" lon="39.7043956" />
+  <node id="1602526171" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382674" lon="39.7033032" />
+  <node id="1602526172" version="2" timestamp="2019-05-10T20:42:31Z" lat="47.2382823" lon="39.7038859" />
+  <node id="1867602474" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2335957" lon="39.7038794" />
+  <node id="1867602477" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336169" lon="39.7038555" />
+  <node id="1867602479" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336196" lon="39.703869" />
+  <node id="1867602486" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336268" lon="39.7040345" />
+  <node id="1867602488" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336448" lon="39.7038303" />
+  <node id="1867602490" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336472" lon="39.7038423" />
+  <node id="1867602494" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336868" lon="39.7040084" />
+  <node id="1867602495" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2336916" lon="39.7040323" />
+  <node id="1867602500" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337175" lon="39.7037986" />
+  <node id="1867602501" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337199" lon="39.7038106" />
+  <node id="1867602502" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337536" lon="39.7039793" />
+  <node id="1867602503" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337556" lon="39.7037951" />
+  <node id="1867602505" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337583" lon="39.7038087" />
+  <node id="1867602506" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337584" lon="39.7040032" />
+  <node id="1867602510" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337831" lon="39.703746" />
+  <node id="1867602523" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2337926" lon="39.7037937" />
+  <node id="1867602525" version="2" timestamp="2018-05-23T19:42:09Z" lat="47.2338072" lon="39.7038665" />
+  <node id="1867602527" version="1" timestamp="2012-08-15T17:01:06Z" lat="47.2338088" lon="39.7029038" />
+  <node id="1867602533" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2338187" lon="39.7036478" />
+  <node id="1867602534" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2338237" lon="39.7039488" />
+  <node id="1867602536" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.233834" lon="39.7037239" />
+  <node id="1867602537" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2338817" lon="39.7033544" />
+  <node id="1867602539" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2338978" lon="39.7033474" />
+  <node id="1867602540" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2338981" lon="39.703436" />
+  <node id="1867602541" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339129" lon="39.7042481" />
+  <node id="1867602543" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2339647" lon="39.7076854" />
+  <node id="1867602545" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339356" lon="39.7028487" />
+  <node id="1867602547" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339368" lon="39.7034621" />
+  <node id="1867602549" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339411" lon="39.7043885" />
+  <node id="1867602563" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2339823" lon="39.7080474" />
+  <node id="1867602567" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339523" lon="39.7029319" />
+  <node id="1867602569" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339536" lon="39.7043831" />
+  <node id="1867602571" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339543" lon="39.7041991" />
+  <node id="1867602572" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2339544" lon="39.70355" />
+  <node id="1867602573" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.23396" lon="39.7042276" />
+  <node id="1867602574" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2339616" lon="39.7035856" />
+  <node id="1867602575" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339634" lon="39.7044321" />
+  <node id="1867602576" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339717" lon="39.7029234" />
+  <node id="1867602577" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.2339733" lon="39.7041908" />
+  <node id="1867602578" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340125" lon="39.7079211" />
+  <node id="1867602580" version="1" timestamp="2012-08-15T17:01:07Z" lat="47.233982" lon="39.7042345" />
+  <node id="1867602582" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.233996" lon="39.7044178" />
+  <node id="1867602584" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.233999" lon="39.7044327" />
+  <node id="1867602586" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340027" lon="39.7038691" />
+  <node id="1867602588" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340554" lon="39.7080192" />
+  <node id="1867602590" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340373" lon="39.7042105" />
+  <node id="1867602592" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2340385" lon="39.7037658" />
+  <node id="1867602594" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340723" lon="39.7081141" />
+  <node id="1867602607" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340719" lon="39.7076383" />
+  <node id="1867602608" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340429" lon="39.7042384" />
+  <node id="1867602609" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340462" lon="39.7040857" />
+  <node id="1867602610" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340469" lon="39.7034808" />
+  <node id="1867602611" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2340523" lon="39.7035074" />
+  <node id="1867602612" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340547" lon="39.7038465" />
+  <node id="1867602613" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340856" lon="39.7077063" />
+  <node id="1867602614" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2340877" lon="39.7082006" />
+  <node id="1867602616" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2341044" lon="39.7087346" />
+  <node id="1867602618" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2341074" lon="39.7083114" />
+  <node id="1867602620" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2341091" lon="39.7081" />
+  <node id="1867602622" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340806" lon="39.7034661" />
+  <node id="1867602624" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2341244" lon="39.7081864" />
+  <node id="1867602626" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2340981" lon="39.7040631" />
+  <node id="1867602628" version="2" timestamp="2018-05-23T19:42:10Z" lat="47.2340989" lon="39.7037396" />
+  <node id="1867602631" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2341574" lon="39.7082922" />
+  <node id="1867602633" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.234126" lon="39.7042023" />
+  <node id="1867602635" version="1" timestamp="2012-08-15T17:01:08Z" lat="47.2341546" lon="39.7037153" />
+  <node id="1867602637" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2342275" lon="39.7086871" />
+  <node id="1867602645" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2342636" lon="39.707628" />
+  <node id="1867602646" version="1" timestamp="2012-08-15T17:01:09Z" lat="47.2342572" lon="39.7043203" />
+  <node id="1867602647" version="2" timestamp="2016-03-20T13:01:15Z" lat="47.2342976" lon="39.7077957" />
+  <node id="1867602648" version="1" timestamp="2012-08-15T17:01:09Z" lat="47.2342679" lon="39.7042798" />
+  <node id="1867602649" version="2" timestamp="2019-12-06T19:45:46Z" lat="47.2347475" lon="39.7013238" />
+  <node id="1867602651" version="2" timestamp="2019-12-06T19:45:46Z" lat="47.2348077" lon="39.7016254" />
+  <node id="1867602653" version="2" timestamp="2019-12-06T19:45:46Z" lat="47.2348545" lon="39.7012775" />
+  <node id="1867602655" version="2" timestamp="2019-12-06T19:45:46Z" lat="47.2349147" lon="39.7015791" />
+  <node id="1867602690" version="3" timestamp="2021-09-07T14:45:53Z" lat="47.2359615" lon="39.7077315" />
+  <node id="1867602692" version="3" timestamp="2021-09-07T14:45:53Z" lat="47.2360351" lon="39.7080981" />
+  <node id="1867602694" version="3" timestamp="2021-09-07T14:45:53Z" lat="47.236102" lon="39.7076704" />
+  <node id="1867602696" version="3" timestamp="2021-09-07T14:45:53Z" lat="47.2361756" lon="39.708037" />
+  <node id="1867602698" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2373632" lon="39.7067687" />
+  <node id="1867602700" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2373721" lon="39.7065843" />
+  <node id="1867602703" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2373803" lon="39.7064127" />
+  <node id="1867602705" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2373887" lon="39.7062388" />
+  <node id="1867602707" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.23743" lon="39.7066773" />
+  <node id="1867602710" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2374342" lon="39.7065908" />
+  <node id="1867602712" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2374633" lon="39.7066808" />
+  <node id="1867602714" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2374757" lon="39.7064226" />
+  <node id="1867602716" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2375525" lon="39.7067885" />
+  <node id="1867602718" version="1" timestamp="2012-08-15T17:01:10Z" lat="47.2375779" lon="39.7062585" />
+  <node id="1867652683" version="1" timestamp="2012-08-15T17:53:11Z" lat="47.2364682" lon="39.7062135" />
+  <node id="1867652684" version="1" timestamp="2012-08-15T17:53:11Z" lat="47.2365044" lon="39.7057871" />
+  <node id="1867652685" version="1" timestamp="2012-08-15T17:53:11Z" lat="47.2365815" lon="39.7062344" />
+  <node id="1867652686" version="1" timestamp="2012-08-15T17:53:12Z" lat="47.2366178" lon="39.705808" />
+  <node id="2413538801" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2352435" lon="39.7071748" />
+  <node id="2413538802" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2353095" lon="39.7071262" />
+  <node id="2413538804" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.235313" lon="39.7071426" />
+  <node id="2413538805" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2353472" lon="39.7071088" />
+  <node id="2413538806" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2353572" lon="39.7077082" />
+  <node id="2413538807" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2354352" lon="39.7076722" />
+  <node id="2413538809" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.235439" lon="39.7076902" />
+  <node id="2413538810" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2354614" lon="39.7069564" />
+  <node id="2413538811" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2354682" lon="39.7076767" />
+  <node id="2413538813" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2354808" lon="39.7070471" />
+  <node id="2413538814" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2355478" lon="39.7071514" />
+  <node id="2413538815" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2356006" lon="39.707127" />
+  <node id="2413538816" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2356107" lon="39.7068874" />
+  <node id="2413538818" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2356244" lon="39.7072386" />
+  <node id="2413538819" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2356404" lon="39.7070264" />
+  <node id="2413538820" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2356426" lon="39.707596" />
+  <node id="2413538822" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.236026" lon="39.7068481" />
+  <node id="2413538823" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2360657" lon="39.7070346" />
+  <node id="2413538824" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2361154" lon="39.7063546" />
+  <node id="2413538825" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2361512" lon="39.706516" />
+  <node id="2413538827" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2363021" lon="39.7062645" />
+  <node id="2413538829" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.236338" lon="39.7064259" />
+  <node id="2413538831" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2363868" lon="39.7036659" />
+  <node id="2413538835" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2364214" lon="39.7038165" />
+  <node id="2413538837" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2364982" lon="39.7044014" />
+  <node id="2413538842" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2366324" lon="39.7044247" />
+  <node id="2413538843" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.236675" lon="39.7035222" />
+  <node id="2413538845" version="1" timestamp="2013-08-10T16:34:28Z" lat="47.2367096" lon="39.7036728" />
+  <node id="2413538847" version="1" timestamp="2013-08-10T16:34:29Z" lat="47.2367281" lon="39.7037531" />
+  <node id="2413538849" version="1" timestamp="2013-08-10T16:34:29Z" lat="47.2367582" lon="39.7034807" />
+  <node id="2413538851" version="1" timestamp="2013-08-10T16:34:29Z" lat="47.2367675" lon="39.7035812" />
+  <node id="2413538853" version="1" timestamp="2013-08-10T16:34:29Z" lat="47.2367798" lon="39.703575" />
+  <node id="2413538855" version="1" timestamp="2013-08-10T16:34:29Z" lat="47.2367989" lon="39.7037178" />
+  <node id="2953687841" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2338651" lon="39.7049714" />
+  <node id="2953687842" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2338847" lon="39.7048762" />
+  <node id="2953687843" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2338917" lon="39.7049108" />
+  <node id="2953687844" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339007" lon="39.7049559" />
+  <node id="2953687845" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339085" lon="39.7048659" />
+  <node id="2953687846" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339199" lon="39.7052442" />
+  <node id="2953687847" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339391" lon="39.7048501" />
+  <node id="2953687848" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339396" lon="39.7048524" />
+  <node id="2953687849" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339757" lon="39.7055223" />
+  <node id="2953687850" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339935" lon="39.7048254" />
+  <node id="2953687851" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2339937" lon="39.7048264" />
+  <node id="2953687852" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340315" lon="39.7058006" />
+  <node id="2953687853" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340337" lon="39.704949" />
+  <node id="2953687854" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340379" lon="39.7048061" />
+  <node id="2953687855" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340417" lon="39.7049936" />
+  <node id="2953687856" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340426" lon="39.7049932" />
+  <node id="2953687857" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340431" lon="39.7051103" />
+  <node id="2953687858" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.234047" lon="39.7050204" />
+  <node id="2953687859" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340489" lon="39.7050196" />
+  <node id="2953687860" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.234056" lon="39.7050661" />
+  <node id="2953687861" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340579" lon="39.7051841" />
+  <node id="2953687862" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.234058" lon="39.7050652" />
+  <node id="2953687863" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340613" lon="39.7050925" />
+  <node id="2953687864" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340621" lon="39.7050921" />
+  <node id="2953687865" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340639" lon="39.7051013" />
+  <node id="2953687866" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340742" lon="39.7049314" />
+  <node id="2953687867" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340753" lon="39.7052707" />
+  <node id="2953687868" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340874" lon="39.706079" />
+  <node id="2953687869" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340875" lon="39.7047664" />
+  <node id="2953687870" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340909" lon="39.7047649" />
+  <node id="2953687871" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340909" lon="39.704783" />
+  <node id="2953687872" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340914" lon="39.7047675" />
+  <node id="2953687873" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340954" lon="39.705262" />
+  <node id="2953687874" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2340985" lon="39.7053877" />
+  <node id="2953687875" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341021" lon="39.7052955" />
+  <node id="2953687876" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341066" lon="39.7052936" />
+  <node id="2953687877" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.234112" lon="39.7053452" />
+  <node id="2953687878" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341135" lon="39.7054626" />
+  <node id="2953687879" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341165" lon="39.7053432" />
+  <node id="2953687880" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341187" lon="39.7053789" />
+  <node id="2953687881" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341309" lon="39.7055491" />
+  <node id="2953687882" version="3" timestamp="2018-05-23T19:42:10Z" lat="47.2341432" lon="39.7063572" />
+  <node id="2953687883" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234151" lon="39.7055404" />
+  <node id="2953687884" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341541" lon="39.7056661" />
+  <node id="2953687885" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341577" lon="39.7055739" />
+  <node id="2953687886" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341621" lon="39.705572" />
+  <node id="2953687887" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341676" lon="39.7056236" />
+  <node id="2953687888" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341691" lon="39.705741" />
+  <node id="2953687889" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341721" lon="39.7056216" />
+  <node id="2953687890" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341743" lon="39.7056573" />
+  <node id="2953687891" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341827" lon="39.7047255" />
+  <node id="2953687892" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341831" lon="39.7047276" />
+  <node id="2953687893" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2341865" lon="39.7058276" />
+  <node id="2953687894" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234199" lon="39.7066356" />
+  <node id="2953687895" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342066" lon="39.7058189" />
+  <node id="2953687896" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342097" lon="39.7059446" />
+  <node id="2953687897" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234212" lon="39.7048715" />
+  <node id="2953687898" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342133" lon="39.7058524" />
+  <node id="2953687899" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234217" lon="39.7048966" />
+  <node id="2953687900" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342178" lon="39.7058505" />
+  <node id="2953687901" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342232" lon="39.7059021" />
+  <node id="2953687902" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342246" lon="39.7060193" />
+  <node id="2953687903" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342277" lon="39.7059001" />
+  <node id="2953687904" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342299" lon="39.7059358" />
+  <node id="2953687905" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342336" lon="39.7048894" />
+  <node id="2953687906" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342341" lon="39.7048918" />
+  <node id="2953687907" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342397" lon="39.7060942" />
+  <node id="2953687908" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342549" lon="39.706914" />
+  <node id="2953687909" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342562" lon="39.7046936" />
+  <node id="2953687910" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342579" lon="39.7047021" />
+  <node id="2953687911" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342599" lon="39.7060855" />
+  <node id="2953687912" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234263" lon="39.7062112" />
+  <node id="2953687913" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342666" lon="39.7061192" />
+  <node id="2953687914" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342711" lon="39.7061173" />
+  <node id="2953687915" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342765" lon="39.7061689" />
+  <node id="2953687916" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342804" lon="39.7062978" />
+  <node id="2953687917" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.234281" lon="39.7061669" />
+  <node id="2953687918" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342832" lon="39.7062024" />
+  <node id="2953687919" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342915" lon="39.7046875" />
+  <node id="2953687920" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342954" lon="39.7063727" />
+  <node id="2953687921" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2342983" lon="39.7071305" />
+  <node id="2953687922" version="4" timestamp="2018-10-05T17:08:18Z" lat="47.2342333" lon="39.7048925" />
+  <node id="2953687923" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343071" lon="39.7048303" />
+  <node id="2953687924" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343125" lon="39.704828" />
+  <node id="2953687925" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343126" lon="39.7048577" />
+  <node id="2953687926" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343156" lon="39.7063639" />
+  <node id="2953687927" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343172" lon="39.7048155" />
+  <node id="2953687928" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343188" lon="39.7064896" />
+  <node id="2953687929" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343191" lon="39.7048251" />
+  <node id="2953687930" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343223" lon="39.7063977" />
+  <node id="2953687931" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343268" lon="39.7063957" />
+  <node id="2953687932" version="3" timestamp="2018-05-23T19:42:11Z" lat="47.2343322" lon="39.7064473" />
+  <node id="2953687933" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343339" lon="39.707115" />
+  <node id="2953687934" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343361" lon="39.7065762" />
+  <node id="2953687935" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343367" lon="39.7064454" />
+  <node id="2953687936" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343389" lon="39.7064809" />
+  <node id="2953687937" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.234343" lon="39.7071602" />
+  <node id="2953687938" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.23435" lon="39.7071948" />
+  <node id="2953687939" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343511" lon="39.706651" />
+  <node id="2953687940" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343713" lon="39.7066423" />
+  <node id="2953687941" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343737" lon="39.7071845" />
+  <node id="2953687942" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.234375" lon="39.7067677" />
+  <node id="2953687943" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.234378" lon="39.706676" />
+  <node id="2953687944" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343825" lon="39.7066741" />
+  <node id="2953687945" version="4" timestamp="2018-10-05T17:08:18Z" lat="47.2343126" lon="39.704858" />
+  <node id="2953687946" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343879" lon="39.7067257" />
+  <node id="2953687947" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343923" lon="39.7068542" />
+  <node id="2953687948" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343924" lon="39.7067237" />
+  <node id="2953687949" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343946" lon="39.7067592" />
+  <node id="2953687950" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2343959" lon="39.7068721" />
+  <node id="2953687951" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344048" lon="39.707171" />
+  <node id="2953687952" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344053" lon="39.7071734" />
+  <node id="2953687953" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344177" lon="39.7068626" />
+  <node id="2953687954" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344187" lon="39.7068721" />
+  <node id="2953687955" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344195" lon="39.7068718" />
+  <node id="2953687956" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.234424" lon="39.7068985" />
+  <node id="2953687957" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.234426" lon="39.7068976" />
+  <node id="2953687958" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344333" lon="39.7069441" />
+  <node id="2953687959" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344351" lon="39.7069433" />
+  <node id="2953687960" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344386" lon="39.7069709" />
+  <node id="2953687961" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344396" lon="39.7069705" />
+  <node id="2953687962" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344485" lon="39.7070148" />
+  <node id="2953687963" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344598" lon="39.7071497" />
+  <node id="2953687964" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.23446" lon="39.7071508" />
+  <node id="2953687965" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2344889" lon="39.7069972" />
+  <node id="2953687966" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2345045" lon="39.7071315" />
+  <node id="2953687967" version="5" timestamp="2018-05-23T19:42:12Z" lat="47.2346054" lon="39.7067471" />
+  <node id="2953687968" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2345574" lon="39.7071085" />
+  <node id="2953687969" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2345608" lon="39.7071253" />
+  <node id="2953687970" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2345636" lon="39.7071213" />
+  <node id="2953687971" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2345641" lon="39.7071238" />
+  <node id="2953687972" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346217" lon="39.7069125" />
+  <node id="2953687973" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346267" lon="39.7069373" />
+  <node id="2953687974" version="5" timestamp="2018-05-23T19:42:12Z" lat="47.2346839" lon="39.7067129" />
+  <node id="2953687975" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346368" lon="39.7069034" />
+  <node id="2953687976" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346373" lon="39.7069057" />
+  <node id="2953687977" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346553" lon="39.7070814" />
+  <node id="2953687978" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2346558" lon="39.7070838" />
+  <node id="2953687979" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2347153" lon="39.7068692" />
+  <node id="2953687980" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2347208" lon="39.7068968" />
+  <node id="2953687981" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2347272" lon="39.706894" />
+  <node id="2953687982" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2347276" lon="39.7070433" />
+  <node id="2953687983" version="3" timestamp="2018-05-23T19:42:12Z" lat="47.2347293" lon="39.7070518" />
+  <node id="2953687984" version="3" timestamp="2018-05-23T19:42:13Z" lat="47.2347338" lon="39.7068911" />
+  <node id="2953687985" version="3" timestamp="2018-05-23T19:42:13Z" lat="47.2347357" lon="39.7069007" />
+  <node id="2953687986" version="3" timestamp="2018-05-23T19:42:13Z" lat="47.2347614" lon="39.7070286" />
+  <node id="3023473199" version="19" timestamp="2023-10-24T04:20:15Z" lat="47.2340769" lon="39.7016262" />
+  <node id="3080611824" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.2334756" lon="39.7070616" />
+  <node id="3080611825" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.2335029" lon="39.7071927" />
+  <node id="3080611826" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.2335113" lon="39.7072374" />
+  <node id="3080611827" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.2335162" lon="39.7068716" />
+  <node id="3080611828" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.2335254" lon="39.7073049" />
+  <node id="3080611829" version="1" timestamp="2014-09-16T18:06:09Z" lat="47.233542" lon="39.7070316" />
+  <node id="3080611830" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335427" lon="39.7073806" />
+  <node id="3080611831" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335439" lon="39.7070046" />
+  <node id="3080611832" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335559" lon="39.7074437" />
+  <node id="3080611833" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335693" lon="39.7071627" />
+  <node id="3080611834" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335706" lon="39.7072845" />
+  <node id="3080611835" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335806" lon="39.7074892" />
+  <node id="3080611837" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335865" lon="39.7073609" />
+  <node id="3080611838" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2335977" lon="39.7071985" />
+  <node id="3080611839" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2336006" lon="39.7075854" />
+  <node id="3080611840" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2336117" lon="39.7072659" />
+  <node id="3080611842" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2336643" lon="39.7072422" />
+  <node id="3080611843" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.233669" lon="39.7072649" />
+  <node id="3080611844" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2336933" lon="39.7073816" />
+  <node id="3080611845" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337041" lon="39.7074335" />
+  <node id="3080611846" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337241" lon="39.7075296" />
+  <node id="3080611847" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337255" lon="39.7067771" />
+  <node id="3080611848" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337532" lon="39.7069101" />
+  <node id="3080611849" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337616" lon="39.7074075" />
+  <node id="3080611850" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2337815" lon="39.7075033" />
+  <node id="3080611852" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2338133" lon="39.7071998" />
+  <node id="3080611853" version="1" timestamp="2014-09-16T18:06:10Z" lat="47.2338684" lon="39.7074641" />
+  <node id="3086833045" version="1" timestamp="2014-09-19T23:22:15Z" lat="47.2364103" lon="39.7028454" />
+  <node id="3086833046" version="1" timestamp="2014-09-19T23:22:15Z" lat="47.2364433" lon="39.7030021" />
+  <node id="3086838034" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.236297" lon="39.7057958" />
+  <node id="3086838035" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2363497" lon="39.7060071" />
+  <node id="3086838036" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2363913" lon="39.7059387" />
+  <node id="3086838037" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2364014" lon="39.7059791" />
+  <node id="3086838038" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2364388" lon="39.7058927" />
+  <node id="3086838039" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2364433" lon="39.7059105" />
+  <node id="3086838040" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2364436" lon="39.7057165" />
+  <node id="3086838041" version="1" timestamp="2014-09-19T23:28:53Z" lat="47.2364818" lon="39.7058694" />
+  <node id="3246565735" version="2" timestamp="2015-01-10T19:15:49Z" lat="47.236904" lon="39.705206" />
+  <node id="3246565736" version="1" timestamp="2014-12-21T17:55:25Z" lat="47.2369102" lon="39.7051247" />
+  <node id="3246565739" version="1" timestamp="2014-12-21T17:55:25Z" lat="47.2369514" lon="39.7051314" />
+  <node id="3248908112" version="1" timestamp="2014-12-23T08:49:34Z" lat="47.2349399" lon="39.7053151" />
+  <node id="3248908128" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.2359748" lon="39.7094273" />
+  <node id="3248908131" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.2359993" lon="39.7095456" />
+  <node id="3248908139" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.2360976" lon="39.7095015" />
+  <node id="3248908141" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.236109" lon="39.7095565" />
+  <node id="3248908142" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.2361353" lon="39.7093553" />
+  <node id="3248908144" version="1" timestamp="2014-12-23T08:49:35Z" lat="47.2361712" lon="39.7095286" />
+  <node id="3249065576" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2364522" lon="39.7065352" />
+  <node id="3249065578" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2364705" lon="39.7066111" />
+  <node id="3249065579" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2364807" lon="39.7065203" />
+  <node id="3249065580" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.236499" lon="39.7065962" />
+  <node id="3249065581" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2365099" lon="39.706505" />
+  <node id="3249065582" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2365282" lon="39.706581" />
+  <node id="3249065583" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.2365347" lon="39.7064921" />
+  <node id="3249065584" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.236553" lon="39.706568" />
+  <node id="3249065585" version="2" timestamp="2025-06-27T08:01:40Z" lat="47.236732" lon="39.7064016" />
+  <node id="3285204593" version="1" timestamp="2015-01-13T02:36:30Z" lat="47.235958" lon="39.7058854" />
+  <node id="3285204594" version="2" timestamp="2025-06-22T08:25:24Z" lat="47.2364141" lon="39.7089419" />
+  <node id="3285204595" version="2" timestamp="2025-06-22T08:25:24Z" lat="47.2365329" lon="39.708968" />
+  <node id="4069783812" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2334831" lon="39.7079047" />
+  <node id="4069783813" version="2" timestamp="2018-06-06T23:40:37Z" lat="47.2334782" lon="39.7104114" />
+  <node id="4069783815" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.233523" lon="39.7081016" />
+  <node id="4069783817" version="2" timestamp="2018-06-06T23:40:37Z" lat="47.2337018" lon="39.7085422" />
+  <node id="4069783818" version="2" timestamp="2018-06-06T23:40:37Z" lat="47.2337531" lon="39.7088359" />
+  <node id="4069783819" version="2" timestamp="2018-06-06T23:40:37Z" lat="47.2338022" lon="39.7085042" />
+  <node id="4069783820" version="2" timestamp="2018-06-06T23:40:37Z" lat="47.2338535" lon="39.7087979" />
+  <node id="4069783821" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.233873" lon="39.7077332" />
+  <node id="4069783822" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2339129" lon="39.7079302" />
+  <node id="4069783823" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2341559" lon="39.708899" />
+  <node id="4069783824" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2342339" lon="39.7092844" />
+  <node id="4069783825" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2342448" lon="39.7090103" />
+  <node id="4069783826" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2342949" lon="39.7092576" />
+  <node id="4069783827" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2343403" lon="39.7088181" />
+  <node id="4069783828" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2343682" lon="39.7089561" />
+  <node id="4069783831" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2346539" lon="39.7075895" />
+  <node id="4069783832" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2346574" lon="39.7079138" />
+  <node id="4069783833" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.234678" lon="39.7080144" />
+  <node id="4069783834" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347151" lon="39.7078882" />
+  <node id="4069783835" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347521" lon="39.7087755" />
+  <node id="4069783836" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347714" lon="39.7078551" />
+  <node id="4069783837" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347801" lon="39.7077215" />
+  <node id="4069783838" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347912" lon="39.7075285" />
+  <node id="4069783839" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2347935" lon="39.7079631" />
+  <node id="4069783841" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2348021" lon="39.7090225" />
+  <node id="4069783842" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2348044" lon="39.7078405" />
+  <node id="4069783843" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2348265" lon="39.7077009" />
+  <node id="4069783845" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2348677" lon="39.7087248" />
+  <node id="4069783846" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2348757" lon="39.707852" />
+  <node id="4069783847" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2349132" lon="39.7080354" />
+  <node id="4069783848" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2349177" lon="39.7089718" />
+  <node id="4069783849" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2349583" lon="39.7082067" />
+  <node id="4069783850" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2349679" lon="39.7082537" />
+  <node id="4069783851" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2350243" lon="39.707786" />
+  <node id="4069783852" version="1" timestamp="2016-03-20T13:01:09Z" lat="47.2350619" lon="39.7079694" />
+  <node id="4641768911" version="1" timestamp="2017-01-29T10:46:17Z" lat="47.2340679" lon="39.7034027" />
+  <node id="5295194764" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2385181" lon="39.7105124" />
+  <node id="5295194765" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2383758" lon="39.7105226" />
+  <node id="5295194766" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2383527" lon="39.709824" />
+  <node id="5295194767" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2381369" lon="39.7098395" />
+  <node id="5295194768" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.23816" lon="39.7105365" />
+  <node id="5295194769" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2380172" lon="39.7105468" />
+  <node id="5295194770" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2379619" lon="39.7088759" />
+  <node id="5295194771" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2381845" lon="39.7088599" />
+  <node id="5295194772" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2382079" lon="39.7095698" />
+  <node id="5295194773" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2383438" lon="39.7095601" />
+  <node id="5295194774" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2383413" lon="39.7094837" />
+  <node id="5295194775" version="1" timestamp="2017-12-20T08:12:42Z" lat="47.2384837" lon="39.7094735" />
+  <node id="5638297101" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2338018" lon="39.7018761" />
+  <node id="5638297102" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2337719" lon="39.7018895" />
+  <node id="5638297103" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2338281" lon="39.7021616" />
+  <node id="5638297104" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.233858" lon="39.7021482" />
+  <node id="5638297106" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2336134" lon="39.7025142" />
+  <node id="5638297728" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2339374" lon="39.7028579" />
+  <node id="5638297729" version="1" timestamp="2018-05-23T19:42:04Z" lat="47.2338106" lon="39.702913" />
+  <node id="5638297753" version="1" timestamp="2018-05-23T19:42:05Z" lat="47.2339343" lon="39.7035975" />
+  <node id="5638297754" version="1" timestamp="2018-05-23T19:42:05Z" lat="47.2338032" lon="39.7037373" />
+  <node id="5638297787" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2339453" lon="39.7028968" />
+  <node id="5638297788" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2338185" lon="39.702952" />
+  <node id="5638297792" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2335109" lon="39.7034311" />
+  <node id="5638297794" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2336437" lon="39.7034238" />
+  <node id="5638297795" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2335202" lon="39.7034775" />
+  <node id="5638297796" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2335014" lon="39.7033836" />
+  <node id="5638297797" version="1" timestamp="2018-05-23T19:42:06Z" lat="47.2336249" lon="39.7033299" />
+  <node id="5670824465" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2347213" lon="39.7081406" />
+  <node id="5670824466" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2347632" lon="39.708346" />
+  <node id="5670824467" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2348075" lon="39.7083264" />
+  <node id="5670824468" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2347656" lon="39.708121" />
+  <node id="5670824469" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2351192" lon="39.7087642" />
+  <node id="5670824470" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2351435" lon="39.7088841" />
+  <node id="5670824471" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2352005" lon="39.708859" />
+  <node id="5670824472" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2351762" lon="39.7087392" />
+  <node id="5670824473" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2342347" lon="39.7093102" />
+  <node id="5670824474" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2342511" lon="39.709391" />
+  <node id="5670824475" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2344641" lon="39.7092975" />
+  <node id="5670824476" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2344477" lon="39.7092167" />
+  <node id="5670824486" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.233448" lon="39.7092221" />
+  <node id="5670824487" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2334643" lon="39.7093025" />
+  <node id="5670824488" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2335498" lon="39.7092649" />
+  <node id="5670824489" version="1" timestamp="2018-06-06T23:40:26Z" lat="47.2335335" lon="39.7091845" />
+  <node id="5670824542" version="1" timestamp="2018-06-06T23:40:27Z" lat="47.2345982" lon="39.7092585" />
+  <node id="5670824543" version="1" timestamp="2018-06-06T23:40:27Z" lat="47.2346146" lon="39.709461" />
+  <node id="5670824544" version="1" timestamp="2018-06-06T23:40:27Z" lat="47.2347155" lon="39.7094433" />
+  <node id="5670824545" version="1" timestamp="2018-06-06T23:40:27Z" lat="47.2346991" lon="39.7092408" />
+  <node id="5959368492" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2343488" lon="39.7053176" />
+  <node id="5959368493" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2345749" lon="39.7064441" />
+  <node id="5959368494" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.234321" lon="39.7053297" />
+  <node id="5959368495" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.234547" lon="39.7064562" />
+  <node id="5959368496" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2347403" lon="39.7065932" />
+  <node id="5959368497" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2344288" lon="39.7050402" />
+  <node id="5959368498" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2346663" lon="39.7066254" />
+  <node id="5959368499" version="1" timestamp="2018-10-05T17:08:18Z" lat="47.2343555" lon="39.7050721" />
+  <node id="6465685361" version="1" timestamp="2019-05-10T20:42:08Z" lat="47.2375056" lon="39.7056357" />
+  <node id="6465685362" version="1" timestamp="2019-05-10T20:42:08Z" lat="47.2374928" lon="39.70581" />
+  <node id="6465685363" version="1" timestamp="2019-05-10T20:42:08Z" lat="47.2375619" lon="39.705821" />
+  <node id="6465685364" version="1" timestamp="2019-05-10T20:42:08Z" lat="47.2375747" lon="39.7056466" />
+  <node id="6465686911" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384771" lon="39.7092141" />
+  <node id="6465686912" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.238481" lon="39.7093389" />
+  <node id="6465686913" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384631" lon="39.7093401" />
+  <node id="6465686914" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384592" lon="39.7092153" />
+  <node id="6465686915" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384672" lon="39.7088884" />
+  <node id="6465686916" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384713" lon="39.7090195" />
+  <node id="6465686917" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2384531" lon="39.7090207" />
+  <node id="6465686918" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.238449" lon="39.7088896" />
+  <node id="6465686919" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2386194" lon="39.7093361" />
+  <node id="6465686920" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.238615" lon="39.7091979" />
+  <node id="6465686921" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2385991" lon="39.7093375" />
+  <node id="6465686922" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2385948" lon="39.7091993" />
+  <node id="6465686923" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2386094" lon="39.7090117" />
+  <node id="6465686924" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.238605" lon="39.7088719" />
+  <node id="6465686925" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2385889" lon="39.7090131" />
+  <node id="6465686926" version="1" timestamp="2019-05-10T20:42:23Z" lat="47.2385846" lon="39.7088733" />
+  <node id="9336700455" version="1" timestamp="2021-12-14T08:29:39Z" lat="47.2344539" lon="39.7070124" />
+  <node id="9336700461" version="1" timestamp="2021-12-14T08:29:39Z" lat="47.2342207" lon="39.7067437" />
+  <node id="9336700462" version="1" timestamp="2021-12-14T08:29:39Z" lat="47.2341428" lon="39.7049016" />
+  <node id="9336700463" version="1" timestamp="2021-12-14T08:29:39Z" lat="47.234116" lon="39.7047568" />
+  <node id="11210151277" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2384378" lon="39.7035615" />
+  <node id="11210151278" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2384877" lon="39.7035592" />
+  <node id="11210151279" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2384864" lon="39.7034954" />
+  <node id="11210151280" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2384365" lon="39.7034977" />
+  <node id="11210151281" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.238485" lon="39.7032835" />
+  <node id="11210151282" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2383811" lon="39.7034508" />
+  <node id="11210151283" version="1" timestamp="2023-09-22T13:19:56Z" lat="47.2383778" lon="39.7032884" />
+  <node id="11219328622" version="1" timestamp="2023-09-26T06:49:52Z" lat="47.2338483" lon="39.7043207" />
+  <node id="11219328623" version="1" timestamp="2023-09-26T06:49:52Z" lat="47.2338673" lon="39.7044116" />
+  <node id="11219328624" version="1" timestamp="2023-09-26T06:49:52Z" lat="47.2338157" lon="39.7043354" />
+  <node id="11219328625" version="1" timestamp="2023-09-26T06:49:52Z" lat="47.2338346" lon="39.7044264" />
+  <node id="14074315425" version="1" timestamp="2026-08-05T07:39:16Z" lat="47.236743" lon="39.7032196" />
+  <node id="14074315426" version="1" timestamp="2026-08-05T07:39:16Z" lat="47.2367535" lon="39.7032695" />
+  <node id="14074315427" version="1" timestamp="2026-08-05T07:39:16Z" lat="47.2365787" lon="39.7033491" />
+  <node id="14074315428" version="1" timestamp="2026-08-05T07:39:16Z" lat="47.2365682" lon="39.7032991" />
+  <way id="58062734" version="4" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="720540037" />
+    <nd ref="720540042" />
+    <nd ref="720540049" />
+    <nd ref="720540056" />
+    <nd ref="720540037" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77/1" />
+    <tag k="addr:housenumber" v="77 к1" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="fixme" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации жилого дома, лит. &quot;А&quot;" />
+  </way>
+  <way id="68705961" version="5" timestamp="2016-02-04T19:52:03Z">
+    <nd ref="825849683" />
+    <nd ref="825849700" />
+    <nd ref="825849680" />
+    <nd ref="825849697" />
+    <nd ref="825849683" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="77Д" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="70844014" version="4" timestamp="2015-01-10T19:15:10Z">
+    <nd ref="844643369" />
+    <nd ref="3246565735" />
+    <nd ref="844643403" />
+    <nd ref="844643381" />
+    <nd ref="844643390" />
+    <nd ref="844643369" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="144" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="70844016" version="5" timestamp="2016-02-04T19:52:04Z">
+    <nd ref="844643404" />
+    <nd ref="844643386" />
+    <nd ref="844643363" />
+    <nd ref="844643395" />
+    <nd ref="844643360" />
+    <nd ref="844643385" />
+    <nd ref="844643404" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="77Е" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="6" />
+  </way>
+  <way id="70844018" version="3" timestamp="2014-12-21T17:55:28Z">
+    <nd ref="844643388" />
+    <nd ref="844643350" />
+    <nd ref="844643401" />
+    <nd ref="844643379" />
+    <nd ref="844643384" />
+    <nd ref="844643391" />
+    <nd ref="844643378" />
+    <nd ref="844643365" />
+    <nd ref="844643388" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="140" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="70844020" version="3" timestamp="2014-12-21T17:55:29Z">
+    <nd ref="844643359" />
+    <nd ref="844643374" />
+    <nd ref="844643371" />
+    <nd ref="844643405" />
+    <nd ref="844643359" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="142" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="70844021" version="6" timestamp="2016-02-04T19:51:53Z">
+    <nd ref="844643362" />
+    <nd ref="844643356" />
+    <nd ref="844643376" />
+    <nd ref="844643366" />
+    <nd ref="844643362" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 75-д" />
+    <tag k="addr:housenumber" v="75Д" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Жилой дом и нежилые помещения" />
+  </way>
+  <way id="82358117" version="4" timestamp="2015-01-13T02:36:31Z">
+    <nd ref="3285204594" />
+    <nd ref="959095989" />
+    <nd ref="959096114" />
+    <nd ref="3285204595" />
+    <nd ref="3285204594" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="150" />
+    <tag k="addr:province" v="Ростовская область" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="82358124" version="16" timestamp="2024-03-27T19:50:14Z">
+    <nd ref="959095870" />
+    <nd ref="959095969" />
+    <nd ref="959096029" />
+    <nd ref="959096092" />
+    <nd ref="959095870" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="105/4" />
+    <tag k="addr:street" v="Ворошиловский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="name" v="Прачечная" />
+    <tag k="ref" v="4" />
+    <tag k="shop" v="laundry" />
+  </way>
+  <way id="84686056" version="3" timestamp="2019-05-10T20:42:38Z">
+    <nd ref="983691537" />
+    <nd ref="983691528" />
+    <nd ref="6465686926" />
+    <nd ref="6465686924" />
+    <nd ref="6465686923" />
+    <nd ref="6465686925" />
+    <nd ref="6465686922" />
+    <nd ref="6465686920" />
+    <nd ref="6465686919" />
+    <nd ref="6465686921" />
+    <nd ref="983691585" />
+    <nd ref="983691510" />
+    <nd ref="6465686913" />
+    <nd ref="6465686912" />
+    <nd ref="6465686911" />
+    <nd ref="6465686914" />
+    <nd ref="6465686917" />
+    <nd ref="6465686916" />
+    <nd ref="6465686915" />
+    <nd ref="6465686918" />
+    <nd ref="983691537" />
+    <tag k="addr:housenumber" v="77/3" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="apartments" />
+  </way>
+  <way id="84686058" version="4" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="983691459" />
+    <nd ref="983691589" />
+    <nd ref="983691494" />
+    <nd ref="983691330" />
+    <nd ref="983691459" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Юфимцева, 14/2" />
+    <tag k="addr:housenumber" v="14 к2" />
+    <tag k="addr:street" v="улица Юфимцева" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="91662042" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127639" />
+    <nd ref="1065127720" />
+    <nd ref="1065127451" />
+    <nd ref="1065127291" />
+    <nd ref="1065127617" />
+    <nd ref="1065127230" />
+    <nd ref="1065127558" />
+    <nd ref="1065127410" />
+    <nd ref="1065127639" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Соборный, 81, ул. Козлова, 76" />
+    <tag k="addr:housenumber" v="76" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации многоквартирного жилого дома, магазина, складских, административных помещений" />
+  </way>
+  <way id="91662051" version="6" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127510" />
+    <nd ref="1065127220" />
+    <nd ref="1065127360" />
+    <nd ref="1123210441" />
+    <nd ref="1065127548" />
+    <nd ref="1123210445" />
+    <nd ref="1065127688" />
+    <nd ref="1065127763" />
+    <nd ref="1065127300" />
+    <nd ref="1065127493" />
+    <nd ref="1065127510" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="137" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="91662062" version="4" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127294" />
+    <nd ref="1065127795" />
+    <nd ref="1065127752" />
+    <nd ref="1065127348" />
+    <nd ref="1065127757" />
+    <nd ref="1065127375" />
+    <nd ref="1065127454" />
+    <nd ref="1065127643" />
+    <nd ref="1065127780" />
+    <nd ref="1065127503" />
+    <nd ref="1065127430" />
+    <nd ref="1065127563" />
+    <nd ref="1065127294" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="74" />
+    <tag k="addr:postcode" v="344018" />
+    <tag k="addr:street" v="улица Козлова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="cadastre:utilization" v="для эксплуатации жилого дома, административных помещений, стоматологического кабинета" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="91662074" version="5" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065127723" />
+    <nd ref="1065127253" />
+    <nd ref="1065127457" />
+    <nd ref="1065127584" />
+    <nd ref="1065127723" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 71-д" />
+    <tag k="addr:housenumber" v="71Д" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом, магазин" />
+  </way>
+  <way id="91662076" version="5" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065127330" />
+    <nd ref="1065127471" />
+    <nd ref="1065127777" />
+    <nd ref="1065127314" />
+    <nd ref="1065127330" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г Ростов-на-Дону, ул Текучева, 135" />
+    <tag k="addr:housenumber" v="135" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации многоквартирного жилого дома, нежилые помещения, детский клуб, детский сад" />
+  </way>
+  <way id="91662078" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127446" />
+    <nd ref="1065127655" />
+    <nd ref="1065127580" />
+    <nd ref="1065127717" />
+    <nd ref="1065127311" />
+    <nd ref="1065127248" />
+    <nd ref="1065127342" />
+    <nd ref="1065127628" />
+    <nd ref="1065127513" />
+    <nd ref="1065127283" />
+    <nd ref="1065127748" />
+    <nd ref="1065127612" />
+    <nd ref="1065127446" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="138" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="91662079" version="4" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127746" />
+    <nd ref="1065127282" />
+    <nd ref="1065127482" />
+    <nd ref="1065127611" />
+    <nd ref="1065127746" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г Ростов-на-Дону, пер Соборный, 79" />
+    <tag k="addr:housenumber" v="79" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом, нежилые помещения" />
+  </way>
+  <way id="91662082" version="3" timestamp="2014-12-15T18:12:22Z">
+    <nd ref="1065127633" />
+    <nd ref="1065127225" />
+    <nd ref="1065127367" />
+    <nd ref="1065127439" />
+    <nd ref="1065127575" />
+    <nd ref="1065127770" />
+    <nd ref="1065127307" />
+    <nd ref="1065127437" />
+    <nd ref="1065127573" />
+    <nd ref="1065127768" />
+    <nd ref="1065127304" />
+    <nd ref="1065127385" />
+    <nd ref="1065127512" />
+    <nd ref="1065127709" />
+    <nd ref="1065127241" />
+    <nd ref="1065127554" />
+    <nd ref="1065127693" />
+    <nd ref="1065127288" />
+    <nd ref="1065127426" />
+    <nd ref="1065127495" />
+    <nd ref="1065127631" />
+    <nd ref="1065127224" />
+    <nd ref="3023473199" />
+    <nd ref="1065127366" />
+    <nd ref="1065127674" />
+    <nd ref="1065127813" />
+    <nd ref="1065127405" />
+    <nd ref="1065127537" />
+    <nd ref="1065127614" />
+    <nd ref="1065127633" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="90/133" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="6" />
+  </way>
+  <way id="91662090" version="5" timestamp="2016-02-04T19:51:42Z">
+    <nd ref="1065127244" />
+    <nd ref="1065127443" />
+    <nd ref="1065127577" />
+    <nd ref="1065127653" />
+    <nd ref="1065127244" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 73-д" />
+    <tag k="addr:housenumber" v="73Д" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом,офис" />
+  </way>
+  <way id="91662101" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127219" />
+    <nd ref="1065127421" />
+    <nd ref="1065127547" />
+    <nd ref="1065127626" />
+    <nd ref="1065127219" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г Ростов-на-Дону, пр-кт Буденновский, 92" />
+    <tag k="addr:housenumber" v="92" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="91677443" version="7" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065410133" />
+    <nd ref="1065410137" />
+    <nd ref="1065410141" />
+    <nd ref="1065410144" />
+    <nd ref="1065410133" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, дом 77з" />
+    <tag k="addr:housenumber" v="77З" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="fixme" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="многоквартирный жилой дом" />
+  </way>
+  <way id="91677445" version="6" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065411318" />
+    <nd ref="1065411320" />
+    <nd ref="1065411322" />
+    <nd ref="1065411326" />
+    <nd ref="1065411318" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77-б" />
+    <tag k="addr:housenumber" v="77Б" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="91677455" version="7" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065411849" />
+    <nd ref="1065411851" />
+    <nd ref="1065411853" />
+    <nd ref="1065411857" />
+    <nd ref="1065411849" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77 &quot;ж&quot;" />
+    <tag k="addr:housenumber" v="77Ж" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="многоквартирный жилой дом" />
+  </way>
+  <way id="91677473" version="5" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065412650" />
+    <nd ref="1065412657" />
+    <nd ref="1065412661" />
+    <nd ref="1065412666" />
+    <nd ref="1065412650" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77в" />
+    <tag k="addr:housenumber" v="77В" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="fixme" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="91677506" version="6" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1065413539" />
+    <nd ref="1065412666" />
+    <nd ref="1065413542" />
+    <nd ref="1065413544" />
+    <nd ref="1065413539" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77в" />
+    <tag k="addr:housenumber" v="77В" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="91677538" version="17" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="1065417380" />
+    <nd ref="1065417383" />
+    <nd ref="1065417387" />
+    <nd ref="1065417391" />
+    <nd ref="1065417380" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="94Г" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="3" />
+    <tag k="leisure" v="fitness_centre" />
+    <tag k="name" v="Fitron" />
+  </way>
+  <way id="92325507" version="4" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1071524767" />
+    <nd ref="1065410144" />
+    <nd ref="1071524775" />
+    <nd ref="1071524777" />
+    <nd ref="1071524767" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77/2" />
+    <tag k="addr:housenumber" v="77 к2" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="fixme" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="92325697" version="3" timestamp="2012-01-23T18:51:50Z">
+    <nd ref="1071525340" />
+    <nd ref="1071525342" />
+    <nd ref="1071525344" />
+    <nd ref="1071525347" />
+    <nd ref="1071525340" />
+    <tag k="addr:housenumber" v="98 к1" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="92925031" version="8" timestamp="2024-03-27T12:19:47Z">
+    <nd ref="1077331271" />
+    <nd ref="1077331717" />
+    <nd ref="1077332132" />
+    <nd ref="1077331474" />
+    <nd ref="1077331300" />
+    <nd ref="1077332003" />
+    <nd ref="1077331755" />
+    <nd ref="1077331829" />
+    <nd ref="1077332110" />
+    <nd ref="1077330869" />
+    <nd ref="1077331390" />
+    <nd ref="1077331271" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="139/94" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="17" />
+    <tag k="building:min_level" v="3" />
+    <tag k="name" v="Клевер-хаус" />
+  </way>
+  <way id="92925033" version="28" timestamp="2024-01-02T17:13:10Z">
+    <nd ref="1077331522" />
+    <nd ref="1077330951" />
+    <nd ref="1077331632" />
+    <nd ref="1077332137" />
+    <nd ref="1077331966" />
+    <nd ref="1077331272" />
+    <nd ref="1077331859" />
+    <nd ref="1077331141" />
+    <nd ref="1077332172" />
+    <nd ref="1077330833" />
+    <nd ref="1077330923" />
+    <nd ref="1077332079" />
+    <nd ref="1077332129" />
+    <nd ref="1077331393" />
+    <nd ref="1077331611" />
+    <nd ref="1077331463" />
+    <nd ref="1077331841" />
+    <nd ref="1077331564" />
+    <nd ref="1077331267" />
+    <nd ref="3248908112" />
+    <nd ref="1077331522" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Текучева, 139-а" />
+    <tag k="addr:housenumber" v="139А" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="3" />
+    <tag k="category" v="Земли поселений (земли населенных пунктов)" />
+    <tag k="name" v="ТЦ Миллениум" />
+    <tag k="name:en" v="Millenium" />
+    <tag k="name:ru" v="ТЦ Миллениум" />
+    <tag k="shop" v="mall" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Объекты сферы торговли" />
+  </way>
+  <way id="92925035" version="4" timestamp="2011-06-09T23:07:48Z">
+    <nd ref="1077331511" />
+    <nd ref="1077332100" />
+    <nd ref="1077331735" />
+    <nd ref="1077331415" />
+    <nd ref="1077331511" />
+    <tag k="addr:housenumber" v="290" />
+    <tag k="addr:street" v="улица Народного Ополчения" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="92925036" version="4" timestamp="2024-01-02T17:54:28Z">
+    <nd ref="1077331331" />
+    <nd ref="1077331780" />
+    <nd ref="1077331111" />
+    <nd ref="1077332093" />
+    <nd ref="1077332054" />
+    <nd ref="1077331728" />
+    <nd ref="1077331509" />
+    <nd ref="5638297106" />
+    <nd ref="1077331365" />
+    <nd ref="1077332031" />
+    <nd ref="1077331958" />
+    <nd ref="1077331763" />
+    <nd ref="1077331550" />
+    <nd ref="1077331331" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:country" v="RU" />
+    <tag k="addr:housenumber" v="86" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="92925039" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1077332168" />
+    <nd ref="1077332072" />
+    <nd ref="1077331074" />
+    <nd ref="1077331387" />
+    <nd ref="1077331234" />
+    <nd ref="1077331874" />
+    <nd ref="1077330917" />
+    <nd ref="1077331159" />
+    <nd ref="1077332168" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="69" />
+    <tag k="addr:street" v="улица Козлова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="92925040" version="4" timestamp="2014-12-23T11:12:47Z">
+    <nd ref="1077331901" />
+    <nd ref="1077331760" />
+    <nd ref="1077331322" />
+    <nd ref="1077330966" />
+    <nd ref="3249065585" />
+    <nd ref="1077331901" />
+    <tag k="addr:housenumber" v="146А" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+    <tag k="cadastre:utilization" v="для эксплуатации административных помещений" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="92925043" version="3" timestamp="2014-12-23T08:49:39Z">
+    <nd ref="1077331070" />
+    <nd ref="1077331380" />
+    <nd ref="1077331813" />
+    <nd ref="1077332069" />
+    <nd ref="1077331070" />
+    <tag k="addr:housenumber" v="143" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="4" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="92925046" version="3" timestamp="2014-12-21T17:55:29Z">
+    <nd ref="1077331971" />
+    <nd ref="1077331182" />
+    <nd ref="1077332145" />
+    <nd ref="1077330876" />
+    <nd ref="1077331971" />
+    <tag k="addr:housenumber" v="148" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="cadastre:utilization" v="многоквартирный жилой дом" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="92925048" version="3" timestamp="2014-12-23T08:49:39Z">
+    <nd ref="1077331021" />
+    <nd ref="1077331500" />
+    <nd ref="1077331785" />
+    <nd ref="1077331694" />
+    <nd ref="1077331021" />
+    <tag k="addr:housenumber" v="141А" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+    <tag k="cadastre:utilization" v="для эксплуатации многоквартирного жилого дома, магазина, склада для хранения тары, аптеки, складских помещений" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="92925049" version="4" timestamp="2024-01-02T17:20:04Z">
+    <nd ref="1077330975" />
+    <nd ref="1077331467" />
+    <nd ref="1077331626" />
+    <nd ref="1077331994" />
+    <nd ref="1077331119" />
+    <nd ref="1077331419" />
+    <nd ref="1077332005" />
+    <nd ref="1077331851" />
+    <nd ref="1077331888" />
+    <nd ref="1077330975" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Соборный, 94а" />
+    <tag k="addr:housenumber" v="94А" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="11" />
+    <tag k="category" v="Земли поселений (земли населенных пунктов)" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="92925053" version="3" timestamp="2024-01-02T17:13:10Z">
+    <nd ref="1077331928" />
+    <nd ref="1077332165" />
+    <nd ref="1077331348" />
+    <nd ref="1077331670" />
+    <nd ref="1077331928" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="141" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="cadastre:utilization" v="для эксплуатации административных помещений" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="92925054" version="5" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="2413538842" />
+    <nd ref="1077332043" />
+    <nd ref="1077331368" />
+    <nd ref="2413538837" />
+    <nd ref="2413538842" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="142А" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="10" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации административных зданий (помещений)" />
+  </way>
+  <way id="92925060" version="2" timestamp="2024-02-29T20:46:40Z">
+    <nd ref="1077331227" />
+    <nd ref="1077331526" />
+    <nd ref="1077332081" />
+    <nd ref="1077331805" />
+    <nd ref="1077332151" />
+    <nd ref="1077331195" />
+    <nd ref="1077331028" />
+    <nd ref="1077331454" />
+    <nd ref="1077331877" />
+    <nd ref="1077331236" />
+    <nd ref="1077331811" />
+    <nd ref="1077332058" />
+    <nd ref="1077330822" />
+    <nd ref="1077331068" />
+    <nd ref="1077330871" />
+    <nd ref="1077331719" />
+    <nd ref="1077332077" />
+    <nd ref="1077331592" />
+    <nd ref="1077331253" />
+    <nd ref="1077331207" />
+    <nd ref="1077331137" />
+    <nd ref="1077332020" />
+    <nd ref="1077331860" />
+    <nd ref="1077331432" />
+    <nd ref="1077331227" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="71/87" />
+    <tag k="addr:postcode" v="344018" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="92925061" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="3086833045" />
+    <nd ref="1077331192" />
+    <nd ref="1077331865" />
+    <nd ref="1077332117" />
+    <nd ref="1077331277" />
+    <nd ref="1077331604" />
+    <nd ref="1077331992" />
+    <nd ref="3086833046" />
+    <nd ref="3086833045" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="71" />
+    <tag k="addr:street" v="улица Козлова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="92925063" version="3" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1077331639" />
+    <nd ref="1077331325" />
+    <nd ref="1077330971" />
+    <nd ref="1077331909" />
+    <nd ref="1077331639" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="136" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="92925064" version="7" timestamp="2021-10-12T11:11:54Z">
+    <nd ref="1077331390" />
+    <nd ref="1077330869" />
+    <nd ref="1077332026" />
+    <nd ref="1077331439" />
+    <nd ref="1077331674" />
+    <nd ref="1077331031" />
+    <nd ref="1077331806" />
+    <nd ref="1077331198" />
+    <nd ref="1077332003" />
+    <nd ref="1077331300" />
+    <nd ref="1077331474" />
+    <nd ref="1077332132" />
+    <nd ref="1077331717" />
+    <nd ref="1077331271" />
+    <nd ref="1077331390" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="139/94" />
+    <tag k="addr:postcode" v="344018" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="3" />
+  </way>
+  <way id="92925066" version="4" timestamp="2024-01-02T17:20:04Z">
+    <nd ref="1077331812" />
+    <nd ref="1077332056" />
+    <nd ref="1077331254" />
+    <nd ref="1077332046" />
+    <nd ref="1077331436" />
+    <nd ref="1077332033" />
+    <nd ref="1077331960" />
+    <nd ref="1077332005" />
+    <nd ref="1077331419" />
+    <nd ref="1077331758" />
+    <nd ref="1077331303" />
+    <nd ref="1077330954" />
+    <nd ref="1077330824" />
+    <nd ref="1077332163" />
+    <nd ref="1077332094" />
+    <nd ref="1077331839" />
+    <nd ref="1077331691" />
+    <nd ref="1077331812" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Соборный, 94а" />
+    <tag k="addr:housenumber" v="94А" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="11" />
+    <tag k="category" v="Земли поселений (земли населенных пунктов)" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Многоквартирный жилой дом" />
+  </way>
+  <way id="107201714" version="4" timestamp="2025-10-29T11:03:25Z">
+    <nd ref="1232499829" />
+    <nd ref="1232500032" />
+    <nd ref="1232499841" />
+    <nd ref="1232499813" />
+    <nd ref="1232499996" />
+    <nd ref="1232499986" />
+    <nd ref="1232499933" />
+    <nd ref="1232499862" />
+    <nd ref="1232500030" />
+    <nd ref="1232500020" />
+    <nd ref="1232499850" />
+    <nd ref="1232499974" />
+    <nd ref="1232499822" />
+    <nd ref="1232499945" />
+    <nd ref="1232499829" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 81/3" />
+    <tag k="addr:housenumber" v="81 к3" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для специального назначения" />
+  </way>
+  <way id="107201732" version="6" timestamp="2016-02-04T19:51:50Z">
+    <nd ref="1232499815" />
+    <nd ref="844643366" />
+    <nd ref="844643362" />
+    <nd ref="1232499981" />
+    <nd ref="1232499815" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 75&quot;а&quot;" />
+    <tag k="addr:housenumber" v="75А" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="5" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Под жилую застройку Многоэтажную и для эксплуатации ресторана" />
+  </way>
+  <way id="107204786" version="3" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1232533639" />
+    <nd ref="1232533347" />
+    <nd ref="1232533126" />
+    <nd ref="1232533833" />
+    <nd ref="1232533639" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пр-кт Буденновский, 100" />
+    <tag k="addr:housenumber" v="100" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+  </way>
+  <way id="132906456" version="4" timestamp="2025-11-15T21:29:55Z">
+    <nd ref="1462118002" />
+    <nd ref="1462118008" />
+    <nd ref="1462118009" />
+    <nd ref="1462118007" />
+    <nd ref="1462118005" />
+    <nd ref="4069783849" />
+    <nd ref="4069783850" />
+    <nd ref="1462118003" />
+    <nd ref="1462118002" />
+    <tag k="addr:housenumber" v="105" />
+    <tag k="addr:street" v="проспект Ворошиловский" />
+    <tag k="building" v="garage" />
+    <tag k="ref" v="16" />
+  </way>
+  <way id="145570352" version="4" timestamp="2024-02-29T10:53:15Z">
+    <nd ref="3285204593" />
+    <nd ref="1589629953" />
+    <nd ref="1589629960" />
+    <nd ref="1589629951" />
+    <nd ref="1589629950" />
+    <nd ref="3285204593" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="117Е" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="10" />
+  </way>
+  <way id="147060870" version="3" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1602526039" />
+    <nd ref="1602526045" />
+    <nd ref="1602526044" />
+    <nd ref="1602526058" />
+    <nd ref="1602526056" />
+    <nd ref="1602526070" />
+    <nd ref="1602526068" />
+    <nd ref="1602526048" />
+    <nd ref="1602526047" />
+    <nd ref="1602526040" />
+    <nd ref="1602526041" />
+    <nd ref="1602526026" />
+    <nd ref="1602526029" />
+    <nd ref="1602526034" />
+    <nd ref="1602526039" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77" />
+    <tag k="addr:housenumber" v="77" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации детского сада" />
+  </way>
+  <way id="147060871" version="5" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1602526001" />
+    <nd ref="1602525999" />
+    <nd ref="1602525970" />
+    <nd ref="1602525992" />
+    <nd ref="1602526001" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 77а" />
+    <tag k="addr:housenumber" v="77А" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="2" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации детского сада-яслей №142" />
+  </way>
+  <way id="147060894" version="2" timestamp="2023-09-22T13:19:56Z">
+    <nd ref="1602526155" />
+    <nd ref="1602526160" />
+    <nd ref="1602526145" />
+    <nd ref="1602526142" />
+    <nd ref="1602526123" />
+    <nd ref="1602526121" />
+    <nd ref="1602526155" />
+    <tag k="addr:housenumber" v="98/1" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="147060907" version="2" timestamp="2024-03-01T18:18:18Z">
+    <nd ref="1602526136" />
+    <nd ref="1602526138" />
+    <nd ref="1602526146" />
+    <nd ref="1602526143" />
+    <nd ref="1602526152" />
+    <nd ref="1602526153" />
+    <nd ref="1602526162" />
+    <nd ref="1602526165" />
+    <nd ref="1602526119" />
+    <nd ref="1602526116" />
+    <nd ref="1602526136" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="75" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="147060955" version="1" timestamp="2012-01-23T18:50:49Z">
+    <nd ref="1602526171" />
+    <nd ref="1602526172" />
+    <nd ref="1602526164" />
+    <nd ref="1602526161" />
+    <nd ref="1602526171" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="147060964" version="3" timestamp="2024-08-29T20:06:27Z">
+    <nd ref="11210151283" />
+    <nd ref="11210151282" />
+    <nd ref="1602525943" />
+    <nd ref="11210151281" />
+    <nd ref="11210151283" />
+    <tag k="addr:full" v="обл. Ростовская, г. Ростов-на-Дону,, пер. Соборный, 98-в" />
+    <tag k="addr:housenumber" v="98В" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="service" />
+    <tag k="minor" v="yes" />
+    <tag k="power" v="substation" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатаци ТП-818" />
+  </way>
+  <way id="147060970" version="1" timestamp="2012-01-23T18:50:51Z">
+    <nd ref="1602526132" />
+    <nd ref="1602526137" />
+    <nd ref="1602526124" />
+    <nd ref="1602526125" />
+    <nd ref="1602526109" />
+    <nd ref="1602526103" />
+    <nd ref="1602526132" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="176212463" version="16" timestamp="2023-10-24T04:05:57Z">
+    <nd ref="1867602694" />
+    <nd ref="1867602696" />
+    <nd ref="1867602692" />
+    <nd ref="1867602690" />
+    <nd ref="1867602694" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 148/1" />
+    <tag k="addr:housenumber" v="148/1" />
+    <tag k="addr:postcode" v="344003" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="amenity" v="community_centre" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="category" v="Земли поселений (земли населенных пунктов)" />
+    <tag k="community_centre:for" v="child" />
+    <tag k="name" v="Центр дополнительного образования детей" />
+    <tag k="official_name" v="Муниципальное бюджетное учреждение дополнительного образования Октябрьского района города Ростова-на-Дону «Центр дополнительного образования детей»" />
+    <tag k="phone" v="+7 863 2322564" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Специальные образовательные учреждения" />
+  </way>
+  <way id="176212466" version="1" timestamp="2012-08-15T17:01:11Z">
+    <nd ref="1867602718" />
+    <nd ref="1867602716" />
+    <nd ref="1867602698" />
+    <nd ref="1867602700" />
+    <nd ref="1867602710" />
+    <nd ref="1867602707" />
+    <nd ref="1867602712" />
+    <nd ref="1867602714" />
+    <nd ref="1867602703" />
+    <nd ref="1867602705" />
+    <nd ref="1867602718" />
+    <tag k="addr:housenumber" v="79 к1" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="cadastre:utilization" v="для эксплуатации административных помещений и существующих строений и для строительства многоквартирного жилого дома" />
+    <tag k="source:addr" v="rosreestr.ru" />
+  </way>
+  <way id="176212467" version="2" timestamp="2016-03-20T13:01:12Z">
+    <nd ref="1867602563" />
+    <nd ref="1867602588" />
+    <nd ref="1867602594" />
+    <nd ref="1867602620" />
+    <nd ref="1867602624" />
+    <nd ref="1867602614" />
+    <nd ref="1867602618" />
+    <nd ref="1867602631" />
+    <nd ref="1867602637" />
+    <nd ref="1867602616" />
+    <nd ref="1867602563" />
+    <tag k="building" v="yes" />
+    <tag k="name" v="Мастерские" />
+    <tag k="ref" v="18" />
+  </way>
+  <way id="176212468" version="2" timestamp="2018-05-23T19:42:14Z">
+    <nd ref="1867602592" />
+    <nd ref="1867602525" />
+    <nd ref="1867602523" />
+    <nd ref="1867602510" />
+    <nd ref="5638297754" />
+    <nd ref="1867602536" />
+    <nd ref="1867602533" />
+    <nd ref="5638297753" />
+    <nd ref="1867602574" />
+    <nd ref="1867602572" />
+    <nd ref="1867602611" />
+    <nd ref="1867602628" />
+    <nd ref="1867602592" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Текучева, 236" />
+    <tag k="addr:housenumber" v="236" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="10" />
+    <tag k="utilization" v="Для эксплуатации многоквартирного жилого дома" />
+  </way>
+  <way id="176212469" version="5" timestamp="2018-05-23T19:42:14Z">
+    <nd ref="1867602572" />
+    <nd ref="1867602547" />
+    <nd ref="1867602540" />
+    <nd ref="1867602537" />
+    <nd ref="1867602539" />
+    <nd ref="5638297788" />
+    <nd ref="5638297729" />
+    <nd ref="1867602527" />
+    <nd ref="1867602545" />
+    <nd ref="5638297728" />
+    <nd ref="5638297787" />
+    <nd ref="1867602567" />
+    <nd ref="1867602576" />
+    <nd ref="4641768911" />
+    <nd ref="1867602622" />
+    <nd ref="1867602610" />
+    <nd ref="1867602611" />
+    <nd ref="1867602572" />
+    <tag k="addr:housenumber" v="234" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="11" />
+    <tag k="name" v="Белый слон" />
+  </way>
+  <way id="176212471" version="2" timestamp="2018-05-23T19:42:15Z">
+    <nd ref="1867602525" />
+    <nd ref="1867602534" />
+    <nd ref="1867602502" />
+    <nd ref="1867602506" />
+    <nd ref="1867602495" />
+    <nd ref="1867602494" />
+    <nd ref="1867602486" />
+    <nd ref="1867602474" />
+    <nd ref="1867602479" />
+    <nd ref="1867602477" />
+    <nd ref="1867602490" />
+    <nd ref="1867602488" />
+    <nd ref="1867602500" />
+    <nd ref="1867602501" />
+    <nd ref="1867602503" />
+    <nd ref="1867602505" />
+    <nd ref="1867602523" />
+    <nd ref="1867602525" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Народного Ополчения, 207" />
+    <tag k="addr:housenumber" v="207" />
+    <tag k="addr:street" v="улица Народного Ополчения" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="10" />
+    <tag k="utilization" v="Для эксплуатации многоквартирного жилого дома" />
+  </way>
+  <way id="176212476" version="3" timestamp="2024-01-02T17:54:28Z">
+    <nd ref="1867602635" />
+    <nd ref="1867602648" />
+    <nd ref="1867602646" />
+    <nd ref="1867602584" />
+    <nd ref="1867602582" />
+    <nd ref="1867602575" />
+    <nd ref="1867602569" />
+    <nd ref="1867602549" />
+    <nd ref="1867602541" />
+    <nd ref="1867602573" />
+    <nd ref="1867602571" />
+    <nd ref="1867602577" />
+    <nd ref="1867602580" />
+    <nd ref="1867602590" />
+    <nd ref="1867602608" />
+    <nd ref="1867602633" />
+    <nd ref="1867602626" />
+    <nd ref="1867602609" />
+    <nd ref="1867602586" />
+    <nd ref="1867602612" />
+    <nd ref="1867602592" />
+    <nd ref="1867602628" />
+    <nd ref="1867602635" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="73" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="10" />
+  </way>
+  <way id="176212479" version="5" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1867602653" />
+    <nd ref="1867602655" />
+    <nd ref="1867602651" />
+    <nd ref="1867602649" />
+    <nd ref="1867602653" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="92А" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="2" />
+  </way>
+  <way id="176212480" version="18" timestamp="2024-03-27T12:15:18Z">
+    <nd ref="1867602647" />
+    <nd ref="1867602578" />
+    <nd ref="1867602543" />
+    <nd ref="1867602607" />
+    <nd ref="1867602613" />
+    <nd ref="1867602645" />
+    <nd ref="1867602647" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="105/12" />
+    <tag k="addr:street" v="Ворошиловский проспект" />
+    <tag k="amenity" v="clinic" />
+    <tag k="building" v="yes" />
+    <tag k="name" v="Детское отделение" />
+    <tag k="ref" v="14" />
+  </way>
+  <way id="176218263" version="5" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="1867652686" />
+    <nd ref="1867652685" />
+    <nd ref="1867652683" />
+    <nd ref="1867652684" />
+    <nd ref="1867652686" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Семашко, 117&quot;а&quot;" />
+    <tag k="addr:housenumber" v="117А" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="3" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Административные помещения" />
+  </way>
+  <way id="219399950" version="3" timestamp="2025-10-18T13:40:41Z">
+    <nd ref="5295194775" />
+    <nd ref="5295194774" />
+    <nd ref="5295194773" />
+    <nd ref="5295194772" />
+    <nd ref="5295194771" />
+    <nd ref="5295194770" />
+    <nd ref="5295194769" />
+    <nd ref="5295194768" />
+    <nd ref="5295194767" />
+    <nd ref="5295194766" />
+    <nd ref="5295194765" />
+    <nd ref="5295194764" />
+    <nd ref="5295194775" />
+    <tag k="addr:housenumber" v="1" />
+    <tag k="addr:street" v="площадь Гагарина" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="233022465" version="3" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="2413538837" />
+    <nd ref="1077331498" />
+    <nd ref="1077331186" />
+    <nd ref="2413538842" />
+    <nd ref="2413538837" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, ул. Мечникова, 142 &quot;а&quot;" />
+    <tag k="addr:housenumber" v="142А" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="8" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Эксплуатация многоквартирного жилого дома" />
+  </way>
+  <way id="233022466" version="3" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="2413538843" />
+    <nd ref="2413538849" />
+    <nd ref="2413538853" />
+    <nd ref="2413538851" />
+    <nd ref="2413538855" />
+    <nd ref="2413538847" />
+    <nd ref="2413538845" />
+    <nd ref="2413538843" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Соборный, 94-б" />
+    <tag k="addr:housenumber" v="94Б" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации котельной" />
+  </way>
+  <way id="233022467" version="3" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="2413538845" />
+    <nd ref="2413538835" />
+    <nd ref="2413538831" />
+    <nd ref="2413538843" />
+    <nd ref="2413538845" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл, г Ростов-на-Дону, пер Соборный, 94-е" />
+    <tag k="addr:housenumber" v="94Е" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Административные здание" />
+  </way>
+  <way id="233022470" version="2" timestamp="2015-01-13T02:36:31Z">
+    <nd ref="2413538805" />
+    <nd ref="2413538813" />
+    <nd ref="2413538810" />
+    <nd ref="2413538816" />
+    <nd ref="2413538819" />
+    <nd ref="2413538822" />
+    <nd ref="2413538823" />
+    <nd ref="2413538818" />
+    <nd ref="2413538815" />
+    <nd ref="2413538814" />
+    <nd ref="2413538820" />
+    <nd ref="2413538811" />
+    <nd ref="2413538805" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="132" />
+    <tag k="addr:province" v="Ростовская область" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="233022471" version="5" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="2413538827" />
+    <nd ref="2413538829" />
+    <nd ref="2413538825" />
+    <nd ref="2413538824" />
+    <nd ref="2413538827" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Семашко, 117&quot;б&quot;" />
+    <tag k="addr:housenumber" v="117Б" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="2" />
+    <tag k="category" v="Земли поселений (земли населенных пунктов)" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации административно-складских помещений" />
+  </way>
+  <way id="233022472" version="4" timestamp="2016-02-04T19:15:08Z">
+    <nd ref="2413538811" />
+    <nd ref="2413538809" />
+    <nd ref="2413538807" />
+    <nd ref="2413538806" />
+    <nd ref="2413538801" />
+    <nd ref="2413538804" />
+    <nd ref="2413538802" />
+    <nd ref="2413538805" />
+    <nd ref="2413538811" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="141Б" />
+    <tag k="addr:province" v="Ростовская область" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="6" />
+  </way>
+  <way id="271178666" version="2" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="1065127686" />
+    <nd ref="1065127270" />
+    <nd ref="1065127676" />
+    <nd ref="1065127529" />
+    <nd ref="1065127237" />
+    <nd ref="1065127432" />
+    <nd ref="1065127567" />
+    <nd ref="1065127281" />
+    <nd ref="1065127419" />
+    <nd ref="1065127610" />
+    <nd ref="1065127744" />
+    <nd ref="1065127217" />
+    <nd ref="1065127357" />
+    <nd ref="1065127546" />
+    <nd ref="1065127625" />
+    <nd ref="1065127734" />
+    <nd ref="1065127403" />
+    <nd ref="1065127686" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="94" />
+    <tag k="addr:street" v="Будённовский проспект" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="6" />
+  </way>
+  <way id="291858216" version="5" timestamp="2018-10-05T17:08:18Z">
+    <nd ref="2953687945" />
+    <nd ref="5959368499" />
+    <nd ref="5959368497" />
+    <nd ref="5959368496" />
+    <nd ref="5959368498" />
+    <nd ref="2953687974" />
+    <nd ref="2953687967" />
+    <nd ref="5959368495" />
+    <nd ref="5959368493" />
+    <nd ref="5959368492" />
+    <nd ref="5959368494" />
+    <nd ref="2953687922" />
+    <nd ref="2953687945" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="244" />
+    <tag k="addr:street" v="улица Текучёва" />
+    <tag k="building" v="commercial" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="291858217" version="3" timestamp="2024-02-29T13:33:47Z">
+    <nd ref="2953687861" />
+    <nd ref="2953687846" />
+    <nd ref="2953687841" />
+    <nd ref="2953687844" />
+    <nd ref="2953687843" />
+    <nd ref="2953687842" />
+    <nd ref="2953687845" />
+    <nd ref="2953687848" />
+    <nd ref="2953687847" />
+    <nd ref="2953687851" />
+    <nd ref="2953687850" />
+    <nd ref="2953687854" />
+    <nd ref="2953687871" />
+    <nd ref="2953687869" />
+    <nd ref="2953687870" />
+    <nd ref="2953687872" />
+    <nd ref="9336700463" />
+    <nd ref="2953687892" />
+    <nd ref="2953687891" />
+    <nd ref="2953687909" />
+    <nd ref="2953687910" />
+    <nd ref="2953687919" />
+    <nd ref="2953687927" />
+    <nd ref="2953687929" />
+    <nd ref="2953687924" />
+    <nd ref="2953687923" />
+    <nd ref="2953687925" />
+    <nd ref="2953687906" />
+    <nd ref="2953687905" />
+    <nd ref="2953687899" />
+    <nd ref="2953687897" />
+    <nd ref="9336700462" />
+    <nd ref="2953687866" />
+    <nd ref="2953687853" />
+    <nd ref="2953687856" />
+    <nd ref="2953687855" />
+    <nd ref="2953687858" />
+    <nd ref="2953687859" />
+    <nd ref="2953687862" />
+    <nd ref="2953687860" />
+    <nd ref="2953687863" />
+    <nd ref="2953687864" />
+    <nd ref="2953687865" />
+    <nd ref="2953687857" />
+    <nd ref="2953687861" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="90" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="14" />
+  </way>
+  <way id="291858218" version="5" timestamp="2021-12-14T08:29:39Z">
+    <nd ref="2953687965" />
+    <nd ref="2953687973" />
+    <nd ref="2953687972" />
+    <nd ref="2953687976" />
+    <nd ref="2953687975" />
+    <nd ref="2953687979" />
+    <nd ref="2953687980" />
+    <nd ref="2953687981" />
+    <nd ref="2953687984" />
+    <nd ref="2953687985" />
+    <nd ref="2953687986" />
+    <nd ref="2953687982" />
+    <nd ref="2953687983" />
+    <nd ref="2953687978" />
+    <nd ref="2953687977" />
+    <nd ref="2953687970" />
+    <nd ref="2953687971" />
+    <nd ref="2953687969" />
+    <nd ref="2953687968" />
+    <nd ref="2953687966" />
+    <nd ref="2953687964" />
+    <nd ref="2953687963" />
+    <nd ref="2953687952" />
+    <nd ref="2953687951" />
+    <nd ref="2953687941" />
+    <nd ref="2953687938" />
+    <nd ref="2953687937" />
+    <nd ref="2953687933" />
+    <nd ref="2953687921" />
+    <nd ref="2953687908" />
+    <nd ref="2953687947" />
+    <nd ref="2953687950" />
+    <nd ref="2953687953" />
+    <nd ref="2953687955" />
+    <nd ref="2953687954" />
+    <nd ref="2953687956" />
+    <nd ref="2953687957" />
+    <nd ref="2953687959" />
+    <nd ref="2953687958" />
+    <nd ref="2953687960" />
+    <nd ref="2953687961" />
+    <nd ref="2953687962" />
+    <nd ref="9336700455" />
+    <nd ref="2953687965" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="13" />
+  </way>
+  <way id="303658049" version="1" timestamp="2014-09-16T18:06:11Z">
+    <nd ref="3080611845" />
+    <nd ref="3080611846" />
+    <nd ref="3080611839" />
+    <nd ref="3080611835" />
+    <nd ref="3080611845" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="109" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="303658057" version="1" timestamp="2014-09-16T18:06:12Z">
+    <nd ref="3080611827" />
+    <nd ref="3080611831" />
+    <nd ref="3080611848" />
+    <nd ref="3080611847" />
+    <nd ref="3080611827" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="275" />
+    <tag k="addr:street" v="улица Черепахина" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="303658058" version="1" timestamp="2014-09-16T18:06:12Z">
+    <nd ref="3080611829" />
+    <nd ref="3080611833" />
+    <nd ref="3080611825" />
+    <nd ref="3080611824" />
+    <nd ref="3080611829" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="277" />
+    <tag k="addr:street" v="улица Черепахина" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="303658059" version="1" timestamp="2014-09-16T18:06:12Z">
+    <nd ref="3080611838" />
+    <nd ref="3080611840" />
+    <nd ref="3080611834" />
+    <nd ref="3080611828" />
+    <nd ref="3080611826" />
+    <nd ref="3080611838" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="277" />
+    <tag k="addr:street" v="улица Черепахина" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="303658062" version="1" timestamp="2014-09-16T18:06:13Z">
+    <nd ref="3080611840" />
+    <nd ref="3080611842" />
+    <nd ref="3080611843" />
+    <nd ref="3080611844" />
+    <nd ref="3080611832" />
+    <nd ref="3080611830" />
+    <nd ref="3080611837" />
+    <nd ref="3080611834" />
+    <nd ref="3080611840" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="279" />
+    <tag k="addr:street" v="улица Черепахина" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="303658073" version="2" timestamp="2024-02-29T12:32:37Z">
+    <nd ref="3080611843" />
+    <nd ref="3080611852" />
+    <nd ref="3080611853" />
+    <nd ref="3080611850" />
+    <nd ref="3080611849" />
+    <nd ref="3080611845" />
+    <nd ref="3080611844" />
+    <nd ref="3080611843" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="109А" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="304157027" version="2" timestamp="2024-01-02T16:51:56Z">
+    <nd ref="3086833046" />
+    <nd ref="1077330910" />
+    <nd ref="1077332147" />
+    <nd ref="3086833045" />
+    <nd ref="3086833046" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="83" />
+    <tag k="addr:street" v="Соборный переулок" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="4" />
+  </way>
+  <way id="304157471" version="4" timestamp="2024-03-06T22:20:17Z">
+    <nd ref="3086838040" />
+    <nd ref="3086838041" />
+    <nd ref="3086838038" />
+    <nd ref="3086838039" />
+    <nd ref="3086838036" />
+    <nd ref="3086838037" />
+    <nd ref="3086838035" />
+    <nd ref="3086838034" />
+    <nd ref="3086838040" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:full" v="Ростовская обл., г. Ростов-на-Дону, пер. Семашко, 117д" />
+    <tag k="addr:housenumber" v="117Д" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="source" v="rosreestr" />
+    <tag k="utilization" v="Для эксплуатации складских, административных, магазина и гаража" />
+  </way>
+  <way id="318257299" version="1" timestamp="2014-12-21T17:55:26Z">
+    <nd ref="844643403" />
+    <nd ref="3246565735" />
+    <nd ref="3246565736" />
+    <nd ref="3246565739" />
+    <nd ref="844643403" />
+    <tag k="building" v="kiosk" />
+  </way>
+  <way id="318484692" version="2" timestamp="2021-12-13T09:52:53Z">
+    <nd ref="2953687974" />
+    <nd ref="2953687979" />
+    <nd ref="2953687975" />
+    <nd ref="2953687967" />
+    <nd ref="2953687974" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="2" />
+  </way>
+  <way id="318484693" version="1" timestamp="2014-12-23T08:49:35Z">
+    <nd ref="3248908142" />
+    <nd ref="3248908144" />
+    <nd ref="3248908141" />
+    <nd ref="3248908139" />
+    <nd ref="3248908131" />
+    <nd ref="3248908128" />
+    <nd ref="3248908142" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="318499819" version="1" timestamp="2014-12-23T11:12:46Z">
+    <nd ref="3249065581" />
+    <nd ref="3249065583" />
+    <nd ref="3249065584" />
+    <nd ref="3249065582" />
+    <nd ref="3249065581" />
+    <tag k="building" v="garage" />
+  </way>
+  <way id="318499820" version="1" timestamp="2014-12-23T11:12:46Z">
+    <nd ref="3249065582" />
+    <nd ref="3249065580" />
+    <nd ref="3249065579" />
+    <nd ref="3249065581" />
+    <nd ref="3249065582" />
+    <tag k="building" v="garage" />
+  </way>
+  <way id="318499821" version="1" timestamp="2014-12-23T11:12:46Z">
+    <nd ref="3249065580" />
+    <nd ref="3249065578" />
+    <nd ref="3249065576" />
+    <nd ref="3249065579" />
+    <nd ref="3249065580" />
+    <tag k="building" v="garage" />
+  </way>
+  <way id="321751852" version="3" timestamp="2024-01-02T17:08:22Z">
+    <nd ref="1589629950" />
+    <nd ref="1589629946" />
+    <nd ref="1589629948" />
+    <nd ref="1589629945" />
+    <nd ref="1589629943" />
+    <nd ref="1589629941" />
+    <nd ref="1589629940" />
+    <nd ref="3285204593" />
+    <nd ref="1589629950" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="117В" />
+    <tag k="addr:province" v="Ростовская область" />
+    <tag k="addr:street" v="переулок Семашко" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="10" />
+  </way>
+  <way id="321751853" version="1" timestamp="2015-01-13T02:36:31Z">
+    <nd ref="3285204595" />
+    <nd ref="959096063" />
+    <nd ref="959095995" />
+    <nd ref="3285204594" />
+    <nd ref="3285204595" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="152" />
+    <tag k="addr:province" v="Ростовская область" />
+    <tag k="addr:street" v="улица Мечникова" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="5" />
+  </way>
+  <way id="404706936" version="1" timestamp="2016-03-20T13:01:09Z">
+    <nd ref="4069783828" />
+    <nd ref="4069783825" />
+    <nd ref="4069783826" />
+    <nd ref="4069783824" />
+    <nd ref="4069783823" />
+    <nd ref="4069783827" />
+    <nd ref="4069783828" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="name" v="Виварий" />
+    <tag k="ref" v="17" />
+  </way>
+  <way id="404706945" version="21" timestamp="2024-03-27T12:44:00Z">
+    <nd ref="4069783822" />
+    <nd ref="4069783815" />
+    <nd ref="4069783812" />
+    <nd ref="4069783821" />
+    <nd ref="4069783822" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="105/13" />
+    <tag k="addr:postcode" v="344018" />
+    <tag k="addr:street" v="Ворошиловский проспект" />
+    <tag k="amenity" v="hospital" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+    <tag k="name" v="областной Психоневрологический диспансер" />
+    <tag k="ref" v="13" />
+  </way>
+  <way id="404706948" version="2" timestamp="2017-01-31T19:07:05Z">
+    <nd ref="4069783845" />
+    <nd ref="4069783848" />
+    <nd ref="4069783841" />
+    <nd ref="4069783835" />
+    <nd ref="4069783845" />
+    <tag k="building" v="warehouse" />
+    <tag k="building:levels" v="1" />
+    <tag k="ref" v="21" />
+  </way>
+  <way id="404706951" version="20" timestamp="2024-02-29T11:35:16Z">
+    <nd ref="4069783813" />
+    <nd ref="959095961" />
+    <nd ref="959096059" />
+    <nd ref="959096107" />
+    <nd ref="959096018" />
+    <nd ref="4069783813" />
+    <tag k="addr:city" v="Ростов-на-Дону" />
+    <tag k="addr:housenumber" v="105/11" />
+    <tag k="addr:street" v="Ворошиловский проспект" />
+    <tag k="amenity" v="doctors" />
+    <tag k="building" v="yes" />
+    <tag k="health_facility:type" v="first_aid" />
+    <tag k="health_specialty:traumatology" v="yes" />
+    <tag k="healthcare" v="doctor" />
+    <tag k="medical_system:western" v="yes" />
+    <tag k="name" v="Травматологическое отделение" />
+    <tag k="ref" v="11" />
+  </way>
+  <way id="404706966" version="1" timestamp="2016-03-20T13:01:10Z">
+    <nd ref="4069783838" />
+    <nd ref="4069783843" />
+    <nd ref="4069783837" />
+    <nd ref="4069783842" />
+    <nd ref="4069783836" />
+    <nd ref="4069783839" />
+    <nd ref="4069783833" />
+    <nd ref="4069783832" />
+    <nd ref="4069783834" />
+    <nd ref="4069783831" />
+    <nd ref="4069783838" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="404706976" version="1" timestamp="2016-03-20T13:01:11Z">
+    <nd ref="4069783851" />
+    <nd ref="4069783852" />
+    <nd ref="4069783847" />
+    <nd ref="4069783846" />
+    <nd ref="4069783851" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="404706980" version="1" timestamp="2016-03-20T13:01:11Z">
+    <nd ref="4069783818" />
+    <nd ref="4069783817" />
+    <nd ref="4069783819" />
+    <nd ref="4069783820" />
+    <nd ref="4069783818" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="490103366" version="5" timestamp="2021-12-14T08:29:39Z">
+    <nd ref="2953687868" />
+    <nd ref="2953687882" />
+    <nd ref="2953687894" />
+    <nd ref="9336700461" />
+    <nd ref="2953687908" />
+    <nd ref="2953687947" />
+    <nd ref="2953687942" />
+    <nd ref="2953687949" />
+    <nd ref="2953687946" />
+    <nd ref="2953687948" />
+    <nd ref="2953687944" />
+    <nd ref="2953687943" />
+    <nd ref="2953687940" />
+    <nd ref="2953687939" />
+    <nd ref="2953687934" />
+    <nd ref="2953687928" />
+    <nd ref="2953687936" />
+    <nd ref="2953687932" />
+    <nd ref="2953687935" />
+    <nd ref="2953687931" />
+    <nd ref="2953687930" />
+    <nd ref="2953687926" />
+    <nd ref="2953687920" />
+    <nd ref="2953687916" />
+    <nd ref="2953687912" />
+    <nd ref="2953687918" />
+    <nd ref="2953687915" />
+    <nd ref="2953687917" />
+    <nd ref="2953687914" />
+    <nd ref="2953687913" />
+    <nd ref="2953687911" />
+    <nd ref="2953687907" />
+    <nd ref="2953687902" />
+    <nd ref="2953687868" />
+    <tag k="addr:housenumber" v="215" />
+    <tag k="addr:street" v="улица Народного Ополчения" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="20" />
+  </way>
+  <way id="490103367" version="3" timestamp="2021-12-14T08:29:39Z">
+    <nd ref="2953687902" />
+    <nd ref="2953687868" />
+    <nd ref="2953687852" />
+    <nd ref="2953687849" />
+    <nd ref="2953687846" />
+    <nd ref="2953687861" />
+    <nd ref="2953687867" />
+    <nd ref="2953687873" />
+    <nd ref="2953687875" />
+    <nd ref="2953687876" />
+    <nd ref="2953687879" />
+    <nd ref="2953687877" />
+    <nd ref="2953687880" />
+    <nd ref="2953687874" />
+    <nd ref="2953687878" />
+    <nd ref="2953687881" />
+    <nd ref="2953687883" />
+    <nd ref="2953687885" />
+    <nd ref="2953687886" />
+    <nd ref="2953687889" />
+    <nd ref="2953687887" />
+    <nd ref="2953687890" />
+    <nd ref="2953687884" />
+    <nd ref="2953687888" />
+    <nd ref="2953687893" />
+    <nd ref="2953687895" />
+    <nd ref="2953687898" />
+    <nd ref="2953687900" />
+    <nd ref="2953687903" />
+    <nd ref="2953687901" />
+    <nd ref="2953687904" />
+    <nd ref="2953687896" />
+    <nd ref="2953687902" />
+    <tag k="addr:housenumber" v="213" />
+    <tag k="addr:street" v="улица Народного Ополчения" />
+    <tag k="building" v="apartments" />
+    <tag k="building:levels" v="22" />
+  </way>
+  <way id="590579897" version="1" timestamp="2018-05-23T19:42:06Z">
+    <nd ref="5638297104" />
+    <nd ref="5638297103" />
+    <nd ref="5638297102" />
+    <nd ref="5638297101" />
+    <nd ref="5638297104" />
+    <tag k="building" v="retail" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="590579926" version="1" timestamp="2018-05-23T19:42:08Z">
+    <nd ref="5638297797" />
+    <nd ref="5638297794" />
+    <nd ref="5638297795" />
+    <nd ref="5638297792" />
+    <nd ref="5638297796" />
+    <nd ref="5638297797" />
+    <tag k="building" v="service" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="594770698" version="1" timestamp="2018-06-06T23:40:34Z">
+    <nd ref="5670824468" />
+    <nd ref="5670824467" />
+    <nd ref="5670824466" />
+    <nd ref="5670824465" />
+    <nd ref="5670824468" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="594770699" version="1" timestamp="2018-06-06T23:40:34Z">
+    <nd ref="5670824472" />
+    <nd ref="5670824471" />
+    <nd ref="5670824470" />
+    <nd ref="5670824469" />
+    <nd ref="5670824472" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="594770700" version="1" timestamp="2018-06-06T23:40:34Z">
+    <nd ref="5670824476" />
+    <nd ref="5670824475" />
+    <nd ref="5670824474" />
+    <nd ref="5670824473" />
+    <nd ref="5670824476" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="594770703" version="1" timestamp="2018-06-06T23:40:34Z">
+    <nd ref="5670824489" />
+    <nd ref="5670824488" />
+    <nd ref="5670824487" />
+    <nd ref="5670824486" />
+    <nd ref="5670824489" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="594770717" version="1" timestamp="2018-06-06T23:40:35Z">
+    <nd ref="5670824545" />
+    <nd ref="5670824544" />
+    <nd ref="5670824543" />
+    <nd ref="5670824542" />
+    <nd ref="5670824545" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="689227387" version="1" timestamp="2019-05-10T20:42:25Z">
+    <nd ref="6465685364" />
+    <nd ref="6465685363" />
+    <nd ref="6465685362" />
+    <nd ref="6465685361" />
+    <nd ref="6465685364" />
+    <tag k="building" v="yes" />
+  </way>
+  <way id="1210040944" version="1" timestamp="2023-09-22T13:19:56Z">
+    <nd ref="11210151279" />
+    <nd ref="11210151278" />
+    <nd ref="11210151277" />
+    <nd ref="11210151280" />
+    <nd ref="11210151279" />
+    <tag k="building" v="service" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="1210920165" version="1" timestamp="2023-09-26T06:49:52Z">
+    <nd ref="11219328625" />
+    <nd ref="11219328623" />
+    <nd ref="11219328622" />
+    <nd ref="11219328624" />
+    <nd ref="11219328625" />
+    <tag k="building" v="yes" />
+    <tag k="building:levels" v="1" />
+  </way>
+  <way id="1547402880" version="1" timestamp="2026-08-05T07:39:16Z">
+    <nd ref="14074315425" />
+    <nd ref="14074315426" />
+    <nd ref="14074315427" />
+    <nd ref="14074315428" />
+    <nd ref="14074315425" />
+    <tag k="building" v="yes" />
+  </way>
+  </osm>

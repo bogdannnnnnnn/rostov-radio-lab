@@ -1,0 +1,110 @@
+{
+  "DL": {
+    "tool": "Official Radio Mobile 11.6.8 actual binary export",
+    "site_latitude": 47.24554834022498,
+    "site_longitude": 39.63285707146702,
+    "threshold_total_dBm": -72.29929143850461,
+    "system_gain_MAPL_dB": 131.330191308424,
+    "native_covered_pixels": 62276,
+    "export_width_height": [
+      400,
+      400
+    ],
+    "native_grid_covered_area_km2": 623.7759252301163,
+    "native_grid_equivalent_area_radius_m": 14090.920614501632,
+    "site_contiguous_radius_available": false,
+    "nearfield_limitation": "Native polar export central 2x2 pixels blank; 0..200m not interpreted as solved coverage.",
+    "derived_annular_first_outage_area_km2": 73.72670291664696,
+    "directional_first_outage_from_200m_p50_m": 4475.0,
+    "directional_min_max_m": [
+      1575.0,
+      9775.0
+    ],
+    "capped_first_outage_from_200m_directions": 0,
+    "first_bin_uncovered_directions": 0,
+    "max_covered_pixel_radius_approx_m": 20031.640986998747,
+    "full_area_may_be_range_censored": true,
+    "analytic_RMa_radius_m": 1933.21035279692,
+    "PNG_sha256": "6e9e6a6fc1929edad9b607cb043a8b18aadc842355217cf043a700da483f5487",
+    "native_RGBA_palette_counts": [
+      [
+        [
+          0,
+          255,
+          0,
+          255
+        ],
+        62276
+      ],
+      [
+        [
+          255,
+          255,
+          255,
+          0
+        ],
+        97724
+      ]
+    ],
+    "bounds": {
+      "north": 47.42553,
+      "south": 47.06557,
+      "east": 39.89798,
+      "west": 39.36774
+    }
+  },
+  "UL": {
+    "tool": "Official Radio Mobile 11.6.8 actual binary export",
+    "site_latitude": 47.24554834022498,
+    "site_longitude": 39.63285707146702,
+    "threshold_total_dBm": -81.8690541860523,
+    "system_gain_MAPL_dB": 117.899954055972,
+    "native_covered_pixels": 20811,
+    "export_width_height": [
+      400,
+      400
+    ],
+    "native_grid_covered_area_km2": 208.39553154025572,
+    "native_grid_equivalent_area_radius_m": 8144.5907156707,
+    "site_contiguous_radius_available": false,
+    "nearfield_limitation": "Native polar export central 2x2 pixels blank; 0..200m not interpreted as solved coverage.",
+    "derived_annular_first_outage_area_km2": 22.80418049148135,
+    "directional_first_outage_from_200m_p50_m": 2625.0,
+    "directional_min_max_m": [
+      1225.0,
+      4475.0
+    ],
+    "capped_first_outage_from_200m_directions": 0,
+    "first_bin_uncovered_directions": 0,
+    "max_covered_pixel_radius_approx_m": 20008.69464192823,
+    "full_area_may_be_range_censored": true,
+    "analytic_RMa_radius_m": 845.698636569657,
+    "PNG_sha256": "d3ef7b411a432722fa6e9ad887f4496669871378bc66b83c2d6f5c432c7f517c",
+    "native_RGBA_palette_counts": [
+      [
+        [
+          0,
+          255,
+          0,
+          255
+        ],
+        20811
+      ],
+      [
+        [
+          255,
+          255,
+          255,
+          0
+        ],
+        139189
+      ]
+    ],
+    "bounds": {
+      "north": 47.42553,
+      "south": 47.06557,
+      "east": 39.89798,
+      "west": 39.36774
+    }
+  }
+}

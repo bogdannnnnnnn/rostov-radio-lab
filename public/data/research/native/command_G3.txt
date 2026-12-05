@@ -1,0 +1,4 @@
+["$RADIOMOBILE_WINE", "--bottle", "RoofStudy", "--no-update", "--no-gui", "--workdir", "C:\\RoofLab", "C:\\RoofLab\\rmweng.exe", "C:\\RoofLab\\job_G3.txt"]
+CX_BOTTLE_PATH=$ROOF_BOTTLES
+
+exit=0

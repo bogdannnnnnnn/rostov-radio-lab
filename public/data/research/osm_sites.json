@@ -1,0 +1,40 @@
+{
+  "source": "geo/buildings.osm",
+  "sha256": "401455c37b9869061988905897e10ca13b0057de9e5635ba15d351c522a40aaa",
+  "attribution": "\u00a9 OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "selectionEvidence": {
+    "R1": {
+      "osmType": "way",
+      "osmId": 85194305,
+      "osmVersion": "4",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/85194305"
+    },
+    "R2": {
+      "osmType": "way",
+      "osmId": 86533644,
+      "osmVersion": "5",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/86533644"
+    },
+    "R3": {
+      "osmType": "way",
+      "osmId": 98241656,
+      "osmVersion": "5",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "14"
+      },
+      "matchedFootprintVertices": 16,
+      "url": "https://www.openstreetmap.org/way/98241656"
+    }
+  }
+}

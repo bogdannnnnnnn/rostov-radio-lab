@@ -1,0 +1,22 @@
+.rf-bench{display:grid;gap:1.25rem;margin:1.5rem 0;color:#173b3b}
+.rf-panel{background:#f9fbf7;border:1px solid #c9d8d0;border-radius:4px;padding:clamp(1.1rem,3vw,2.4rem);box-shadow:0 12px 35px #173b3b0a}
+.rf-panel h2{font-family:Georgia,serif;font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.05;letter-spacing:-.035em;margin:.45rem 0 1rem}
+.rf-panel h3{font-family:Georgia,serif;font-size:1.3rem;margin:2rem 0 .4rem}
+.rf-panel p{max-width:76ch;line-height:1.6;color:#4f6661}
+.rf-heading{display:flex;align-items:start;justify-content:space-between;gap:1rem}
+.rf-eyebrow{font-size:.68rem;letter-spacing:.14em;font-weight:800;color:#b25132}
+.rf-chip{border:1px solid #afc8bc;padding:.45rem .7rem;border-radius:2rem;font-size:.75rem;white-space:nowrap}
+.rf-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.4rem 0}
+.rf-field{display:flex;flex-direction:column;gap:.4rem;font-size:.77rem;font-weight:700;color:#284f49}
+.rf-field input,.rf-field select{width:100%;min-width:0;background:#fff;border:1px solid #b5c9bf;border-radius:3px;padding:.65rem;color:#173b3b;font:inherit;font-size:.95rem}
+.rf-field input:focus,.rf-field select:focus{outline:2px solid #d06539;outline-offset:2px}
+.rf-reset{background:transparent;color:#166d72;border:1px solid #8eada0;border-radius:3px;padding:.6rem .9rem;font:inherit;font-weight:700;cursor:pointer}.rf-reset:hover,.rf-reset:focus-visible{background:#e2eee6;outline:2px solid #166d72;outline-offset:2px}
+.rf-field input[aria-invalid=true]{border-color:#b22b25;background:#fff4f1}
+.rf-field small{font-weight:400;color:#71847c}.rf-short{max-width:300px;margin:1rem 0}.rf-check{display:flex;gap:.55rem;align-items:center;font-size:.88rem;margin:1rem 0}
+.rf-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:#d3e1d8;border:1px solid #d3e1d8;margin:1.5rem 0}
+.rf-metric{background:#edf4ee;padding:1rem}.rf-metric span{display:block;color:#56716a;font-size:.72rem;font-weight:700}.rf-metric strong{display:block;font-family:Georgia,serif;font-size:1.6rem;margin-top:.4rem}.rf-metric strong small{font-family:inherit;font-size:.8rem;font-weight:400}
+.rf-plot{margin:1rem 0;background:#fff;border:1px solid #e0eae3;padding:1rem;overflow:hidden}.rf-plot svg{display:block;width:100%;height:auto;overflow:visible}.rf-plot svg text{font:11px system-ui,sans-serif;fill:#58706a}.rf-plot circle{cursor:crosshair}.rf-plot circle:focus{outline:none;stroke:#d06539;stroke-width:4}
+.rf-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;font-size:.76rem;color:#405c55}.rf-legend span{display:flex;align-items:center;gap:.4rem}.rf-legend i{display:inline-block;width:15px;height:3px}.rf-legend .rf-dash{background:repeating-linear-gradient(90deg,#333 0 4px,transparent 4px 7px)}
+.rf-panel .rf-readout{font-size:.78rem;color:#436b61;min-height:1.3em;margin:.2rem 0 0}.rf-panel .rf-note{font-size:.78rem;color:#6b8078}
+.rf-table-wrap{overflow-x:auto;margin:1.3rem 0}.rf-panel table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:560px;text-align:left}.rf-panel th,.rf-panel td{padding:.75rem;border-bottom:1px solid #d9e5dd;vertical-align:top}.rf-panel thead th{color:#688077;font-size:.69rem;text-transform:uppercase;letter-spacing:.05em}.rf-panel td small{color:#70857c}
+@media(max-width:600px){.rf-panel{padding:1rem}.rf-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-plot{padding:.65rem .3rem}.rf-heading{display:block}.rf-chip{display:inline-block;margin-bottom:.6rem}.rf-plot svg text{font-size:12px}}

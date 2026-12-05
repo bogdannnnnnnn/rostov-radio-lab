@@ -1,0 +1,11 @@
+# Source files use LF. Measurement hashes identify bytes, not just numbers:
+# keep the original encoding and line endings on every checkout.
+* text=auto eol=lf
+public/data/** -text
+# Some source-verified CSVs use RFC 4180 CRLF; keep those bytes and still
+# check for genuine trailing blanks, empty end lines and space-before-tab.
+public/data/**/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+public/data/research/native/** -diff -text
+public/downloads/*.xlsx binary
+*.webp binary
+*.png binary

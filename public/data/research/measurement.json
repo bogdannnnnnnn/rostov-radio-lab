@@ -1,0 +1,324 @@
+{
+  "nativeRasters": [
+    {
+      "source": "native/G1_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.64617,
+        47.25088,
+        39.7523,
+        47.32287
+      ],
+      "srtmGroundM": 30.8,
+      "nativeCoveredPixels": 19021
+    },
+    {
+      "source": "native/G1_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.64617,
+        47.25088,
+        39.7523,
+        47.32287
+      ],
+      "srtmGroundM": 30.8,
+      "nativeCoveredPixels": 14613
+    },
+    {
+      "source": "native/R1_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.6408,
+        47.25359,
+        39.74693,
+        47.32558
+      ],
+      "srtmGroundM": 36.8,
+      "nativeCoveredPixels": 18885
+    },
+    {
+      "source": "native/R1_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.6408,
+        47.25359,
+        39.74693,
+        47.32558
+      ],
+      "srtmGroundM": 36.8,
+      "nativeCoveredPixels": 13523
+    },
+    {
+      "source": "native/G2_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65995,
+        47.25088,
+        39.76609,
+        47.32287
+      ],
+      "srtmGroundM": 49.3,
+      "nativeCoveredPixels": 23879
+    },
+    {
+      "source": "native/G2_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65995,
+        47.25088,
+        39.76609,
+        47.32287
+      ],
+      "srtmGroundM": 49.3,
+      "nativeCoveredPixels": 19345
+    },
+    {
+      "source": "native/R2_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.66419,
+        47.25046,
+        39.77032,
+        47.32245
+      ],
+      "srtmGroundM": 43.0,
+      "nativeCoveredPixels": 22797
+    },
+    {
+      "source": "native/R2_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.66419,
+        47.25046,
+        39.77032,
+        47.32245
+      ],
+      "srtmGroundM": 43.0,
+      "nativeCoveredPixels": 18631
+    },
+    {
+      "source": "native/G3_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65305,
+        47.25951,
+        39.7592,
+        47.3315
+      ],
+      "srtmGroundM": 71.0,
+      "nativeCoveredPixels": 27484
+    },
+    {
+      "source": "native/G3_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65305,
+        47.25951,
+        39.7592,
+        47.3315
+      ],
+      "srtmGroundM": 71.0,
+      "nativeCoveredPixels": 23992
+    },
+    {
+      "source": "native/R3_DL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65281,
+        47.25934,
+        39.75896,
+        47.33133
+      ],
+      "srtmGroundM": 67.8,
+      "nativeCoveredPixels": 26978
+    },
+    {
+      "source": "native/R3_UL.png",
+      "shape": [
+        200,
+        200
+      ],
+      "bounds": [
+        39.65281,
+        47.25934,
+        39.75896,
+        47.33133
+      ],
+      "srtmGroundM": 67.8,
+      "nativeCoveredPixels": 23241
+    }
+  ],
+  "sourceBoundsIntersection": [
+    39.66419,
+    47.25951,
+    39.74693,
+    47.32245
+  ],
+  "analysisKm2": 3.991016649658155,
+  "commonValidKm2": 3.4051247158259104,
+  "nearfieldExcludedKm2": 0.5858919338322451,
+  "commonValidCells": 2133,
+  "changes": [
+    {
+      "link": "DL",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.073436148755504,
+      "redundancyLossKm2": 0.40388830899920414,
+      "averagePassingSiteDelta": -0.10032737963010901
+    },
+    {
+      "link": "UL",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.18039133311374012,
+      "redundancyLossKm2": 0.6880391280983813,
+      "averagePassingSiteDelta": -0.15611600097438827
+    },
+    {
+      "link": "twoWay",
+      "gainKm2": 0.0,
+      "lossKm2": 0.0,
+      "netKm2": 0.0,
+      "netPercentagePoints": 0.0,
+      "bothKm2": 3.4051247158259104,
+      "neitherKm2": 0.0,
+      "excludedKm2": 0.5858919338322451,
+      "gainCells": 0,
+      "lossCells": 0,
+      "bothCells": 2133,
+      "neitherCells": 0,
+      "effectiveCellCount": 2133,
+      "redundancyGainKm2": 0.18039133311374012,
+      "redundancyLossKm2": 0.6880391280983813,
+      "averagePassingSiteDelta": -0.15611600097438827
+    }
+  ],
+  "pairedSiteChanges": [
+    {
+      "pairId": 1,
+      "link": "DL",
+      "baselineKm2": 3.2726231853003105,
+      "roofKm2": 3.037954654350754,
+      "gainKm2": 0.033523384743289864,
+      "lossKm2": 0.2681919156928465
+    },
+    {
+      "pairId": 2,
+      "link": "DL",
+      "baselineKm2": 3.3636182621276722,
+      "roofKm2": 3.267834708755083,
+      "gainKm2": 0.012770721789504676,
+      "lossKm2": 0.10855427516209398
+    },
+    {
+      "pairId": 3,
+      "link": "DL",
+      "baselineKm2": 3.336473378158969,
+      "roofKm2": 3.3252982224285814,
+      "gainKm2": 0.04310653180579051,
+      "lossKm2": 0.05428168753617776
+    },
+    {
+      "pairId": 1,
+      "link": "UL",
+      "baselineKm2": 2.910256123842423,
+      "roofKm2": 2.7122965351931865,
+      "gainKm2": 0.0957773821404391,
+      "lossKm2": 0.29373697078967587
+    },
+    {
+      "pairId": 2,
+      "link": "UL",
+      "baselineKm2": 3.2199460230178794,
+      "roofKm2": 2.905466010124357,
+      "gainKm2": 0.03671551471933694,
+      "lossKm2": 0.35119552761285905
+    },
+    {
+      "pairId": 3,
+      "link": "UL",
+      "baselineKm2": 3.2199299490069975,
+      "roofKm2": 3.200775097095965,
+      "gainKm2": 0.10377331458086236,
+      "lossKm2": 0.12292816649189497
+    },
+    {
+      "pairId": 1,
+      "link": "twoWay",
+      "baselineKm2": 2.910256123842423,
+      "roofKm2": 2.7122965351931865,
+      "gainKm2": 0.0957773821404391,
+      "lossKm2": 0.29373697078967587
+    },
+    {
+      "pairId": 2,
+      "link": "twoWay",
+      "baselineKm2": 3.2199460230178794,
+      "roofKm2": 2.905466010124357,
+      "gainKm2": 0.03671551471933694,
+      "lossKm2": 0.35119552761285905
+    },
+    {
+      "pairId": 3,
+      "link": "twoWay",
+      "baselineKm2": 3.2199299490069975,
+      "roofKm2": 3.200775097095965,
+      "gainKm2": 0.10377331458086236,
+      "lossKm2": 0.12292816649189497
+    }
+  ]
+}
