@@ -439,7 +439,7 @@ test('materials: защита, полный отчёт для печати и р
   await expect(reader.getByRole('heading', { name: /Бюджет: почему в UL 19 RB/ })).toBeVisible();
   await expect(reader.getByRole('heading', { name: /План сети и мой вопрос № 11/ })).toBeVisible();
   await reader.getByRole('link', { name: 'Источники и файлы' }).click();
-  const printable = reader.getByRole('link', { name: /полный отчёт.*для печати/i });
+  const printable = reader.getByRole('link', { name: /^Полный отчёт · веб-издание для печати/i });
   const registry = reader.getByRole('link', { name: /реестр иллюстраций/i });
   const guide = reader.getByRole('link', { name: /пошаговое руководство/i });
   const workbook = reader.getByRole('link', { name: /рабочая таблица радиобюджета/i });
@@ -449,6 +449,7 @@ test('materials: защита, полный отчёт для печати и р
   const release = 'https://github.com/bogdannnnnnnn/rostov-radio-lab/releases/download/web-v1.0/Rostov-radio-report';
   await expect(pdf).toHaveAttribute('href', `${release}.pdf`);
   await expect(word).toHaveAttribute('href', `${release}.docx`);
+  for (const archive of [pdf, word]) await expect(archive).toContainText(/архивная версия 1\.0/i);
   for (const [link, signature] of [
     [printable, /<html\b/i],
     [registry, /\b(?:sha256|credit)\b/i],
