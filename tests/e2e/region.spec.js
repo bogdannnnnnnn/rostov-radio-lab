@@ -95,6 +95,48 @@ function changedPixels(first, second, threshold = 18) {
   return count;
 }
 
+async function orbitPath(canvas) {
+  // An element screenshot may scroll the page. Put the map in view explicitly,
+  // then derive viewport coordinates from the canvas that will receive input.
+  await canvas.scrollIntoViewIfNeeded();
+  const snapshot = () => canvas.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const left = Math.max(0, r.left), top = Math.max(0, r.top);
+    const width = Math.min(innerWidth, r.right) - left;
+    const height = Math.min(innerHeight, r.bottom) - top;
+    const points = [0, 1, 2, 3].map(step => ({
+      x: Math.round(left + width * (.37 + step * .06)),
+      y: Math.round(top + height * (.43 + step * .025)),
+    }));
+    return {
+      rect: [r.x, r.y, r.width, r.height],
+      scroll: [scrollX, scrollY],
+      visible: [left, top, width, height],
+      points,
+      hits: points.map(({ x, y }) => {
+        const hit = document.elementFromPoint(x, y);
+        return hit === el ? 'canvas' : (hit?.tagName ?? 'outside viewport');
+      }),
+    };
+  });
+  let settled;
+  await expect.poll(async () => {
+    const previous = await snapshot();
+    await canvas.page().evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())));
+    settled = await snapshot();
+    return {
+      stable: JSON.stringify([previous.rect, previous.scroll]) === JSON.stringify([settled.rect, settled.scroll]),
+      usable: settled.visible[2] >= 400 && settled.visible[3] >= 300,
+      hits: settled.hits,
+    };
+  }, { message: 'A stable, visible canvas interior accepts every point of the orbit gesture' }).toEqual({
+    stable: true,
+    usable: true,
+    hits: ['canvas', 'canvas', 'canvas', 'canvas'],
+  });
+  return settled;
+}
+
 function redMarkerCandidates(off, on) {
   // Compare rendered frames with and without antennas. Pick only visible pixels
   // from that layer rather than predicting positions from source coordinates.
@@ -178,13 +220,25 @@ test.describe('region desktop · WebGL2', () => {
     const fitHeading = await heading();
     expect(Number.isFinite(fitHeading)).toBe(true);
     expect([...traffic].filter(path => path.startsWith(TILES))).toEqual([]);
-    const position = await canvas.boundingBox();
-    const x = position.x + position.width * 0.52, y = position.y + position.height * 0.47;
+    const { points: [{ x, y }, ...moves], visible } = await orbitPath(canvas);
     await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x + 95, y + 32, { steps: 8 });
-    await page.mouse.up();
-    await expect.poll(async () => changedPixels(overview, await frame())).toBeGreaterThan(350);
+    await page.mouse.down({ button: 'left' });
+    try {
+      for (const point of moves) {
+        await page.mouse.move(point.x, point.y, { steps: 3 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())));
+      }
+    } finally {
+      await page.mouse.up({ button: 'left' });
+    }
+    await expect.poll(async () => Math.abs(await heading() - fitHeading), {
+      message: `Canvas accepted orbit (${x}, ${y}) → (${moves.at(-1).x}, ${moves.at(-1).y}), visible rect ${visible.join(', ')}; compass rotation in radians`,
+      timeout: 10_000,
+    }).toBeGreaterThan(.1);
+    await expect.poll(async () => changedPixels(overview, await frame()), {
+      message: 'Changed central canvas pixels after the live compass registered the orbit',
+      timeout: 12_000,
+    }).toBeGreaterThan(350);
     let orbitHeading = await heading();
     // Let the inertial compass settle before comparing a reset with the initial pose.
     await expect.poll(async () => {

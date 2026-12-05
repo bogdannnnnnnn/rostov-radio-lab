@@ -16,7 +16,9 @@ const localChrome = !ci && process.platform === 'darwin'
 export default defineConfig({
   testDir: './tests/e2e',
   forbidOnly: ci,
-  workers: ci ? 2 : 1,
+  // The WebGL2 journey uses CPU rasterization. Give it the same CPU budget
+  // locally and on the hosted runner instead of competing with a second browser.
+  workers: 1,
   retries: 0,
   use: {
     baseURL,
