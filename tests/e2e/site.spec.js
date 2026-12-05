@@ -349,7 +349,15 @@ test('lab: проверка в браузере и рабочие разделы
   await expect(lab.locator('.lab-answer').first()).toContainText('DL 0,266667 / UL 0,02963');
 
   await open(7, /Сравните карты/);
-  await expect(lab.getByRole('link', { name: /открыть атлас/i })).toHaveAttribute('href', '#/atlas');
+  const atlasLink = lab.getByRole('link', { name: /открыть атлас/i });
+  const variant = lab.getByRole('combobox', { name: 'Вариант', exact: true });
+  await expect(atlasLink).toHaveAttribute('href', '#/atlas/C');
+  await variant.selectOption('A');
+  await expect(atlasLink).toHaveAttribute('href', '#/atlas/A');
+  await atlasLink.click();
+  await expect(page.locator('.atlas-footprint-layout .atlas-detail')).toContainText('47.24555°');
+  await page.goBack();
+  await variant.selectOption('C');
   await open(8, /Рост трафика за пять лет/);
   await lab.getByRole('button', { name: 'Через 5 лет' }).click();
   await expect(lab.getByText('396', { exact: true })).toBeVisible();
