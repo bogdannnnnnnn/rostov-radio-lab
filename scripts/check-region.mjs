@@ -271,6 +271,121 @@ export function checkDemand(manifest,experimental){
   assert(['DL','UL'].some(dir=>plan.fixedNetworkYear5[dir].unservedMbps>0),
     'The fixed network at twice the demand is a real unmet-demand control');
   console.log('✓ Отчётный план спроса: 525 → 563 (38 новых ячеек с нагрузкой, 13 общих площадок с новым n78); сценарии DL и UL проверены отдельно');
+  return plan;
+}
+
+export function checkDemandCoverage(manifest,plan,experimental,experimentBytes){
+  const data=json(demandDir,'coverage.json'), grid=data.grid;
+  assert.equal(data.version,1);assert.equal(data.kind,'demand-coverage');
+  assert.equal(data.epsg,plan.epsg);assert.deepEqual(data.originUTM,manifest.originUTM);
+  assert.equal(grid.url,'coverage.bin');
+  for(const key of ['cols','rows','west','south','step','encoding','registration']){
+    assert.equal(grid[key],experimental.grid[key],`Demand radio registration: ${key}`);
+  }
+  assert.deepEqual(grid.legend,{baseDL:1,baseUL:2,baseTwoWay:4,forecastDL:8,forecastUL:16,forecastTwoWay:32,outside:255});
+  const bytes=read(demandDir,grid.url);
+  assert.equal(bytes.length,grid.cols*grid.rows);
+  assert.equal(bytes.length,experimentBytes.length);
+  const counts=[0,0,0,0,0,0], oneLink=[0,0], grows=[0,0,0];
+  let inside=0,differentExperiment=0;
+  for(let i=0;i<bytes.length;i++){
+    const word=bytes[i], experiment=experimentBytes[i];
+    if(word===255||experiment===255){
+      assert.equal(word,experiment,`Demand receiver geometry changed at bitmap byte ${i}`);
+      continue;
+    }
+    inside++;
+    assert(word<64,`Out-of-band bitmap bits at byte ${i}`);
+    const base=word&7, forecast=word>>3;
+    assert.equal(base,experiment&7,`Demand 525 baseline drift at byte ${i}`);
+    assert.equal(base&forecast,base,`Adding forecast sites degrades an existing link at byte ${i}`);
+    for(const [j,bits] of [base,forecast].entries()){
+      assert(!(bits&4)||((bits&3)===3),`Same-site two-way bit cannot stand for a single link at byte ${i}`);
+      if((bits&3)===1||(bits&3)===2)oneLink[j]++;
+    }
+    for(let k=0;k<6;k++)if(word&(1<<k))counts[k]++;
+    for(let k=0;k<3;k++)if((forecast&(1<<k))&&!(base&(1<<k)))grows[k]++;
+    if(forecast!==(experiment>>3))differentExperiment++;
+  }
+  assert.equal(inside,889481);
+  assert.equal(data.rasterMunicipalSamples,inside);
+  assert.equal(data.band,'LTE B20');
+  assert.deepEqual(data.parameters.targetMbps,{DL:2,UL:.256});
+  assert.equal(data.parameters.passingMarginDb,0);
+  assert.match(data.parameters.method,/same site/i);
+  assert.deepEqual(data.deltaRasterCovered,Object.fromEntries(['DL','UL','twoWay'].map((dir,k)=>[dir,grows[k]])));
+  assert(grows[2]>0,'The forecast B20 raster must add real same-site bidirectional service');
+  assert(oneLink.every(n=>n>0),'Single-link cells must stay distinct from same-site two-way coverage');
+  assert(differentExperiment>0,'The forecast B20 raster must not be a copy of the experiment');
+  // Independent per-station SRTM/Fresnel controls, calculated before reading this raster.
+  // The first two gain bidirectional service at demand-0550 and demand-0537 respectively.
+  for(const [x,y,expectedBase,expectedForecast,expectedExperiment] of [
+    [10810,-4030,1,7], [10270,-4010,1,7], [1330,-11070,1,1,7],
+  ]){
+    const col=(x-grid.west)/grid.step-.5, row=(y-grid.south)/grid.step-.5;
+    assert(Number.isInteger(col)&&Number.isInteger(row)&&col>=0&&col<grid.cols&&row>=0&&row<grid.rows,
+      `Physical control must be a registered cell center: (${x}, ${y})`);
+    const i=row*grid.cols+col;
+    assert.deepEqual([bytes[i]&7,bytes[i]>>3],[expectedBase,expectedForecast],`Physical B20 control (${x}, ${y})`);
+    if(expectedExperiment!=null)assert.equal(experimentBytes[i]>>3,expectedExperiment,`Distinct experiment control (${x}, ${y})`);
+  }
+  for(const [j,key] of ['base','forecast'].entries()){
+    const scenario=data.scenarios[key];
+    assert.equal(scenario.count,plan.scenarios[key].count);
+    for(const [k,dir] of ['DL','UL','twoWay'].entries()){
+      assert.equal(scenario[dir].rasterCovered,counts[3*j+k],`${key}/${dir} bitmap pass count`);
+      assert.equal(scenario[dir].rasterUncovered,inside-counts[3*j+k],`${key}/${dir} bitmap fail count`);
+    }
+  }
+
+  const sampleCounts={};
+  for(const sample of data.samples){
+    const {row,col,e,n}=sample;
+    assert(Number.isInteger(col)&&Number.isInteger(row)&&col>=0&&col<grid.cols&&row>=0&&row<grid.rows);
+    assert.deepEqual([e,n],[grid.west+(col+.5)*grid.step,grid.south+(row+.5)*grid.step]);
+    const [x,y]=localUTM(sample.lon,sample.lat,manifest.originUTM);near(e,x,.01);near(n,y,.01);
+    const word=bytes[row*grid.cols+col];assert.notEqual(word,255);
+    assert.deepEqual([sample.baseBits,sample.forecastBits],[word&7,word>>3]);
+    for(const [bits,margins] of [[sample.baseBits,sample.baseMarginsDb],[sample.forecastBits,sample.forecastMarginsDb]]){
+      for(const [k,dir] of ['DL','UL','twoWay'].entries()){
+        const margin=margins[dir];
+        assert(margin===null||Number.isFinite(margin));
+        assert.equal((bits&(1<<k))!==0,margin!==null&&margin>=0,`${sample.kind} ${dir} witness margin`);
+      }
+      if(margins.twoWay!==null){
+        assert(margins.DL!==null&&margins.UL!==null
+          &&margins.twoWay<=Math.min(margins.DL,margins.UL)+1e-8,'Same-site margin cannot beat either link maximum');
+      }
+    }
+    if(sample.kind==='newly-served'){
+      const neighbor=plan.sites.find(t=>t.id===sample.newServingSiteId);
+      assert(neighbor?.added&&neighbor.layersForecast.includes('A'),'Witness must name a real additional LTE B20 station');
+      assert(!(sample.baseBits&4)&&(sample.forecastBits&4));
+    }else{
+      assert.equal(sample.kind,'remains-uncovered');assert(!(sample.forecastBits&4));
+    }
+    sampleCounts[sample.kind]=(sampleCounts[sample.kind]??0)+1;
+  }
+  assert.deepEqual(sampleCounts,{'newly-served':3,'remains-uncovered':3});
+
+  const provenance=data.provenance;
+  assert.equal(provenance.demandPlanSha256,sha(read(demandDir,'plan.json')));
+  assert.equal(provenance.deployedBasePlanSha256,sha(read(cdir,'plan.json')));
+  assert.equal(provenance.deployedBaseGridSha256,sha(experimentBytes));
+  assert.equal(provenance.baseBitsIdenticalToDeployed,true);
+  assert.equal(provenance.coverageBinSha256,sha(bytes));
+  assert.equal(provenance.coverageBinBytes,bytes.length);
+  assert.equal(provenance.rfEngine,'scripts/region_coverage.py');
+  assert.equal(provenance.rfEngineSha256,sha(readFileSync(new URL('./region_coverage.py',import.meta.url))));
+  for(const name of ['geo/rostov-na-donu_grid.geojson','geo/boundary.geojson','results/layers/A/coverage.csv','results/maps/terrain/N47E039.hgt']){
+    assert(Object.hasOwn(provenance.sourceSha256,name),`Missing RF raster source hash: ${name}`);
+  }
+  for(const [path,digest] of Object.entries(provenance.sourceSha256)){
+    assert(/^[a-f0-9]{64}$/.test(digest)&&!path.includes('..')&&!path.startsWith('/'),`Invalid source hash: ${path}`);
+    // Archive RF inputs need not ship; bind them to the published, unchanged B20 benchmark.
+    assert.equal(digest,experimental.sourceSha256[path],path);
+  }
+  console.log(`✓ LTE B20 для плана спроса: ${inside} ячеек; прирост DL/UL/двусторонней ${grows.join('/')}; отличие от опыта: ${differentExperiment} ячеек`);
 }
 
 function checkRelocations(plan,manifest,hydro){
@@ -573,7 +688,8 @@ export function checkPlan(m){
   assert.deepEqual([meta.orientationChecks.baseTwoWayCells,meta.orientationChecks.completeTwoWayCells],[count[2],count[5]]);
   assert.equal(meta['street.webp'].heightExaggeration,3);assert.equal(meta['street.webp'].sites,8);
   console.log(`✓ Отдельный опыт покрытия B20 (не пятилетний план): ${a.count} → ${b.count} площадок, ${inside} внутригородских точек 20 м и ${e.cellRepresentativeSamples} контрольных точек; непокрытых DL+UL: ${a.twoWay.rasterUncovered} → ${b.twoWay.rasterUncovered}`);
-  checkDemand(m,p);
+  const demand=checkDemand(m,p);
+  checkDemandCoverage(m,demand,p,raw);
 }
 
 if (process.argv[1] && basename(process.argv[1])==='check-region.mjs'){

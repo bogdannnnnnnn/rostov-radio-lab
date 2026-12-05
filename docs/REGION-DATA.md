@@ -29,10 +29,13 @@ MATLAB binaries in it.
   uses real closed ways and multipolygon relations from the same
   2026-11-18 Geofabrik OSM extract (© OpenStreetMap contributors, ODbL 1.0).
   Water is not estimated by buffering a centerline.
-  The default scene reads the shared-site demand forecast from `region/demand/plan.json`.
-  The area-wide B20 experiment loads `region/coverage/plan.json` and its receiver
-  grid only when selected. Both use the same local coordinates and corrected
-  baseline. These are synthetic sites, not surveyed operator infrastructure.
+  The default scene reads the shared-site demand forecast from `region/demand/plan.json`
+  and its LTE B20 coverage from `region/demand/coverage.json` and `coverage.bin`
+  in the same directory. The latter grid describes the 525- and 563-site networks;
+  its percentages are not the fraction of traffic served. The separate 1,188-site
+  experiment loads `region/coverage/plan.json` and its own grid only when selected.
+  Both use the same local coordinates and corrected baseline. These are synthetic
+  sites, not surveyed operator infrastructure.
 - `manifest.json` identifies byte-exact inputs with SHA-256; `receipt.json`
   lists output sizes and hashes (the receipt excludes its own hash).
 
@@ -107,8 +110,8 @@ remain dry. The static site needs only the resulting 119,265-byte JSON file.
 The display mask is **not** the only siting input. Every transmitter is
 checked against both it and the full, unsimplified OSM water polygons, including
 small ponds omitted from the overview. The required distance from either
-is 66 m (60 m plus a 6 m simplification allowance). Water receivers remain
-in the B20 experiment. See [both planning methods](REGION-COVERAGE.md).
+is 66 m (60 m plus a 6 m simplification allowance). Receivers on mapped water
+remain in both B20 coverage grids. See [both planning methods](REGION-COVERAGE.md).
 
 In the 3D view each mapped water polygon has a horizontal surface; holes
 remain islands. Its level is estimated from the elevation grid, not a tide

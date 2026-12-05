@@ -66,8 +66,12 @@ async function enterRegion(page, traffic, mobile = false) {
 
 async function enterExperiment(page, traffic, mobile = false) {
   const demandResponse = page.waitForResponse(r => pathOf(r) === `${DATA}demand/plan.json`);
+  const radioResponse = page.waitForResponse(r => pathOf(r) === `${DATA}demand/coverage.json`);
+  const bitmapResponse = page.waitForResponse(r => pathOf(r) === `${DATA}demand/coverage.bin`);
   const view = await enterRegion(page, traffic, mobile);
   const demand = await (await demandResponse).json();
+  const radio = await (await radioResponse).json();
+  expect((await bitmapResponse).ok()).toBe(true);
   const panel = page.locator('.region-panel');
   const canvas = view.locator('canvas');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
@@ -76,8 +80,16 @@ async function enterExperiment(page, traffic, mobile = false) {
   const now = panel.getByRole('button', { name: 'Сейчас', exact: true });
   const forecast = panel.getByRole('button', { name: 'Через 5 лет' });
   const finder = panel.getByRole('combobox', { name: 'Найти точку' });
+  const coverage = panel.getByRole('checkbox', { name: 'Расчёт покрытия' });
+  const direction = panel.getByRole('combobox', { name: 'Показатель покрытия' });
+  const coverageStats = panel.getByText(/не прошли.*точек сетки 20 м/);
   const additions = finder.locator('option[value^="demand-"]');
   const number = value => value.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+  const checkRadio = async (phase, link) => {
+    const { rasterCovered, rasterUncovered } = radio.scenarios[phase][link];
+    const total = (rasterCovered + rasterUncovered).toLocaleString('ru-RU');
+    await expect(coverageStats).toContainText(`не прошли ${rasterUncovered.toLocaleString('ru-RU')} из ${total} точек сетки 20 м`);
+  };
   const checkFlow = async scenarios => {
     for (const [dir, label] of [['DL', 'Вниз'], ['UL', 'Вверх']]) {
       const { offeredMbps, servedMbps, unservedMbps } = scenarios[dir];
@@ -89,16 +101,53 @@ async function enterExperiment(page, traffic, mobile = false) {
   await expect(scenarios).toHaveText('525');
   await expect(additions).toHaveCount(0);
   await checkFlow(demand.scenarios.base);
-  await expect(panel.getByRole('checkbox', { name: 'Расчёт покрытия' })).toHaveCount(0);
+  expect(radio.kind).toBe('demand-coverage');
+  await expect(coverage).toBeChecked();
+  await expect(direction).toHaveValue('twoWay');
+  await checkRadio('base', 'twoWay');
+  const sameSite = await canvasPixels(page, canvas);
+  await direction.selectOption('DL');
+  await checkRadio('base', 'DL');
+  await expect.poll(async () => changedPixels(sameSite, await canvasPixels(page, canvas)), {
+    message: 'Directional B20 selection changes rendered colors in the primary map',
+  }).toBeGreaterThan(100);
+  await direction.selectOption('UL');
+  await checkRadio('base', 'UL');
+  await direction.selectOption('twoWay');
+  await checkRadio('base', 'twoWay');
   await forecast.click();
   await expect(forecast).toHaveAttribute('aria-pressed', 'true');
   await expect(scenarios).toHaveText('563');
   await expect(panel.getByText(/Новых площадок:\s*38/)).toBeVisible();
   await checkFlow(demand.scenarios.forecast);
   const onlyNew = panel.getByRole('checkbox', { name: 'Только новые площадки' });
+  const antennas = panel.getByRole('checkbox', { name: 'Антенны' });
+  await antennas.uncheck();
+  await checkRadio('forecast', 'twoWay');
+  const unfilteredRaster = await canvasPixels(page, canvas);
   await onlyNew.check();
   await expect(finder.locator('option[value]:not([value=""])')).toHaveCount(38);
   await expect(additions).toHaveCount(38);
+  // The filter turns markers back on; hide them again to compare just the map and radio layer.
+  await antennas.uncheck();
+  await expect.poll(async () => changedPixels(unfilteredRaster, await canvasPixels(page, canvas)), {
+    message: 'Filtering antenna markers must not change the five-year B20 raster underneath',
+  }).toBe(0);
+  await antennas.check();
+  await checkRadio('forecast', 'twoWay');
+  await expect(coverage).toBeChecked();
+  const withCoverage = await canvasPixels(page, canvas);
+  await coverage.uncheck();
+  let noCoverage;
+  await expect.poll(async () => {
+    noCoverage = await canvasPixels(page, canvas);
+    return changedPixels(withCoverage, noCoverage);
+  }, { message: 'The primary five-year raster is visible even with only new antennas filtered in' }).toBeGreaterThan(180);
+  await coverage.check();
+  await expect.poll(async () => changedPixels(noCoverage, await canvasPixels(page, canvas)), {
+    message: 'Re-enabling coverage restores rendered primary-plan colors',
+  }).toBeGreaterThan(180);
+  await checkRadio('forecast', 'twoWay');
   const site = demand.sites.find(s => s.id === 'demand-0526');
   expect(site?.added).toBe(true);
   const wholeCity = await canvasPixels(page, canvas);

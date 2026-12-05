@@ -60,22 +60,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
   floorMesh.position.set(terrain.west + (terrain.cols - 1) * terrain.step / 2, minimumTerrain * RELIEF - 30,
     -(terrain.south + (terrain.rows - 1) * terrain.step / 2));
   scene.add(floorMesh);
-  let coverageTexture = null, coverageMesh = null, coverageMaterial = null;
-  if (data.grid) {
-    const grid = data.grid, uv = new Float32Array(terrain.cols * terrain.rows * 2);
-    for (let row = 0; row < terrain.rows; row++) for (let col = 0; col < terrain.cols; col++) {
-      const i = row * terrain.cols + col;
-      uv[i * 2] = ((terrain.west + col * terrain.step - grid.west) / grid.step + 1) / (grid.cols + 2);
-      uv[i * 2 + 1] = ((terrain.south + row * terrain.step - grid.south) / grid.step + 1) / (grid.rows + 2);
-    }
-    geom.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    coverageTexture = new THREE.DataTexture(new Uint8Array((grid.cols + 2) * (grid.rows + 2) * 4), grid.cols + 2, grid.rows + 2, THREE.RGBAFormat);
-    coverageTexture.magFilter = THREE.NearestFilter;
-    coverageTexture.minFilter = THREE.LinearMipmapLinearFilter;
-    coverageTexture.generateMipmaps = true; coverageTexture.colorSpace = THREE.SRGBColorSpace;
-    coverageMaterial = new THREE.MeshStandardMaterial({ map: coverageTexture, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-    coverageMesh = new THREE.Mesh(geom, coverageMaterial); coverageMesh.position.y = 1; scene.add(coverageMesh);
-  }
+  let coverageTexture = null, coverageMesh = null, coverageMaterial = null, coverageGrid = null, waterClip = null;
 
   // Flat, individually estimated water surfaces use the original OSM polygon
   // rings. A mask cuts the terrain and coverage only where water is visible;
@@ -122,8 +107,8 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
       shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nuniform sampler2D waterMask;\nuniform bool waterEnabled;\nuniform vec2 waterPixel;\nvarying vec2 vWaterUv;")
         .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nfloat wet = texture2D(waterMask, vWaterUv).a;\nwet = min(wet, texture2D(waterMask, vWaterUv + vec2(waterPixel.x, 0.0)).a);\nwet = min(wet, texture2D(waterMask, vWaterUv - vec2(waterPixel.x, 0.0)).a);\nwet = min(wet, texture2D(waterMask, vWaterUv + vec2(0.0, waterPixel.y)).a);\nwet = min(wet, texture2D(waterMask, vWaterUv - vec2(0.0, waterPixel.y)).a);\nif (waterEnabled && wet > 0.5) discard;");
     };
+    waterClip = cutWater;
     groundMaterial.onBeforeCompile = cutWater;
-    if (coverageMaterial) coverageMaterial.onBeforeCompile = cutWater;
     const pieces = [], shore = [];
     data.hydro.polygons.forEach((polygon, index) => {
       if (!polygon[0] || polygon[0].length < 3) return;
@@ -305,10 +290,10 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     onStatus(`Детальный вид: загружено ${cache.size} тайлов, ${buildings} зданий${pending.size ? " · загрузка…" : ""}. Рельеф SRTM ×6; высоты зданий и антенн не увеличены.`);
   }
   function updateCoverage() {
-    const grid = data.grid;
+    const grid = coverageGrid;
     if (!grid || !coverageTexture) return;
     const pixels = coverageTexture.image.data;
-    const mask = ({ base: { DL: 1, UL: 2, twoWay: 4 }, complete: { DL: 8, UL: 16, twoWay: 32 } })[scenario][direction];
+    const mask = (scenario === "base" ? { DL: 1, UL: 2, twoWay: 4 } : { DL: 8, UL: 16, twoWay: 32 })[direction];
     for (let row = 0; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
       const code = grid.values[row * grid.cols + col], i = ((row + 1) * (grid.cols + 2) + col + 1) * 4;
       if (code === 255) continue;
@@ -316,6 +301,26 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
       pixels[i] = covered ? 83 : 188; pixels[i + 1] = covered ? 137 : 112; pixels[i + 2] = covered ? 114 : 83; pixels[i + 3] = 105;
     }
     coverageMesh.visible = visibility.coverage; coverageTexture.needsUpdate = true; request();
+  }
+  function setGrid(grid) {
+    if (coverageMesh) scene.remove(coverageMesh);
+    coverageTexture?.dispose(); coverageMaterial?.dispose();
+    coverageTexture = coverageMesh = coverageMaterial = null; coverageGrid = grid;
+    if (!grid) { request(); return; }
+    const uv = new Float32Array(terrain.cols * terrain.rows * 2);
+    for (let row = 0; row < terrain.rows; row++) for (let col = 0; col < terrain.cols; col++) {
+      const i = row * terrain.cols + col;
+      uv[i * 2] = ((terrain.west + col * terrain.step - grid.west) / grid.step + 1) / (grid.cols + 2);
+      uv[i * 2 + 1] = ((terrain.south + row * terrain.step - grid.south) / grid.step + 1) / (grid.rows + 2);
+    }
+    geom.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    coverageTexture = new THREE.DataTexture(new Uint8Array((grid.cols + 2) * (grid.rows + 2) * 4), grid.cols + 2, grid.rows + 2, THREE.RGBAFormat);
+    coverageTexture.magFilter = THREE.NearestFilter; coverageTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    coverageTexture.generateMipmaps = true; coverageTexture.colorSpace = THREE.SRGBColorSpace;
+    coverageMaterial = new THREE.MeshStandardMaterial({ map: coverageTexture, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    if (waterClip) coverageMaterial.onBeforeCompile = waterClip;
+    coverageMesh = new THREE.Mesh(geom, coverageMaterial); coverageMesh.position.y = 1; scene.add(coverageMesh);
+    updateCoverage();
   }
   function request() {
     if (!frame && !disposed) frame = requestAnimationFrame(render);
@@ -461,7 +466,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     camera.position.set(e + distance * .55, h + distance * .68, -n + distance * .75);
     camera.lookAt(controls.target); controls.update(); updateTiles(); request();
   };
-  updateSites(); updateCoverage(); resize(); fit(null);
+  updateSites(); setGrid(data.grid); resize(); fit(null);
   return {
     fit,
     selectSite(id) {
@@ -479,6 +484,7 @@ export async function createRegionRenderer(host, data, onPick, onStatus) {
     },
     zoom(factor) { const v = camera.position.clone().sub(controls.target).multiplyScalar(factor); camera.position.copy(controls.target).add(v); controls.update(); updateTiles(); request(); },
     setScenario(value) { scenario = value; updateSites(); updateCoverage(); },
+    setGrid,
     setOnlyNew(value) { onlyNew = value; updateSites(); reportLOD(); },
     setDirection(value) { direction = value; updateCoverage(); },
     setVisibility(value) { visibility = value; sites.visible = value.sites; sectors.visible = value.sites; lines.visible = value.context; waterEnabled.value = value.context; if (hydroMesh) hydroMesh.visible = value.context; if (shoreMesh) shoreMesh.visible = value.context; updateSites(); updateTiles(); updateCoverage(); request(); },

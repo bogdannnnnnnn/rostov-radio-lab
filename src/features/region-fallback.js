@@ -1,6 +1,7 @@
 /** Useful local 2D plan when WebGL2 is unavailable. */
 export function createRegionFallback(host, data, onPick, onStatus) {
-  const { manifest, plan, overview, context, grid, hydro } = data;
+  const { manifest, plan, overview, context, hydro } = data;
+  let grid = data.grid;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-label", "План города: выберите антенну нажатием");
   host.appendChild(canvas);
@@ -14,7 +15,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
     if (!grid) return;
     coverage.width = grid.cols; coverage.height = grid.rows;
     const c = coverage.getContext("2d"), image = c.createImageData(grid.cols, grid.rows);
-    const mask = ({ base: { DL: 1, UL: 2, twoWay: 4 }, complete: { DL: 8, UL: 16, twoWay: 32 } })[scenario][direction];
+    const mask = (scenario === "base" ? { DL: 1, UL: 2, twoWay: 4 } : { DL: 8, UL: 16, twoWay: 32 })[direction];
     for (let y = 0; y < grid.rows; y++) for (let x = 0; x < grid.cols; x++) {
       const code = grid.values[y * grid.cols + x], i = ((grid.rows - y - 1) * grid.cols + x) * 4;
       if (code === 255) continue;
@@ -141,6 +142,7 @@ export function createRegionFallback(host, data, onPick, onStatus) {
     },
     zoom(factor) { span = Math.max(600, Math.min(100000, span * factor)); draw(); },
     setScenario(value) { scenario = value; if (selected != null && !plan.sites.some(s => s.id === selected && (value !== "base" || !s.added))) { selected = null; onPick(null); } makeCoverage(); draw(); },
+    setGrid(value) { grid = value; makeCoverage(); draw(); },
     setOnlyNew(value) { onlyNew = value; if (selected != null && onlyNew && !plan.sites.some(s => s.id === selected && s.added)) { selected = null; onPick(null); } draw(); },
     setDirection(value) { direction = value; makeCoverage(); draw(); },
     setVisibility(value) { visibility = value; draw(); },

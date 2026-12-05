@@ -29,11 +29,21 @@ export async function loadRegion(signal) {
     regionFetch("demand/plan.json", signal),
   ]);
   if (manifest.version !== 1 || plan.version !== 1 || plan.kind !== "demand" || !matchingFrame(manifest, plan)) throw new Error("Версия или система координат данных не совпадает");
-  const [buffer, overview, context, optionalHydro] = await Promise.all([
+  // An unresponsive optional layer must not leave the entire map loading forever.
+  const coverageController = new AbortController();
+  const stopCoverage = () => coverageController.abort();
+  signal?.addEventListener("abort", stopCoverage, { once: true });
+  if (signal?.aborted) stopCoverage();
+  const coverageTimeout = setTimeout(stopCoverage, 4000);
+  const [buffer, overview, context, optionalHydro, demandCoverage] = await Promise.all([
     regionFetch(`base/${manifest.terrain.url}`, signal, true),
     regionFetch(`base/${manifest.overview.url}`, signal),
     regionFetch("base/context.json", signal),
     regionFetch("hydro.json", signal).catch(() => null),
+    loadDemandCoverage(manifest, plan, coverageController.signal).catch(error => {
+      if (signal?.aborted) throw error;
+      return null;
+    }).finally(() => { clearTimeout(coverageTimeout); signal?.removeEventListener("abort", stopCoverage); }),
   ]);
   const t = manifest.terrain;
   if (buffer.byteLength !== t.cols * t.rows * 2) throw new Error("Размер файла рельефа не соответствует описанию");
@@ -44,7 +54,29 @@ export async function loadRegion(signal) {
     Array.isArray(optionalHydro.polygons) && Array.isArray(optionalHydro.originUTM) &&
     optionalHydro.originUTM.every((v, i) => v === manifest.originUTM[i]) ? optionalHydro : null;
   const water = prepareWaterTerrain({ ...t, values }, hydro);
-  return { manifest, plan, overview, context, hydro, waterLevels: water.levels, terrain: water.terrain, grid: null };
+  return { manifest, plan, overview, context, hydro, waterLevels: water.levels, terrain: water.terrain,
+    grid: demandCoverage?.grid ?? null, demandCoverage };
+}
+
+/** Independent B20 geographic reach; never read demand max-flow as RF reach. */
+export async function loadDemandCoverage(manifest, demandPlan, signal) {
+  const layer = await regionFetch("demand/coverage.json", signal);
+  const grid = layer.grid;
+  const expected = { baseDL: 1, baseUL: 2, baseTwoWay: 4, forecastDL: 8, forecastUL: 16, forecastTwoWay: 32, outside: 255 };
+  if (layer.version !== 1 || layer.kind !== "demand-coverage" || !matchingFrame(manifest, layer) ||
+      !grid || typeof grid.url !== "string" || !/^[a-zA-Z0-9._-]+$/.test(grid.url) ||
+      !Number.isInteger(grid.cols) || grid.cols <= 0 || !Number.isInteger(grid.rows) || grid.rows <= 0 ||
+      !Number.isFinite(grid.step) || grid.step <= 0 || !Number.isFinite(grid.west) || !Number.isFinite(grid.south) ||
+      !Object.entries(expected).every(([key, value]) => grid.legend?.[key] === value) ||
+      !["base", "forecast"].every(name => layer.scenarios?.[name]?.count === demandPlan.scenarios?.[name]?.count &&
+        ["DL", "UL", "twoWay"].every(key => {
+          const stats = layer.scenarios[name][key];
+          return Number.isInteger(stats?.rasterCovered) && stats.rasterCovered >= 0 &&
+            Number.isInteger(stats?.rasterUncovered) && stats.rasterUncovered >= 0;
+        }))) throw new Error("Слой покрытия не соответствует плану или системе координат");
+  const bytes = await regionFetch(`demand/${grid.url}`, signal, true);
+  if (bytes.byteLength !== grid.cols * grid.rows) throw new Error("Размер слоя покрытия не соответствует описанию");
+  return { ...layer, grid: { ...grid, values: new Uint8Array(bytes) } };
 }
 
 /** Separate optional experiment: never load its RF grid with the demand plan. */
