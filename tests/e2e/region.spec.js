@@ -13,6 +13,8 @@ const test = base.extend({
       : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
     const browser = await playwright[browserName].launch({
       ...launchOptions,
+      // Use full headless Chromium's compositor for WebGL screenshots, not headless shell.
+      ...(!disableWebGL && !launchOptions.executablePath && !launchOptions.channel ? { channel: 'chromium' } : {}),
       args: [...(launchOptions.args ?? []), ...flags],
     });
     try {
