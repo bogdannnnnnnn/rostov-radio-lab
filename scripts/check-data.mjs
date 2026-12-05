@@ -49,6 +49,68 @@ for(const m of print.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) pathIn(pub,relativ
 log('Публичный отчёт', '22 раздела · 64 заголовка · 62 таблицы · 17 формул · 122 проверенных иллюстрации; печатная версия и 13 листов защиты');
 
 const nat=json('data/native/manifest.json');assert(nat.not_ui_screenshot);
+function checkAFootprint(local) {
+  const {version,center,origin,width,height,stepM,thresholdDbm,idealRadiusM,passBounds,passCount,powerCdbm,passMask}
+    = json('data/atlas/A-footprint.json');
+  assert.equal(version,1);
+  assert.equal(stepM,40);
+  assert([width,height].every(n=>Number.isSafeInteger(n)&&n>51), 'A footprint must extend the local grid');
+  assert(Array.isArray(center)&&center.length===2&&center.every(Number.isFinite));
+  assert(Array.isArray(origin)&&origin.length===2&&origin.every(n=>Number.isSafeInteger(n)&&n%stepM===0));
+  const [lat,lon]=center, [xmin,ymin]=origin;
+  const size=width*height;
+  assert(Array.isArray(powerCdbm)&&powerCdbm.length===size&&powerCdbm.every(Number.isSafeInteger));
+  assert(typeof passMask==='string'&&passMask.length===size&&/^[01]+$/.test(passMask));
+  // Calibrated role A suburban DL total received power; not the historical local SINR threshold.
+  assert([thresholdDbm,idealRadiusM].every(Number.isFinite));
+  near(thresholdDbm,-72.29929143850461);
+  near(idealRadiusM,1933.21035279692);
+  const localOrigin=local.own.find(p=>p.X_m===0&&p.Y_m===0);
+  near(lat,localOrigin.Latitude,5.1e-6);
+  near(lon,localOrigin.Longitude,5.1e-6);
+  const mPerLon=111320*Math.cos(lat*Math.PI/180);
+  for(const p of local.own){
+    const col=(p.X_m-xmin)/stepM, row=(p.Y_m-ymin)/stepM;
+    assert(Number.isInteger(col)&&col>=0&&col<width&&Number.isInteger(row)&&row>=0&&row<height,
+      `Missing original A sample (${p.X_m},${p.Y_m})`);
+    // Both the power match and WGS84 positions attest west-to-east, south-to-north orientation.
+    near(powerCdbm[row*width+col]/100,p.Received_dBm,.006);
+    near(lat+(ymin+row*stepM)/111320,p.Latitude,5.1e-6);
+    near(lon+(xmin+col*stepM)/mPerLon,p.Longitude,5.1e-6);
+  }
+  const bounds=[Infinity,-Infinity,Infinity,-Infinity];
+  let count=0, passesBeyondIdeal=false;
+  for(let i=0;i<size;i++){
+    const pass=passMask[i]==='1', delta=powerCdbm[i]/100-thresholdDbm;
+    // Mask is computed before centi-dBm rounding; only the half-bin around the threshold is ambiguous.
+    assert(pass ? delta>=-.005-1e-10 : delta<=.005+1e-10, `A footprint mask disagrees with power at sample ${i}`);
+    if(!pass)continue;
+    const col=i%width, row=Math.floor(i/width), x=xmin+col*stepM, y=ymin+row*stepM;
+    assert(col>0&&col<width-1&&row>0&&row<height-1, `Passing A sample touches frame at (${x},${y})`);
+    bounds[0]=Math.min(bounds[0],x); bounds[1]=Math.max(bounds[1],x);
+    bounds[2]=Math.min(bounds[2],y); bounds[3]=Math.max(bounds[3],y);
+    passesBeyondIdeal ||= Math.hypot(x,y)>idealRadiusM;
+    count++;
+  }
+  assert(count>0&&count<size);
+  assert.equal(passCount,count);
+  assert.deepEqual(passBounds,bounds);
+  assert(bounds[0]<-1500&&bounds[1]>1500&&bounds[2]<-1500&&bounds[3]>1500,
+    'A signal bounds must extend well past the local ±1 km frame on all four sides');
+  assert(passesBeyondIdeal,'The multicell power footprint is distinct from the ideal per-site radius');
+  // Independent MATLAB R2024a own-model reference on a larger 9.6 × 9.6 km frame.
+  assert.equal(count,28231);
+  assert.deepEqual(bounds,[-4160,3760,-3720,3720]);
+  for(const [x,power,pass] of [[2000,-51.54954,'1'],[4000,-79.07789,'0']]){
+    const col=(x-xmin)/stepM, row=-ymin/stepM;
+    assert(col>=0&&col<width&&row>=0&&row<height,`Missing MATLAB reference sample (${x},0)`);
+    const i=row*width+col;
+    near(powerCdbm[i]/100,power,.006);
+    assert.equal(passMask[i],pass);
+  }
+  log('Мощность DL варианта A',`${width} × ${height}, ${count} точек на уровне порога или выше; сверены все 2601 точки исходного участка`);
+}
+
 for(const r of ['A','B','C']){
   const a=json(`data/atlas/${r}.json`), m=a.metrics;
   assert.deepEqual([a.own.length,a.graph.length],[2601,1681]);
@@ -60,6 +122,7 @@ for(const r of ['A','B','C']){
     } assert.equal(seen.size,n*n);
   }
   grid(a.own,'X_m','Y_m',51,40);grid(a.graph,'East_m','North_m',41,50);
+  if(r==='A')checkAFootprint(a);
   for(const [aKey,bKey,d] of [['CloseInBest_dBm','ITMBest_dBm','PowerDelta_dB'],['CloseInFullSINR_dB','ITMFullSINR_dB','FullSINRDelta_dB'],['CloseInLoadedSINR_dB','ITMLoadedSINR_dB','LoadedSINRDelta_dB']])
     for(const p of a.graph)near(p[bKey]-p[aKey],p[d],1.6e-5);
   for(const model of ['CloseIn','ITM']) for(const load of ['Full','Loaded'])

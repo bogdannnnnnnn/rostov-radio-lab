@@ -56,6 +56,7 @@ test('atlas: географическая метка, роли, зонд, сра
   await expect(inspector).toContainText('47.29011°');
   await role('C').click();
   await expect(inspector).toContainText('47.23613°');
+  await expect(atlas.getByRole('group', { name: 'Область карты варианта A' })).toHaveCount(0);
   await expect(page.getByLabel('Выбрать роль')).toHaveValue('C');
 
   await map.click();
@@ -92,6 +93,64 @@ test('atlas: географическая метка, роли, зонд, сра
   await native.getByRole('combobox', { name: 'Карта' }).selectOption('sinr-lr');
   await expect(nativeProbe).toContainText('Точек: 672. Частота 3500 МГц.');
   await expect(nativeProbe.getByRole('heading')).toHaveText(/^-4[.,]17 dB$/);
+});
+
+test('atlas A footprint: широкий расчёт по умолчанию, зонд вне участка и исходные слои', async ({ page }) => {
+  const footprintPath = `${ROOT}data/atlas/A-footprint.json`;
+  const footprintRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === footprintPath) footprintRequests.push(request);
+  });
+  const atlas = page.locator('.atlas');
+  const inspector = atlas.locator('.atlas-detail');
+  const mode = atlas.getByRole('group', { name: 'Область карты варианта A' });
+  const full = mode.getByRole('button', { name: 'Вся зона сигнала', exact: true });
+  const local = mode.getByRole('button', { name: 'Исходный участок 2 × 2 км', exact: true });
+  const fields = atlas.locator('.atlas-controls').getByRole('combobox');
+
+  await page.goto(`${ROOT}#/atlas/B`);
+  await expect(inspector).toContainText('47.29011°');
+  await expect(fields).toHaveValue('rsl');
+  await expect(mode).toHaveCount(0);
+  expect(footprintRequests).toHaveLength(0);
+
+  await page.goto(`${ROOT}#/atlas/A`);
+  await expect(full).toHaveAttribute('aria-pressed', 'true');
+  await expect(local).toHaveAttribute('aria-pressed', 'false');
+  const map = atlas.getByRole('application', { name: /^Карта расчётной мощности/ });
+  await expect(map).toBeVisible();
+  await expect(inspector).toContainText('47.24555°');
+  await expect(inspector).toContainText('39.63286°');
+  await expect(inspector.getByRole('heading')).toHaveText(/^-27[.,]17 дБм$/);
+  await expect(atlas.locator('.atlas-footnote')).toContainText(/порог -72[.,]30 дБм.*не проверка восходящей линии \(UL\) или SINR/);
+  expect(footprintRequests).toHaveLength(1);
+
+  // MATLAB golden point: 2 km east. The fit centers the passing bounds (x = −200 m)
+  // and gives the 7,960 m longest span (including cells) 10% breathing room.
+  const { width, height } = await map.boundingBox();
+  await map.click({ position: { x: width / 2 + 2200 * Math.min(width, height) / 8756, y: height / 2 } });
+  await expect(inspector.getByText('2000 м', { exact: true })).toBeVisible();
+  await expect(inspector).toContainText('39.65932°');
+  await expect(inspector.getByRole('heading')).toHaveText(/^-51[.,]55 дБм$/);
+  await expect(inspector).toContainText('На уровне порога или выше');
+
+  const fitted = await canvasImage(map);
+  await map.press('+');
+  await expect.poll(() => canvasImage(map)).not.toBe(fitted);
+  await atlas.getByRole('button', { name: /показать всю зону/i }).click();
+  await expect.poll(() => canvasImage(map)).toBe(fitted);
+
+  await local.click();
+  await expect(local).toHaveAttribute('aria-pressed', 'true');
+  await expect(full).toHaveAttribute('aria-pressed', 'false');
+  await expect(map).toHaveCount(0);
+  await expect(fields).toHaveValue('rsl');
+  await expect(inspector).toContainText('47.24555°');
+  await expect(inspector).toContainText('39.63286°');
+  await expect(inspector.getByRole('heading')).toHaveText(/^-27[.,]2 дБм$/);
+  await expect(inspector.getByText('Сектор', { exact: true })).toBeVisible();
+  await fields.selectOption('loaded');
+  await expect(inspector.getByRole('heading')).toHaveText(/^2[.,]8 дБ$/);
 });
 
 test('quarter: поворот и выбор приёмников с найденным и отсутствующим лучом', async ({ page }) => {
@@ -204,6 +263,8 @@ test('mobile: 375px без горизонтальной прокрутки, да
     expect([...requested]).toEqual([]);
     await pin(page, 'A').locator('.pin-disc').click();
     await expect(page.locator('.atlas-detail')).toContainText('47.24555°');
+    await expect(page.getByRole('button', { name: 'Вся зона сигнала', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect([...requested]).toContain(`${ROOT}data/atlas/A-footprint.json`);
     await noOverflow();
     await page.locator('.atlas').getByRole('button', { name: 'C', exact: true }).click();
     await expect(page.locator('.atlas').getByRole('status').filter({ hasText: /загружа.*C/i })).toBeVisible();
